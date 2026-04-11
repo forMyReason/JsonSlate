@@ -1,16 +1,17 @@
 ﻿{
-    "TabLabel": "Python Button Example",
+    "TabLabel": "Json 联动示例",
     "InitPyCmd": "init_sample.py",
     "Root": {
         "SHorizontalBox": {
             "Slots": [
                 {
                     "SButton": {
-                        "Text": "Hahaha",
-                        "FontSize" : 30,
+                        "Text": "Button Click",
+                        "FontSize" : 20,
                         "HAlign": "Center",
                         "VAlign": "Center",
-                        "Padding": [0, 2]
+                        "Padding": [0, 2],
+                        "OnClick" : "button_click_sample.py"
                     }
                 },
                 {
@@ -21,16 +22,11 @@
                                     "Slots": [
                                         {
                                             "SButton": {
-                                                "Text": "Click Me Here",
+                                                "Text": "Export Actor In Json",
+                                                "FontSize" : 14,
                                                 "HAlign": "Center",
-                                                "VAlign": "Center"
-                                            }
-                                        },
-                                        {
-                                            "SButton": {
-                                                "Text": "Click Me Here",
-                                                "HAlign": "Center",
-                                                "VAlign": "Center"
+                                                "VAlign": "Center",
+                                                "OnClick" : "Export/export_actor_json.py"
                                             }
                                         }
                                     ]
@@ -38,32 +34,24 @@
                             },
                             {
                                 "SButton": {
-                                    "Text": "Export Actor to Json",
+                                    "Text": "Export Assets To Glb",
                                     "HAlign": "Center",
-                                    "FontSize": 18,
+                                    "FontSize": 14,
                                     "Padding": [
                                         0,
                                         2
                                     ],
                                     "VAlign": "Center",
-                                    "OnClick": "export_actor_json.py"
+                                    "OnClick": "Export/export_glb.py"
                                 }
                             },
                             {
                                 "SButton": {
-                                    "Padding": [
-                                        0,
-                                        2
-                                    ],
-                                    "ButtonColor": [
-                                        0,
-                                        0.1,
-                                        1,
-                                        1
-                                    ],
-                                    "Text": "Click Me Here",
+                                    "Text": "Export Actor Fbx",
+                                    "FontSize" : 14,
                                     "HAlign": "Center",
-                                    "VAlign": "Center"
+                                    "VAlign": "Center",
+                                    "OnClick" : "Export/merge_static_actor_to_fbx.py"
                                 }
                             }
                         ]

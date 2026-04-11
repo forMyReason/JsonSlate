@@ -1,10 +1,14 @@
 # Content 目录说明
 
-以下为 **JSON → Slate** 测试样例的**文件一览**。编号约定：**`Feature/`** 为 `01`–`11`（基础与单控件）；**`Complex/`** 为 `09`–`18`（复杂工作流，与 Feature 编号有重叠仅为命名习惯）。将 `JsonSlate.h` 中 `JsonFilePath` 指向对应文件后打开插件 Tab 即可预览。所有样例均使用根字段 **`Root`**（与代码中 `HasField("Root")` 一致）。**默认入口**为 `Content/PythonBridgeDemo.json`（见 `JsonFilePath`）。
+以下为 **JSON → Slate** 测试样例的**文件一览**。编号约定：**`Feature/`** 为 `01`–`11`（基础与单控件）；**`Complex/`** 为 `09`–`18`（复杂工作流，与 Feature 编号有重叠仅为命名习惯）。
 
-**加载失败时**：若路径无效、JSON 语法错、或缺少 `Root`，面板会显示 **`[错误类型]`** 中文说明与当前路径，而非空白或旧版默认按钮；详见 `Doc/JsonSlateUsage.md` **第 3 节**。
+将 `JsonSlate.h` 中 **`FJsonSlateModule::JsonFilePath`** 指向对应文件后，在编辑器中打开 JsonSlate 插件 Tab 即可预览。所有样例均使用根字段 **`Root`**（与 `GenerateSlateFromJsonFile` 中 `HasField("Root")` 一致）。
 
-**Python 联动**：`InitPyCmd` / 按钮 `OnClick` 支持 `PythonScripts/` 下 `.py` 文件或内联代码，详见 `Doc/JsonSlateUsage.md` 第 2 节；完整示例见 `Content/PythonBridgeDemo.json`。
+**默认入口（代码中的初始值）**：`JsonSlate.h` 里 `JsonFilePath = FolderPath + "PythonBridgeDemo.json"`，即本目录下的 **`PythonBridgeDemo.json`**。若需试用其它样例，请在 `JsonSlate.h` 中把 `JsonFilePath` 改为例如 `FolderPath + "Feature/01_MinHorizontal.json"`，或指向 `../Example/MiniExample.json`（注意热重载监视的是该文件**所在目录**）。
+
+**加载失败时**：若路径无效、JSON 语法错、或缺少 `Root`，面板会显示 **`[错误类型]`** 中文说明与当前路径，而非空白；详见 `Doc/JsonSlateUsage.md` **第 4 节**。
+
+**Python 联动**：`InitPyCmd` / 按钮 `OnClick` 支持 `PythonScripts/` 下 `.py` 文件或内联代码，详见 `Doc/JsonSlateUsage.md` 第 2 节；完整联调示例见本目录下的 `PythonBridgeDemo.json`。
 
 ## 基础与特性样例（`Feature/`）
 
@@ -43,7 +47,8 @@
 
 ## 其它
 
-- `Content/PythonBridgeDemo.json`：`InitPyCmd` + `OnClick` 与 `PythonScripts/` 联调示例（非 `Feature/` 编号系列）。
-- `Source/JsonSlate/PythonScripts/`：由 C++ 按文件名加载的 Python 脚本目录。
+- `PythonBridgeDemo.json`：`InitPyCmd` + `OnClick` 与 `PythonScripts/` 联调示例（非 `Feature/` 编号系列）。
+- `Source/JsonSlate/PythonScripts/`：由 `GetPythonScriptsDirectory()` 解析、供 `.py` 文件名引用。
+- `../Example/MiniExample.json`：可选入门/嵌套示例；默认 `JsonFilePath` 已指向同目录 `PythonBridgeDemo.json`，改用 MiniExample 时请在 `JsonSlate.h` 中修改。
 - `current.json`：开发与调试用的当前布局草稿（非 `01`–`18` 系列）。
 - `Dev/`：早期或单项控件试验 JSON，结构与上述系列不一定一致（`UILayout.json` 已使用 `Root`，与当前约定一致）。

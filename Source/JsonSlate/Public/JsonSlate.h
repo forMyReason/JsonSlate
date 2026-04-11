@@ -45,7 +45,7 @@ private:
 
 // Example
 FString FJsonSlateModule::FolderPath = FPaths::ProjectPluginsDir() + TEXT("L_UnrealPlugins/JsonSlate/Source/JsonSlate/Content/");
-FString FJsonSlateModule::JsonFilePath = FPaths::ProjectPluginsDir() + TEXT("L_UnrealPlugins/JsonSlate/Source/JsonSlate/Example/MiniExample.json");
+FString FJsonSlateModule::JsonFilePath = FolderPath + TEXT("PythonBridgeDemo.json");
 
 // Early Test
 FString FJsonSlateModule::JsonPath_SCheckBox = FolderPath + TEXT("SCheckBox.json");
