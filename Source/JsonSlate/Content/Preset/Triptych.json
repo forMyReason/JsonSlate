@@ -1,0 +1,209 @@
+{
+    "TabLabel": "三联 · Triptych",
+    "Root": {
+        "SHorizontalBox": {
+            "Slots": [
+                {
+                    "AutoWidth": true,
+                    "Padding": [0, 0],
+                    "VAlign": "Fill",
+                    "SBox": {
+                        "WidthOverride": 200,
+                        "Child": {
+                            "SBorder": {
+                                "Color": [0.1, 0.07, 0.06, 1.0],
+                                "Padding": 12,
+                                "Child": {
+                                    "SVerticalBox": {
+                                        "Slots": [
+                                            {
+                                                "AutoHeight": true,
+                                                "STextBlock": {
+                                                    "Text": "左",
+                                                    "FontSize": 13,
+                                                    "FontStyle": "Automation.ReportHeader",
+                                                    "FontColor": [0.95, 0.7, 0.55, 1.0]
+                                                }
+                                            },
+                                            {
+                                                "AutoHeight": true,
+                                                "Padding": [0, 10],
+                                                "STextBlock": {
+                                                    "Text": "窄栏：工具 / 过滤器占位。",
+                                                    "FontSize": 11,
+                                                    "FontColor": [0.55, 0.48, 0.44, 1.0]
+                                                }
+                                            },
+                                            {
+                                                "AutoHeight": true,
+                                                "Padding": [0, 12],
+                                                "SListView": {
+                                                    "ItemHeight": 20,
+                                                    "Items": [
+                                                        "筛选项 1",
+                                                        "筛选项 2",
+                                                        "筛选项 3"
+                                                    ]
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "FillWidth": 1,
+                    "Padding": [8, 0],
+                    "VAlign": "Fill",
+                    "SBorder": {
+                        "Color": [0.07, 0.08, 0.1, 1.0],
+                        "Padding": 16,
+                        "Child": {
+                            "SVerticalBox": {
+                                "Slots": [
+                                    {
+                                        "AutoHeight": true,
+                                        "STextBlock": {
+                                            "Text": "中 · 主画布",
+                                            "FontSize": 16,
+                                            "FontStyle": "Automation.ReportHeader",
+                                            "FontColor": [0.88, 0.9, 0.95, 1.0]
+                                        }
+                                    },
+                                    {
+                                        "AutoHeight": true,
+                                        "Padding": [0, 10],
+                                        "STextBlock": {
+                                            "Text": "三栏结构：左 Auto、中 Fill、右 Auto。信息重心在中间。",
+                                            "FontSize": 12,
+                                            "FontColor": [0.52, 0.55, 0.62, 1.0]
+                                        }
+                                    },
+                                    {
+                                        "FillHeight": true,
+                                        "Padding": [0, 12],
+                                        "SBox": {
+                                            "MinDesiredHeight": 160,
+                                            "Padding": [12, 12],
+                                            "Child": {
+                                                "SBorder": {
+                                                    "Color": [0.05, 0.06, 0.08, 1.0],
+                                                    "Padding": 14,
+                                                    "Child": {
+                                                        "STextBlock": {
+                                                            "Text": "中间区可放预览、图表或长文；外围两栏保持常显。",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.48, 0.5, 0.56, 1.0]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "AutoHeight": true,
+                                        "SHorizontalBox": {
+                                            "Slots": [
+                                                {
+                                                    "FillWidth": 1,
+                                                    "SButton": {
+                                                        "Text": "主",
+                                                        "FontSize": 11,
+                                                        "ButtonColor": [0.25, 0.42, 0.65, 1.0],
+                                                        "Padding": [12, 7]
+                                                    }
+                                                },
+                                                {
+                                                    "Padding": [8, 0],
+                                                    "AutoWidth": true,
+                                                    "SButton": {
+                                                        "Text": "次",
+                                                        "FontSize": 11,
+                                                        "ButtonColor": [0.2, 0.21, 0.24, 1.0],
+                                                        "Padding": [12, 7]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "AutoWidth": true,
+                    "Padding": [8, 0],
+                    "VAlign": "Fill",
+                    "SBox": {
+                        "WidthOverride": 196,
+                        "Child": {
+                            "SBorder": {
+                                "Color": [0.09, 0.08, 0.1, 1.0],
+                                "Padding": 12,
+                                "Child": {
+                                    "SVerticalBox": {
+                                        "Slots": [
+                                            {
+                                                "AutoHeight": true,
+                                                "STextBlock": {
+                                                    "Text": "右",
+                                                    "FontSize": 13,
+                                                    "FontStyle": "Automation.ReportHeader",
+                                                    "FontColor": [0.78, 0.85, 1.0, 1.0]
+                                                }
+                                            },
+                                            {
+                                                "AutoHeight": true,
+                                                "Padding": [0, 8],
+                                                "STextBlock": {
+                                                    "Text": "属性 / 详情",
+                                                    "FontSize": 11,
+                                                    "FontColor": [0.5, 0.53, 0.6, 1.0]
+                                                }
+                                            },
+                                            {
+                                                "AutoHeight": true,
+                                                "Padding": [0, 10],
+                                                "HAlign": "Center",
+                                                "SAssetThumbnail": {
+                                                    "ObjectPath": "/Engine/EditorResources/S_Actor.S_Actor",
+                                                    "Width": 96,
+                                                    "Height": 96
+                                                }
+                                            },
+                                            {
+                                                "AutoHeight": true,
+                                                "Padding": [0, 10],
+                                                "SBorder": {
+                                                    "Color": [0.06, 0.07, 0.09, 1.0],
+                                                    "Padding": 8,
+                                                    "Child": {
+                                                        "SCheckBox": {
+                                                            "Padding": 2,
+                                                            "Content": [
+                                                                {
+                                                                    "STextBlock": {
+                                                                        "Text": "同步检视",
+                                                                        "FontSize": 11,
+                                                                        "FontColor": [0.65, 0.68, 0.74, 1.0]
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}
