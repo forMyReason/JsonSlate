@@ -1,0 +1,66 @@
+﻿{
+    "TabLabel": "User 07 - 混合布局",
+    "Root": {
+        "SHorizontalBox": {
+            "Slots": [
+                {
+                    "Padding": [10, 6],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "左栏标题",
+                                    "FontSize": 15,
+                                    "FontColor": [1.0, 1.0, 0.85, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 4],
+                                "STextBlock": {
+                                    "Text": "左栏说明文字",
+                                    "FontSize": 12
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [10, 6],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "A",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center"
+                                            }
+                                        },
+                                        {
+                                            "Padding": [6, 0],
+                                            "SButton": {
+                                                "Text": "B",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center"
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "STextBlock": {
+                                    "Text": "右下提示",
+                                    "FontSize": 11,
+                                    "FontColor": [0.65, 0.65, 0.65, 1.0]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

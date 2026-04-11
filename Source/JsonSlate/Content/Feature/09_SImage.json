@@ -1,0 +1,92 @@
+{
+    "TabLabel": "User 09 - SImage 图像",
+    "Root": {
+        "SVerticalBox": {
+            "Slots": [
+                {
+                    "STextBlock": {
+                        "Text": "SImage · 纹理与着色",
+                        "FontSize": 15,
+                        "FontStyle": "Automation.ReportHeader",
+                        "FontColor": [0.92, 0.94, 1.0, 1.0]
+                    }
+                },
+                {
+                    "Padding": [0, 6],
+                    "STextBlock": {
+                        "Text": "使用引擎内置白贴图 + Tint 模拟图标色块；可将 Texture 换成你项目中的 /Game/... 资源路径。",
+                        "FontSize": 11,
+                        "FontColor": [0.55, 0.58, 0.65, 1.0]
+                    }
+                },
+                {
+                    "Padding": [0, 14],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "Padding": [0, 0],
+                                "SImage": {
+                                    "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+                                    "DesiredSize": [72, 72],
+                                    "Tint": [0.35, 0.55, 0.92, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [16, 0],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "主色块",
+                                                "FontSize": 13,
+                                                "FontColor": [0.88, 0.9, 0.95, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 6],
+                                            "STextBlock": {
+                                                "Text": "DesiredSize：绘制尺寸\nTint：RGBA 着色\n可选 Width / Height：外包 SBox",
+                                                "FontSize": 11,
+                                                "FontColor": [0.62, 0.65, 0.72, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 16],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SImage": {
+                                    "Image": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+                                    "ImageSize": [40, 40],
+                                    "Tint": [0.45, 0.78, 0.55, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [12, 0],
+                                "SImage": {
+                                    "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+                                    "DesiredSize": [40, 40],
+                                    "Tint": [0.95, 0.55, 0.45, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [12, 0],
+                                "STextBlock": {
+                                    "Text": "Image 与 Texture 字段等价；小尺寸并排便于对比。",
+                                    "FontSize": 11,
+                                    "FontColor": [0.58, 0.6, 0.66, 1.0]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,54 @@
+﻿{
+    "TabLabel": "User 03 - 文本样式",
+    "Root": {
+        "SVerticalBox": {
+            "Slots": [
+                {
+                    "Padding": [0, 2],
+                    "STextBlock": {
+                        "Text": "默认字号（未设置 FontSize）",
+                        "FontColor": [0.7, 0.7, 0.7, 1.0]
+                    }
+                },
+                {
+                    "Padding": [0, 2],
+                    "STextBlock": {
+                        "Text": "FontSize 18 + 绿色",
+                        "FontSize": 18,
+                        "FontStyle": "Automation.ReportHeader",
+                        "FontColor": [0.3, 0.9, 0.4, 1.0]
+                    }
+                },
+                {
+                    "Padding": [0, 2],
+                    "STextBlock": {
+                        "Text": "FontSize 22 + 橙色",
+                        "FontSize": 22,
+                        "FontColor": [1.0, 0.6, 0.2, 1.0]
+                    }
+                },
+                {
+                    "Padding": [0, 8],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "横向并排",
+                                    "FontSize": 14
+                                }
+                            },
+                            {
+                                "Padding": [12, 0],
+                                "STextBlock": {
+                                    "Text": "第二列",
+                                    "FontSize": 14,
+                                    "FontColor": [0.5, 0.8, 1.0, 1.0]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

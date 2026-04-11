@@ -1,0 +1,306 @@
+﻿{
+    "TabLabel": "14 动画 / Sequencer 与 Notify",
+    "Root": {
+        "SHorizontalBox": {
+            "Slots": [
+                {
+                    "Padding": [6, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "序列资产",
+                                    "FontSize": 13,
+                                    "FontStyle": "Automation.ReportHeader",
+                                    "FontColor": [0.92, 0.94, 1.0, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SBorder": {
+                                                "Color": [0.14, 0.16, 0.22, 1.0],
+                                                "Padding": 8
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 4],
+                                "STextBlock": {
+                                    "Text": "LS_Cutscene_Intro",
+                                    "FontSize": 12,
+                                    "FontColor": [0.75, 0.88, 1.0, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 2],
+                                "STextBlock": {
+                                    "Text": "帧率：30 · 时长 00:02:14",
+                                    "FontSize": 10,
+                                    "FontColor": [0.55, 0.58, 0.62, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 10],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "打开 Sequencer",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.22, 0.45, 0.78, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [6, 0],
+                                            "SButton": {
+                                                "Text": "烘焙控制 rig",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [10, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "Notify 轨道概览",
+                                                "FontSize": 14,
+                                                "FontStyle": "Automation.ReportHeader",
+                                                "FontColor": [1.0, 0.92, 0.82, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [12, 0],
+                                            "SButton": {
+                                                "Text": "同步到蒙太奇",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        },
+                                        {
+                                            "Padding": [6, 0],
+                                            "SButton": {
+                                                "Text": "验证命名规范",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.4, 0.35, 0.55, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 8],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "Footstep_L",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.88, 0.9, 0.95, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [10, 0],
+                                                        "SBorder": {
+                                                            "Color": [0.25, 0.55, 0.35, 1.0],
+                                                            "Padding": 4
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "STextBlock": {
+                                                            "Text": "帧 12 · 34 · 56",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.5, 0.85, 0.55, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "PlayVFX_Muzzle",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.88, 0.9, 0.95, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [10, 0],
+                                                        "SBorder": {
+                                                            "Color": [0.55, 0.35, 0.65, 1.0],
+                                                            "Padding": 4
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "STextBlock": {
+                                                            "Text": "依赖 NS_GunFlash",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.75, 0.65, 0.95, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "Audio_CasingDrop",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.75, 0.78, 0.82, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [10, 0],
+                                                        "SBorder": {
+                                                            "Color": [0.45, 0.45, 0.5, 1.0],
+                                                            "Padding": 4
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "STextBlock": {
+                                                            "Text": "警告：无 Attenuation",
+                                                            "FontSize": 10,
+                                                            "FontColor": [1.0, 0.65, 0.35, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 10],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "批量偏移 ±1 帧",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        },
+                                        {
+                                            "Padding": [8, 0],
+                                            "SButton": {
+                                                "Text": "导出 Notify CSV",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.25, 0.5, 0.42, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [8, 0],
+                                            "SButton": {
+                                                "Text": "在内容浏览器定位",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [8, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "预览 / 碰撞",
+                                    "FontSize": 13,
+                                    "FontStyle": "Automation.ReportHeader",
+                                    "FontColor": [0.9, 1.0, 0.92, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 8],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SBorder": {
+                                                "Color": [0.18, 0.28, 0.2, 1.0],
+                                                "Padding": 10
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "STextBlock": {
+                                    "Text": "根运动：已启用 · 物理资产：PHYS_Hero",
+                                    "FontSize": 10,
+                                    "FontColor": [0.65, 0.72, 0.68, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 8],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "PIE 预览",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 11,
+                                                "ButtonColor": [0.2, 0.55, 0.3, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [8, 0],
+                                            "SButton": {
+                                                "Text": "显示 Notify 调试",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 11
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

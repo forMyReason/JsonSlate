@@ -1,0 +1,75 @@
+﻿{
+    "TabLabel": "Python Button Example",
+    "InitPyCmd": "init_sample.py",
+    "Root": {
+        "SHorizontalBox": {
+            "Slots": [
+                {
+                    "SButton": {
+                        "Text": "Hahaha",
+                        "FontSize" : 30,
+                        "HAlign": "Center",
+                        "VAlign": "Center",
+                        "Padding": [0, 2]
+                    }
+                },
+                {
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "Click Me Here",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center"
+                                            }
+                                        },
+                                        {
+                                            "SButton": {
+                                                "Text": "Click Me Here",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center"
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "SButton": {
+                                    "Text": "Export Actor to Json",
+                                    "HAlign": "Center",
+                                    "FontSize": 18,
+                                    "Padding": [
+                                        0,
+                                        2
+                                    ],
+                                    "VAlign": "Center",
+                                    "OnClick": "export_actor_json.py"
+                                }
+                            },
+                            {
+                                "SButton": {
+                                    "Padding": [
+                                        0,
+                                        2
+                                    ],
+                                    "ButtonColor": [
+                                        0,
+                                        0.1,
+                                        1,
+                                        1
+                                    ],
+                                    "Text": "Click Me Here",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center"
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

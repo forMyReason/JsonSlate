@@ -1,0 +1,318 @@
+﻿{
+    "TabLabel": "12 联机 / 会话与服务器",
+    "Root": {
+        "SHorizontalBox": {
+            "Slots": [
+                {
+                    "Padding": [6, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "会话列表",
+                                                "FontSize": 14,
+                                                "FontStyle": "Automation.ReportHeader",
+                                                "FontColor": [0.9, 0.95, 1.0, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [12, 0],
+                                            "SButton": {
+                                                "Text": "刷新 Ping",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        },
+                                        {
+                                            "Padding": [6, 0],
+                                            "SButton": {
+                                                "Text": "仅显示好友房",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.35, 0.4, 0.55, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 8],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SBorder": {
+                                                "Color": [0.18, 0.22, 0.3, 1.0],
+                                                "Padding": 6
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "▌ 亚服-1",
+                                                            "FontSize": 12,
+                                                            "FontColor": [0.85, 0.9, 1.0, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [10, 0],
+                                                        "STextBlock": {
+                                                            "Text": "24/32",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.55, 0.95, 0.55, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "STextBlock": {
+                                                            "Text": "32ms",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.6, 0.75, 1.0, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "▌ 亚服-2（自定义）",
+                                                            "FontSize": 12,
+                                                            "FontColor": [0.75, 0.8, 0.9, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [10, 0],
+                                                        "STextBlock": {
+                                                            "Text": "8/16",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.95, 0.75, 0.35, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "STextBlock": {
+                                                            "Text": "58ms",
+                                                            "FontSize": 10,
+                                                            "FontColor": [1.0, 0.65, 0.35, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "▌ 欧服-测试",
+                                                            "FontSize": 12,
+                                                            "FontColor": [0.65, 0.7, 0.78, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [10, 0],
+                                                        "STextBlock": {
+                                                            "Text": "维护中",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.55, 0.55, 0.6, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 10],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "快速匹配",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 11,
+                                                "ButtonColor": [0.22, 0.5, 0.85, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [8, 0],
+                                            "SButton": {
+                                                "Text": "创建房间",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 11
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [10, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "房间详情",
+                                    "FontSize": 14,
+                                    "FontStyle": "Automation.ReportHeader",
+                                    "FontColor": [1.0, 0.95, 0.9, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 8],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SBorder": {
+                                                "Color": [0.25, 0.2, 0.35, 1.0],
+                                                "Padding": 10
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 8],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "地图：L_Suburbs_Night · 模式：占点 · 回合 3/5",
+                                                "FontSize": 11,
+                                                "FontColor": [0.88, 0.88, 0.92, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "STextBlock": {
+                                                "Text": "EAC：已启用 · 语音：队伍 · 延迟补偿：开启",
+                                                "FontSize": 10,
+                                                "FontColor": [0.55, 0.6, 0.65, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "STextBlock": {
+                                                "Text": "邀请码：XJ9K-2PLQ（仅展示，复制需接逻辑）",
+                                                "FontSize": 11,
+                                                "FontColor": [0.75, 0.9, 1.0, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 10],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "加入游戏",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 12,
+                                                "ButtonColor": [0.18, 0.55, 0.28, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "SButton": {
+                                                "Text": "观战",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 12
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "SButton": {
+                                                "Text": "举报房间",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 11,
+                                                "ButtonColor": [0.5, 0.22, 0.2, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 12],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SVerticalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "队伍 A",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.7, 0.85, 1.0, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [0, 4],
+                                                        "STextBlock": {
+                                                            "Text": "Player1 · Player2 · （空位）",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.55, 0.58, 0.62, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [20, 0],
+                                            "SVerticalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "队伍 B",
+                                                            "FontSize": 11,
+                                                            "FontColor": [1.0, 0.75, 0.7, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [0, 4],
+                                                        "STextBlock": {
+                                                            "Text": "Player3 · Player4 · Player5",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.55, 0.58, 0.62, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,16 @@
+﻿{
+    "SHorizontalBox":
+    {
+        "Slots": [
+            {
+                "SButton":
+                {
+                    "Text": "Click Me Here",
+                    "HAlign": "Center",
+                    "VAlign": "Center",
+                    "Color" : [0.5, 0.6 , 0.3 ,0.9]
+                }
+            }
+        ]
+    }
+}

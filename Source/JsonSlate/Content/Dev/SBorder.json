@@ -1,0 +1,30 @@
+﻿{
+    "SHorizontalBox":
+    {
+        "Slots": [
+            {
+                "SBorder": {
+                    "Color": [0, 1, 0, 1],
+                    "BorderImage":
+                    {
+                        "Style": "FEditorStyle",
+                        "Brush": "DashedBorder"
+                    },
+                    "Padding": 16
+                }
+            },
+            {
+                "HAlign": "Right",
+                "SBorder": {
+                    "BorderBackgroundColor": [1, 0, 1, 1],
+                    "BorderImage": 
+                    {
+                        "Style": "FEditorStyle",
+                        "Brush": "DashedBorder"
+                    },
+                    "Padding": 16
+                }
+            }
+        ]
+    }
+}

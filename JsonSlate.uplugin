@@ -1,0 +1,23 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "JsonSlate",
+  "Description": "通过 JSON 描述生成 Slate 编辑器 UI，支持热重载与 Python 脚本联动。",
+  "Category": "Other",
+  "CreatedBy": "LiDanyang",
+  "CreatedByURL": "",
+  "DocsURL": "",
+  "MarketplaceURL": "",
+  "CanContainContent": false,
+  "IsBetaVersion": true,
+  "IsExperimentalVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "JsonSlate",
+      "Type": "Editor",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

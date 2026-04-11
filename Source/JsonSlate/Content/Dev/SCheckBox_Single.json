@@ -1,0 +1,14 @@
+﻿{
+    "SCheckBox":
+    {
+        "Content": {
+            "STextBlock":
+            {
+                "Text": "B",
+                "Color": [0.1,0.1,0.1,1.0],
+                "Size": 10.0,
+                "Style": "Automation.ReportHeader"
+            }
+        }
+    }
+}

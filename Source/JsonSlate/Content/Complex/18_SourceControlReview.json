@@ -1,0 +1,350 @@
+﻿{
+    "TabLabel": "18 版本管理 / 提交与审查",
+    "InitPyCmd": "print('[JsonSlate] 18 版本管理面板（UI 样例）')",
+    "Root": {
+        "SHorizontalBox": {
+            "Slots": [
+                {
+                    "Padding": [6, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "变更列表",
+                                    "FontSize": 14,
+                                    "FontStyle": "Automation.ReportHeader",
+                                    "FontColor": [0.88, 0.92, 1.0, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "刷新",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        },
+                                        {
+                                            "Padding": [6, 0],
+                                            "SButton": {
+                                                "Text": "仅我的",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.35, 0.42, 0.55, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 8],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "CL 48291",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.65, 0.85, 1.0, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "STextBlock": {
+                                                            "Text": "feat: Hero anim notifies",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.8, 0.82, 0.85, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "CL 48288",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.55, 0.6, 0.65, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "STextBlock": {
+                                                            "Text": "fix: Niagara LOD 泄漏",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.65, 0.68, 0.72, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "CL 48270",
+                                                            "FontSize": 11,
+                                                            "FontColor": [0.55, 0.6, 0.65, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "STextBlock": {
+                                                            "Text": "chore: 光照构建脚本",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.55, 0.58, 0.6, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [10, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "待提交文件 · CL 48291",
+                                                "FontSize": 13,
+                                                "FontStyle": "Automation.ReportHeader",
+                                                "FontColor": [1.0, 0.94, 0.88, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "SButton": {
+                                                "Text": "全选",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        },
+                                        {
+                                            "Padding": [6, 0],
+                                            "SButton": {
+                                                "Text": "还原未暂存",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.55, 0.28, 0.22, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 8],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "M  Content/.../LS_Intro.uasset",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.85, 0.88, 0.92, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "SBorder": {
+                                                            "Color": [0.35, 0.45, 0.28, 1.0],
+                                                            "Padding": 3
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [6, 0],
+                                                        "STextBlock": {
+                                                            "Text": "+120 -8",
+                                                            "FontSize": 9,
+                                                            "FontColor": [0.5, 0.85, 0.55, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 3],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "M  Source/.../NotifyBridge.cpp",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.75, 0.78, 0.82, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "SBorder": {
+                                                            "Color": [0.45, 0.38, 0.25, 1.0],
+                                                            "Padding": 3
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [6, 0],
+                                                        "STextBlock": {
+                                                            "Text": "+44 -0",
+                                                            "FontSize": 9,
+                                                            "FontColor": [0.55, 0.75, 1.0, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 3],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "A  Config/DefaultEngine.ini",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.65, 0.68, 0.72, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "SBorder": {
+                                                            "Color": [0.25, 0.35, 0.5, 1.0],
+                                                            "Padding": 3
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [6, 0],
+                                                        "STextBlock": {
+                                                            "Text": "新增",
+                                                            "FontSize": 9,
+                                                            "FontColor": [0.45, 0.65, 0.95, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 10],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "对比上一版本",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        },
+                                        {
+                                            "Padding": [8, 0],
+                                            "SButton": {
+                                                "Text": "关联 Jira",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.35, 0.45, 0.65, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [8, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "提交说明",
+                                    "FontSize": 12,
+                                    "FontColor": [0.85, 0.9, 0.95, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SBorder": {
+                                                "Color": [0.16, 0.17, 0.2, 1.0],
+                                                "Padding": 10
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "STextBlock": {
+                                    "Text": "（多行描述占位）修复 Notify 帧对齐；附带 DT 本地化键更新。",
+                                    "FontSize": 10,
+                                    "FontColor": [0.55, 0.58, 0.62, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 12],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "提交",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 12,
+                                                "ButtonColor": [0.2, 0.52, 0.32, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "SButton": {
+                                                "Text": "搁置",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 11
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "SButton": {
+                                                "Text": "请求代码审查",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 11,
+                                                "ButtonColor": [0.28, 0.45, 0.75, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

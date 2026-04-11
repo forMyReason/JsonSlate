@@ -1,0 +1,11 @@
+﻿{
+    "WidgetType": "SCheckBox",
+    "Padding": 2.5,
+    "Content": {
+        "WidgetType": "STextBlock",
+        "Text": "ABCDEFG",
+        "Color": [0.1,0.1,0.1,1.0],
+        "FontSize": 30.0,
+        "Font": "Automation.ReportHeader"
+    }
+}

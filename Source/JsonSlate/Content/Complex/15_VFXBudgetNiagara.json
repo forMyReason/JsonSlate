@@ -1,0 +1,301 @@
+﻿{
+    "TabLabel": "15 VFX / Niagara 与性能预算",
+    "Root": {
+        "SVerticalBox": {
+            "Slots": [
+                {
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "FX 预算监控 · 关卡流送单元",
+                                    "FontSize": 16,
+                                    "FontStyle": "Automation.ReportHeader",
+                                    "FontColor": [0.85, 0.92, 1.0, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [14, 0],
+                                "SButton": {
+                                    "Text": "抓取 GPU 快照",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center",
+                                    "FontSize": 11,
+                                    "ButtonColor": [0.35, 0.4, 0.75, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [8, 0],
+                                "SButton": {
+                                    "Text": "清空统计",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center",
+                                    "FontSize": 11
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 6],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SBorder": {
+                                    "Color": [0.45, 0.25, 0.55, 1.0],
+                                    "Padding": 5
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 8],
+                    "STextBlock": {
+                        "Text": "发射器实例（模拟）",
+                        "FontSize": 12,
+                        "FontColor": [0.95, 0.85, 1.0, 1.0]
+                    }
+                },
+                {
+                    "Padding": [0, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "NS_Explosion_Core",
+                                                "FontSize": 11,
+                                                "FontColor": [0.9, 0.9, 0.95, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "STextBlock": {
+                                                "Text": "粒子 12k / 预算 20k",
+                                                "FontSize": 10,
+                                                "FontColor": [0.45, 0.9, 0.5, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [8, 0],
+                                            "SButton": {
+                                                "Text": "打开系统",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 4],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "NS_SmokeColumn_Loop",
+                                                "FontSize": 11,
+                                                "FontColor": [0.85, 0.85, 0.9, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "STextBlock": {
+                                                "Text": "粒子 28k / 预算 20k",
+                                                "FontSize": 10,
+                                                "FontColor": [1.0, 0.45, 0.4, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [8, 0],
+                                            "SButton": {
+                                                "Text": "强制 LOD1",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.55, 0.35, 0.2, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 4],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "NS_UI_Glitter",
+                                                "FontSize": 11,
+                                                "FontColor": [0.75, 0.78, 0.85, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "STextBlock": {
+                                                "Text": "UI 层 · 固定开销低",
+                                                "FontSize": 10,
+                                                "FontColor": [0.55, 0.75, 1.0, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [8, 0],
+                                            "SButton": {
+                                                "Text": "标记常驻",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.3, 0.45, 0.55, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 12],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "平台档",
+                                                "FontSize": 11,
+                                                "FontColor": [0.8, 0.85, 0.9, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 6],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "SButton": {
+                                                            "Text": "PC 高",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10,
+                                                            "ButtonColor": [0.22, 0.5, 0.85, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [6, 0],
+                                                        "SButton": {
+                                                            "Text": "主机",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [6, 0],
+                                                        "SButton": {
+                                                            "Text": "移动端",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10,
+                                                            "ButtonColor": [0.4, 0.45, 0.5, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [20, 0],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "批处理建议",
+                                                "FontSize": 11,
+                                                "FontColor": [0.85, 0.8, 0.75, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 6],
+                                            "STextBlock": {
+                                                "Text": "合并 3 个相似烟雾为 Variant · 减少 Draw",
+                                                "FontSize": 10,
+                                                "FontColor": [0.55, 0.58, 0.62, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "SButton": {
+                                                            "Text": "生成差异报告",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "SButton": {
+                                                            "Text": "指派 TA",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10,
+                                                            "ButtonColor": [0.45, 0.38, 0.55, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 10],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SBorder": {
+                                    "Color": [0.12, 0.14, 0.18, 1.0],
+                                    "Padding": 8
+                                }
+                            },
+                            {
+                                "Padding": [10, 0],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "Niagara Debugger 摘要",
+                                                "FontSize": 11,
+                                                "FontColor": [0.7, 0.75, 0.85, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "STextBlock": {
+                                                "Text": "GPU Sim Tick 2.1ms · Readback 0 次",
+                                                "FontSize": 10,
+                                                "FontColor": [0.5, 0.55, 0.6, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

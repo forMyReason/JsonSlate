@@ -1,0 +1,30 @@
+﻿{
+    "TabLabel": "User 05 - 横向槽位 SBorder",
+    "Root": {
+        "SHorizontalBox": {
+            "Slots": [
+                {
+                    "Padding": [6, 4],
+                    "SBorder": {
+                        "Color": [0.15, 0.35, 0.55, 1.0],
+                        "Padding": 12
+                    }
+                },
+                {
+                    "Padding": [6, 4],
+                    "SBorder": {
+                        "Color": [0.45, 0.25, 0.15, 1.0],
+                        "Padding": 8
+                    }
+                },
+                {
+                    "Padding": [6, 4],
+                    "STextBlock": {
+                        "Text": "SBorder 仅出现在 SHorizontalBox 的 Slots 中；当前实现不挂载子控件，仅背景色与内边距。",
+                        "FontSize": 12
+                    }
+                }
+            ]
+        }
+    }
+}

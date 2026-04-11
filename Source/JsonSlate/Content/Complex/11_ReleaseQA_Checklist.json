@@ -1,0 +1,308 @@
+﻿{
+    "TabLabel": "11 发版 / QA 检查单",
+    "Root": {
+        "SVerticalBox": {
+            "Slots": [
+                {
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "版本健康度 · Release Gate",
+                                    "FontSize": 17,
+                                    "FontStyle": "Automation.ReportHeader",
+                                    "FontColor": [1.0, 0.95, 0.85, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [20, 0],
+                                "STextBlock": {
+                                    "Text": "Build 1.4.0-rc3",
+                                    "FontSize": 12,
+                                    "FontColor": [0.65, 0.85, 1.0, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [14, 0],
+                                "SButton": {
+                                    "Text": "刷新状态",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center",
+                                    "FontSize": 11
+                                }
+                            },
+                            {
+                                "Padding": [8, 0],
+                                "SButton": {
+                                    "Text": "导出 PDF 报告",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center",
+                                    "FontSize": 11,
+                                    "ButtonColor": [0.22, 0.48, 0.78, 1.0]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 6],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SBorder": {
+                                    "Color": [0.35, 0.28, 0.15, 1.0],
+                                    "Padding": 4
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 8],
+                    "STextBlock": {
+                        "Text": "阻断项（必须通过）",
+                        "FontSize": 13,
+                        "FontColor": [1.0, 0.45, 0.4, 1.0]
+                    }
+                },
+                {
+                    "Padding": [0, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "[崩溃] 主流程关卡无 PIE 崩溃",
+                                                "FontSize": 11,
+                                                "FontColor": [0.9, 0.9, 0.92, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "STextBlock": {
+                                                "Text": "状态：通过",
+                                                "FontSize": 10,
+                                                "FontColor": [0.4, 0.95, 0.5, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "SButton": {
+                                                "Text": "查看用例",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 4],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "[性能] 目标平台帧时间预算",
+                                                "FontSize": 11,
+                                                "FontColor": [0.9, 0.9, 0.92, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "STextBlock": {
+                                                "Text": "状态：待复测",
+                                                "FontSize": 10,
+                                                "FontColor": [1.0, 0.78, 0.3, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "SButton": {
+                                                "Text": "打开 Trace",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.4, 0.35, 0.2, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 10],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SBorder": {
+                                    "Color": [0.2, 0.25, 0.32, 1.0],
+                                    "Padding": 3
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 6],
+                    "STextBlock": {
+                        "Text": "建议项（可带风险上线）",
+                        "FontSize": 13,
+                        "FontColor": [0.85, 0.9, 1.0, 1.0]
+                    }
+                },
+                {
+                    "Padding": [0, 4],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "本地化：缺失键 12 条",
+                                                "FontSize": 11,
+                                                "FontColor": [0.8, 0.8, 0.85, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 6],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "SButton": {
+                                                            "Text": "导出 CSV",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [6, 0],
+                                                        "SButton": {
+                                                            "Text": "忽略本版本",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10,
+                                                            "ButtonColor": [0.45, 0.45, 0.5, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [16, 0],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "音频：响度峰值告警",
+                                                "FontSize": 11,
+                                                "FontColor": [0.8, 0.8, 0.85, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 6],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "SButton": {
+                                                            "Text": "打开 Wwise 报告",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [6, 0],
+                                                        "SButton": {
+                                                            "Text": "指派 TA",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10,
+                                                            "ButtonColor": [0.25, 0.45, 0.55, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 12],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SBorder": {
+                                    "Color": [0.12, 0.35, 0.22, 1.0],
+                                    "Padding": 8
+                                }
+                            },
+                            {
+                                "Padding": [12, 0],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "签核区",
+                                                "FontSize": 12,
+                                                "FontColor": [0.75, 1.0, 0.8, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 6],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "SButton": {
+                                                            "Text": "制作人通过",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 11,
+                                                            "ButtonColor": [0.2, 0.55, 0.32, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "SButton": {
+                                                            "Text": "QA 负责人通过",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 11,
+                                                            "ButtonColor": [0.22, 0.45, 0.75, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "SButton": {
+                                                            "Text": "驳回并通知 Slack",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 11,
+                                                            "ButtonColor": [0.6, 0.22, 0.2, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,348 @@
+﻿{
+    "TabLabel": "09 内容浏览器 / 资源管线",
+    "Root": {
+        "SHorizontalBox": {
+            "Slots": [
+                {
+                    "Padding": [6, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "内容源",
+                                    "FontSize": 13,
+                                    "FontStyle": "Automation.ReportHeader",
+                                    "FontColor": [0.95, 0.95, 1.0, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 4],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "全部展开",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        },
+                                        {
+                                            "Padding": [4, 0],
+                                            "SButton": {
+                                                "Text": "全部折叠",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.35, 0.35, 0.4, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SBorder": {
+                                                "Color": [0.12, 0.12, 0.14, 1.0],
+                                                "Padding": 8
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 4],
+                                "STextBlock": {
+                                    "Text": "/Game/Characters",
+                                    "FontSize": 11,
+                                    "FontColor": [0.65, 0.8, 1.0, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 2],
+                                "STextBlock": {
+                                    "Text": "/Game/Environments",
+                                    "FontSize": 11,
+                                    "FontColor": [0.55, 0.55, 0.6, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 2],
+                                "STextBlock": {
+                                    "Text": "/Game/UI",
+                                    "FontSize": 11,
+                                    "FontColor": [0.55, 0.55, 0.6, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 2],
+                                "STextBlock": {
+                                    "Text": "/Game/Audio",
+                                    "FontSize": 11,
+                                    "FontColor": [0.45, 0.45, 0.5, 1.0]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [8, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "当前：/Game/Characters/Hero",
+                                                "FontSize": 12,
+                                                "FontColor": [0.9, 0.9, 0.85, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [10, 0],
+                                            "SButton": {
+                                                "Text": "刷新列表",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 11
+                                            }
+                                        },
+                                        {
+                                            "Padding": [6, 0],
+                                            "SButton": {
+                                                "Text": "导入资源",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 11,
+                                                "ButtonColor": [0.2, 0.45, 0.85, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton": {
+                                                "Text": "静态网格体",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        },
+                                        {
+                                            "Padding": [4, 0],
+                                            "SButton": {
+                                                "Text": "骨骼网格体",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        },
+                                        {
+                                            "Padding": [4, 0],
+                                            "SButton": {
+                                                "Text": "纹理",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10
+                                            }
+                                        },
+                                        {
+                                            "Padding": [4, 0],
+                                            "SButton": {
+                                                "Text": "动画",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "FontSize": 10,
+                                                "ButtonColor": [0.4, 0.4, 0.45, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 4],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SBorder": {
+                                                "Color": [0.18, 0.2, 0.24, 1.0],
+                                                "Padding": 10
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "SK_Hero_Main",
+                                                            "FontSize": 12,
+                                                            "FontColor": [1.0, 1.0, 1.0, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [12, 0],
+                                                        "STextBlock": {
+                                                            "Text": "已Cook · LOD0-2",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.5, 0.9, 0.55, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "T_Hero_BC",
+                                                            "FontSize": 12,
+                                                            "FontColor": [0.85, 0.85, 0.9, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [12, 0],
+                                                        "STextBlock": {
+                                                            "Text": "BC1 · 2048",
+                                                            "FontSize": 10,
+                                                            "FontColor": [0.55, 0.55, 0.6, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "STextBlock": {
+                                                            "Text": "A_Hero_Idle",
+                                                            "FontSize": 12,
+                                                            "FontColor": [0.85, 0.85, 0.9, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [12, 0],
+                                                        "STextBlock": {
+                                                            "Text": "待压缩",
+                                                            "FontSize": 10,
+                                                            "FontColor": [1.0, 0.75, 0.35, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "STextBlock": {
+                                    "Text": "提示：选中资源后可在右侧执行批量重导入、修复重定向器、生成缩略图。",
+                                    "FontSize": 10,
+                                    "FontColor": [0.55, 0.58, 0.62, 1.0]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [6, 4],
+                    "SVerticalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "详情 / 操作",
+                                    "FontSize": 13,
+                                    "FontStyle": "Automation.ReportHeader",
+                                    "FontColor": [0.95, 0.95, 1.0, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SBorder": {
+                                                "Color": [0.22, 0.18, 0.28, 1.0],
+                                                "Padding": 12
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 6],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "引用数：14  被Cook：是",
+                                                "FontSize": 11,
+                                                "FontColor": [0.8, 0.8, 0.85, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "STextBlock": {
+                                                "Text": "内存估算：~12.4 MB（编辑器）",
+                                                "FontSize": 10,
+                                                "FontColor": [0.6, 0.6, 0.65, 1.0]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [0, 8],
+                                "SButton": {
+                                    "Text": "在内容浏览器显示",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center",
+                                    "FontSize": 11
+                                }
+                            },
+                            {
+                                "Padding": [0, 4],
+                                "SButton": {
+                                    "Text": "重新导入所选",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center",
+                                    "FontSize": 11,
+                                    "ButtonColor": [0.25, 0.5, 0.35, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [0, 4],
+                                "SButton": {
+                                    "Text": "打开引用查看器",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center",
+                                    "FontSize": 11,
+                                    "ButtonColor": [0.4, 0.35, 0.25, 1.0]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

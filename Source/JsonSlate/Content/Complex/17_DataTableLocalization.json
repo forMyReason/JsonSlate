@@ -1,0 +1,291 @@
+﻿{
+    "TabLabel": "17 数据表 / 本地化流水线",
+    "Root": {
+        "SVerticalBox": {
+            "Slots": [
+                {
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "STextBlock": {
+                                    "Text": "DT_ItemDefinitions · 本地化工作集",
+                                    "FontSize": 15,
+                                    "FontStyle": "Automation.ReportHeader",
+                                    "FontColor": [0.9, 0.95, 1.0, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [12, 0],
+                                "SButton": {
+                                    "Text": "从 CSV 导入",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center",
+                                    "FontSize": 11,
+                                    "ButtonColor": [0.22, 0.48, 0.55, 1.0]
+                                }
+                            },
+                            {
+                                "Padding": [8, 0],
+                                "SButton": {
+                                    "Text": "导出 PO",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center",
+                                    "FontSize": 11
+                                }
+                            },
+                            {
+                                "Padding": [8, 0],
+                                "SButton": {
+                                    "Text": "Gather Text",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center",
+                                    "FontSize": 11,
+                                    "ButtonColor": [0.45, 0.38, 0.65, 1.0]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 6],
+                    "STextBlock": {
+                        "Text": "目标文化：zh-Hans · en · ja · ko（模拟）",
+                        "FontSize": 10,
+                        "FontColor": [0.55, 0.58, 0.62, 1.0]
+                    }
+                },
+                {
+                    "Padding": [0, 8],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SBorder": {
+                                    "Color": [0.2, 0.22, 0.3, 1.0],
+                                    "Padding": 4
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 6],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "行 Key",
+                                                "FontSize": 11,
+                                                "FontColor": [0.75, 0.85, 1.0, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 6],
+                                            "SVerticalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "SHorizontalBox": {
+                                                            "Slots": [
+                                                                {
+                                                                    "STextBlock": {
+                                                                        "Text": "ITEM_POTION_HP",
+                                                                        "FontSize": 11,
+                                                                        "FontColor": [0.9, 0.9, 0.92, 1.0]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "Padding": [10, 0],
+                                                                    "STextBlock": {
+                                                                        "Text": "源：治疗药水",
+                                                                        "FontSize": 10,
+                                                                        "FontColor": [0.65, 0.95, 0.7, 1.0]
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [0, 4],
+                                                        "SHorizontalBox": {
+                                                            "Slots": [
+                                                                {
+                                                                    "STextBlock": {
+                                                                        "Text": "ITEM_SWORD_IRON",
+                                                                        "FontSize": 11,
+                                                                        "FontColor": [0.85, 0.85, 0.9, 1.0]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "Padding": [10, 0],
+                                                                    "STextBlock": {
+                                                                        "Text": "缺失 ja 翻译",
+                                                                        "FontSize": 10,
+                                                                        "FontColor": [1.0, 0.65, 0.35, 1.0]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "Padding": [8, 0],
+                                                                    "SButton": {
+                                                                        "Text": "补全",
+                                                                        "HAlign": "Center",
+                                                                        "VAlign": "Center",
+                                                                        "FontSize": 10
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [0, 4],
+                                                        "SHorizontalBox": {
+                                                            "Slots": [
+                                                                {
+                                                                    "STextBlock": {
+                                                                        "Text": "QUEST_INTRO_01",
+                                                                        "FontSize": 11,
+                                                                        "FontColor": [0.75, 0.78, 0.82, 1.0]
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "Padding": [10, 0],
+                                                                    "STextBlock": {
+                                                                        "Text": "字数 240 · 超 UI 框 2 处",
+                                                                        "FontSize": 10,
+                                                                        "FontColor": [0.95, 0.75, 0.45, 1.0]
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "Padding": [16, 0],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "校验规则",
+                                                "FontSize": 11,
+                                                "FontColor": [0.85, 0.9, 0.75, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 6],
+                                            "STextBlock": {
+                                                "Text": "禁止 {name} 以外占位符",
+                                                "FontSize": 10,
+                                                "FontColor": [0.55, 0.58, 0.6, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 4],
+                                            "STextBlock": {
+                                                "Text": "RTL 预览：未覆盖",
+                                                "FontSize": 10,
+                                                "FontColor": [0.55, 0.58, 0.6, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 10],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "SButton": {
+                                                            "Text": "运行校验",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10,
+                                                            "ButtonColor": [0.25, 0.52, 0.35, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "SButton": {
+                                                            "Text": "生成差异表",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Padding": [0, 12],
+                    "SHorizontalBox": {
+                        "Slots": [
+                            {
+                                "SBorder": {
+                                    "Color": [0.15, 0.25, 0.2, 1.0],
+                                    "Padding": 8
+                                }
+                            },
+                            {
+                                "Padding": [12, 0],
+                                "SVerticalBox": {
+                                    "Slots": [
+                                        {
+                                            "STextBlock": {
+                                                "Text": "Cook 语言包",
+                                                "FontSize": 11,
+                                                "FontColor": [0.75, 1.0, 0.85, 1.0]
+                                            }
+                                        },
+                                        {
+                                            "Padding": [0, 6],
+                                            "SHorizontalBox": {
+                                                "Slots": [
+                                                    {
+                                                        "SButton": {
+                                                            "Text": "仅增量",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "SButton": {
+                                                            "Text": "全量重打 Pak",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10,
+                                                            "ButtonColor": [0.55, 0.35, 0.2, 1.0]
+                                                        }
+                                                    },
+                                                    {
+                                                        "Padding": [8, 0],
+                                                        "SButton": {
+                                                            "Text": "打开 Loc Dashboard",
+                                                            "HAlign": "Center",
+                                                            "VAlign": "Center",
+                                                            "FontSize": 10,
+                                                            "ButtonColor": [0.3, 0.45, 0.75, 1.0]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

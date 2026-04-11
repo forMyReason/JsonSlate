@@ -1,0 +1,70 @@
+﻿{
+    "InitPyCmd" : "print('Click Me InitPycmd')",
+    "TabLabel" : "123131",
+    "InitTabSize" : [600, 100],
+    "Root" :
+    {
+        "SHorizontalBox": {
+            "Slots": [
+                {
+                    "SButton":
+                    {
+                        "Text": "Click Me haha",
+                        "HAlign": "Center",
+                        "VAlign": "Center",
+                        "Padding" : [0, 2]
+                    }
+                },
+                {
+                    "SVerticalBox":{
+                        "Slots": [
+                            {
+                                "SHorizontalBox": {
+                                    "Slots": [
+                                        {
+                                            "SButton":
+                                            {
+                                                "Text": "fadfadsfad",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center",
+                                                "OnClick" : "1212113123131.py"
+                                            }
+                                        },
+                                        {
+                                            "SButton":
+                                            {
+                                                "Text": "Click Me Here",
+                                                "HAlign": "Center",
+                                                "VAlign": "Center"
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "SButton":
+                                {
+                                    "Text": "Export Actor to Json",
+                                    "HAlign": "Center",
+                                    "Padding" : [0, 2],
+                                    "VAlign": "Center"
+                                }
+                            },
+                            {
+                                "SButton":
+                                {
+                                    "Padding" : [0, 2],
+                                    "ButtonColor" : [0, 0.366198, 1, 1],
+                                    "Text": "Click Me Here",
+                                    "HAlign": "Center",
+                                    "VAlign": "Center"
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}
+    
