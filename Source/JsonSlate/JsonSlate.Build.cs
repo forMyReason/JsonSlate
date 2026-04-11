@@ -44,8 +44,6 @@ public class JsonSlate : ModuleRules
 				"Engine",
 				"Slate",
 				"SlateCore",
-				"DatasmithCore",
-				"DatasmithContent",
 				"Json",
 				"JsonUtilities",
 				"PythonScriptPlugin",
