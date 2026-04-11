@@ -4,308 +4,336 @@
         "SVerticalBox": {
             "Slots": [
                 {
-                    "SHorizontalBox": {
-                        "Slots": [
-                            {
-                                "SBorder": {
-                                    "Color": [0.15, 0.22, 0.38, 1.0],
-                                    "Padding": 10
-                                }
+                    "AutoHeight": true,
+                    "SBorder": {
+                        "Color": [0.05, 0.08, 0.14, 1.0],
+                        "Padding": 16,
+                        "Child": {
+                            "SHorizontalBox": {
+                                "Slots": [
+                                    {
+                                        "AutoWidth": true,
+                                        "VAlign": "Center",
+                                        "SImage": {
+                                            "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+                                            "DesiredSize": [4, 24],
+                                            "Tint": [0.35, 0.55, 0.95, 1.0]
+                                        }
+                                    },
+                                    {
+                                        "Padding": [12, 0],
+                                        "FillWidth": 1,
+                                        "VAlign": "Center",
+                                        "SVerticalBox": {
+                                            "Slots": [
+                                                {
+                                                    "AutoHeight": true,
+                                                    "STextBlock": {
+                                                        "Text": "打包管线",
+                                                        "FontSize": 17,
+                                                        "FontStyle": "Automation.ReportHeader",
+                                                        "FontColor": [0.94, 0.95, 1.0, 1.0]
+                                                    }
+                                                },
+                                                {
+                                                    "AutoHeight": true,
+                                                    "Padding": [0, 4],
+                                                    "STextBlock": {
+                                                        "Text": "配置：Shipping · 无编辑器 · 压缩 Pak",
+                                                        "FontSize": 11,
+                                                        "FontColor": [0.5, 0.58, 0.75, 1.0]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
                             }
-                        ]
+                        }
                     }
                 },
                 {
-                    "Padding": [0, 6],
-                    "SHorizontalBox": {
-                        "Slots": [
-                            {
-                                "STextBlock": {
-                                    "Text": "打包管线",
-                                    "FontSize": 16,
-                                    "FontStyle": "Automation.ReportHeader",
-                                    "FontColor": [1.0, 1.0, 1.0, 1.0]
-                                }
-                            },
-                            {
-                                "Padding": [16, 0],
-                                "STextBlock": {
-                                    "Text": "配置：Shipping · 无编辑器 · 压缩 Pak",
-                                    "FontSize": 11,
-                                    "FontColor": [0.75, 0.82, 0.95, 1.0]
-                                }
+                    "AutoHeight": true,
+                    "Padding": [0, 10],
+                    "SBorder": {
+                        "Color": [0.08, 0.09, 0.12, 1.0],
+                        "Padding": 12,
+                        "Child": {
+                            "SVerticalBox": {
+                                "Slots": [
+                                    {
+                                        "AutoHeight": true,
+                                        "STextBlock": {
+                                            "Text": "目标平台",
+                                            "FontSize": 11,
+                                            "FontColor": [0.55, 0.58, 0.65, 1.0]
+                                        }
+                                    },
+                                    {
+                                        "AutoHeight": true,
+                                        "Padding": [0, 8],
+                                        "SHorizontalBox": {
+                                            "Slots": [
+                                                {
+                                                    "AutoWidth": true,
+                                                    "SButton": {
+                                                        "Text": "Win64",
+                                                        "FontSize": 11,
+                                                        "ButtonColor": [0.18, 0.42, 0.82, 1.0],
+                                                        "Padding": [12, 6]
+                                                    }
+                                                },
+                                                {
+                                                    "Padding": [6, 0],
+                                                    "AutoWidth": true,
+                                                    "SButton": {
+                                                        "Text": "Android",
+                                                        "FontSize": 11,
+                                                        "Padding": [12, 6]
+                                                    }
+                                                },
+                                                {
+                                                    "Padding": [6, 0],
+                                                    "AutoWidth": true,
+                                                    "SButton": {
+                                                        "Text": "iOS",
+                                                        "FontSize": 11,
+                                                        "Padding": [12, 6]
+                                                    }
+                                                },
+                                                {
+                                                    "Padding": [6, 0],
+                                                    "AutoWidth": true,
+                                                    "SButton": {
+                                                        "Text": "PS5",
+                                                        "FontSize": 11,
+                                                        "ButtonColor": [0.32, 0.33, 0.38, 1.0],
+                                                        "Padding": [12, 6]
+                                                    }
+                                                },
+                                                {
+                                                    "Padding": [6, 0],
+                                                    "AutoWidth": true,
+                                                    "SButton": {
+                                                        "Text": "XSX",
+                                                        "FontSize": 11,
+                                                        "ButtonColor": [0.32, 0.33, 0.38, 1.0],
+                                                        "Padding": [12, 6]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
                             }
-                        ]
+                        }
                     }
                 },
                 {
+                    "AutoHeight": true,
                     "Padding": [0, 8],
                     "SHorizontalBox": {
                         "Slots": [
                             {
-                                "SButton": {
-                                    "Text": "Win64",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
-                                    "FontSize": 11,
-                                    "ButtonColor": [0.2, 0.45, 0.85, 1.0]
-                                }
-                            },
-                            {
-                                "Padding": [6, 0],
-                                "SButton": {
-                                    "Text": "Android",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
-                                    "FontSize": 11
-                                }
-                            },
-                            {
-                                "Padding": [6, 0],
-                                "SButton": {
-                                    "Text": "iOS",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
-                                    "FontSize": 11
-                                }
-                            },
-                            {
-                                "Padding": [6, 0],
-                                "SButton": {
-                                    "Text": "PS5",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
-                                    "FontSize": 11,
-                                    "ButtonColor": [0.35, 0.35, 0.4, 1.0]
-                                }
-                            },
-                            {
-                                "Padding": [6, 0],
-                                "SButton": {
-                                    "Text": "XSX",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
-                                    "FontSize": 11,
-                                    "ButtonColor": [0.35, 0.35, 0.4, 1.0]
-                                }
-                            }
-                        ]
-                    }
-                },
-                {
-                    "Padding": [0, 10],
-                    "SHorizontalBox": {
-                        "Slots": [
-                            {
+                                "AutoWidth": true,
                                 "SButton": {
                                     "Text": "仅Cook内容",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
-                                    "FontSize": 11
+                                    "FontSize": 11,
+                                    "Padding": [12, 6]
                                 }
                             },
                             {
                                 "Padding": [8, 0],
+                                "AutoWidth": true,
                                 "SButton": {
                                     "Text": "完整打包",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
                                     "FontSize": 11,
-                                    "ButtonColor": [0.22, 0.55, 0.32, 1.0]
+                                    "ButtonColor": [0.2, 0.52, 0.32, 1.0],
+                                    "Padding": [12, 6]
                                 }
                             },
                             {
                                 "Padding": [8, 0],
+                                "AutoWidth": true,
                                 "SButton": {
                                     "Text": "清理中间文件",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
                                     "FontSize": 11,
-                                    "ButtonColor": [0.55, 0.35, 0.2, 1.0]
+                                    "ButtonColor": [0.52, 0.34, 0.18, 1.0],
+                                    "Padding": [12, 6]
                                 }
                             },
                             {
                                 "Padding": [8, 0],
+                                "AutoWidth": true,
                                 "SButton": {
                                     "Text": "打开输出目录",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
-                                    "FontSize": 11
+                                    "FontSize": 11,
+                                    "Padding": [12, 6]
                                 }
                             }
                         ]
                     }
                 },
                 {
-                    "Padding": [0, 6],
-                    "STextBlock": {
-                        "Text": "步骤进度（模拟）",
-                        "FontSize": 12,
-                        "FontColor": [0.9, 0.9, 0.75, 1.0]
-                    }
-                },
-                {
-                    "Padding": [0, 4],
-                    "SVerticalBox": {
-                        "Slots": [
-                            {
-                                "SHorizontalBox": {
-                                    "Slots": [
-                                        {
-                                            "STextBlock": {
-                                                "Text": "[1/6]",
-                                                "FontSize": 11,
-                                                "FontColor": [0.5, 0.85, 0.55, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [8, 0],
-                                            "STextBlock": {
-                                                "Text": "Shader 编译",
-                                                "FontSize": 11,
-                                                "FontColor": [0.85, 0.85, 0.9, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [12, 0],
-                                            "STextBlock": {
-                                                "Text": "完成",
-                                                "FontSize": 10,
-                                                "FontColor": [0.45, 0.9, 0.5, 1.0]
-                                            }
-                                        }
-                                    ]
-                                }
-                            },
-                            {
-                                "Padding": [0, 3],
-                                "SHorizontalBox": {
-                                    "Slots": [
-                                        {
-                                            "STextBlock": {
-                                                "Text": "[2/6]",
-                                                "FontSize": 11,
-                                                "FontColor": [1.0, 0.8, 0.35, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [8, 0],
-                                            "STextBlock": {
-                                                "Text": "Cook 地图与关卡流送",
-                                                "FontSize": 11,
-                                                "FontColor": [0.85, 0.85, 0.9, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [12, 0],
-                                            "STextBlock": {
-                                                "Text": "进行中…",
-                                                "FontSize": 10,
-                                                "FontColor": [1.0, 0.75, 0.35, 1.0]
-                                            }
-                                        }
-                                    ]
-                                }
-                            },
-                            {
-                                "Padding": [0, 3],
-                                "SHorizontalBox": {
-                                    "Slots": [
-                                        {
-                                            "STextBlock": {
-                                                "Text": "[3/6]",
-                                                "FontSize": 11,
-                                                "FontColor": [0.45, 0.45, 0.5, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [8, 0],
-                                            "STextBlock": {
-                                                "Text": "生成 Pak / Chunk 分配",
-                                                "FontSize": 11,
-                                                "FontColor": [0.55, 0.55, 0.6, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [12, 0],
-                                            "STextBlock": {
-                                                "Text": "等待",
-                                                "FontSize": 10,
-                                                "FontColor": [0.45, 0.45, 0.5, 1.0]
-                                            }
-                                        }
-                                    ]
-                                }
-                            }
-                        ]
-                    }
-                },
-                {
+                    "FillHeight": true,
                     "Padding": [0, 10],
                     "SHorizontalBox": {
                         "Slots": [
                             {
-                                "SBorder": {
-                                    "Color": [0.1, 0.12, 0.14, 1.0],
-                                    "Padding": 8
+                                "AutoWidth": true,
+                                "Padding": [0, 0],
+                                "VAlign": "Fill",
+                                "SBox": {
+                                    "WidthOverride": 200,
+                                    "Child": {
+                                        "SBorder": {
+                                            "Color": [0.07, 0.08, 0.1, 1.0],
+                                            "Padding": 12,
+                                            "Child": {
+                                                "SVerticalBox": {
+                                                    "Slots": [
+                                                        {
+                                                            "AutoHeight": true,
+                                                            "STextBlock": {
+                                                                "Text": "步骤进度",
+                                                                "FontSize": 12,
+                                                                "FontColor": [0.85, 0.88, 0.72, 1.0]
+                                                            }
+                                                        },
+                                                        {
+                                                            "FillHeight": true,
+                                                            "Padding": [0, 8],
+                                                            "SBorder": {
+                                                                "Color": [0.05, 0.055, 0.08, 1.0],
+                                                                "Padding": 8,
+                                                                "Child": {
+                                                                    "SListView": {
+                                                                        "ItemHeight": 22,
+                                                                        "Items": [
+                                                                            "[1/6] Shader 编译 · 完成",
+                                                                            "[2/6] Cook 地图 · 进行中",
+                                                                            "[3/6] Pak 生成 · 等待",
+                                                                            "[4/6] 暂存 · 等待",
+                                                                            "[5/6] 暂存 · 等待",
+                                                                            "[6/6] 暂存 · 等待"
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             },
                             {
-                                "Padding": [8, 0],
-                                "SVerticalBox": {
-                                    "Slots": [
-                                        {
-                                            "STextBlock": {
-                                                "Text": "日志摘要",
-                                                "FontSize": 11,
-                                                "FontColor": [0.7, 0.75, 0.85, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [0, 4],
-                                            "STextBlock": {
-                                                "Text": "LogCook: Display: Cooked 1847 packages",
-                                                "FontSize": 10,
-                                                "FontColor": [0.5, 0.55, 0.6, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [0, 2],
-                                            "STextBlock": {
-                                                "Text": "LogInit: Display: Build machine: BUILD-AGENT-07",
-                                                "FontSize": 10,
-                                                "FontColor": [0.5, 0.55, 0.6, 1.0]
-                                            }
+                                "FillWidth": 1,
+                                "Padding": [10, 0],
+                                "VAlign": "Fill",
+                                "SBorder": {
+                                    "Color": [0.07, 0.08, 0.11, 1.0],
+                                    "Padding": 14,
+                                    "Child": {
+                                        "SVerticalBox": {
+                                            "Slots": [
+                                                {
+                                                    "AutoHeight": true,
+                                                    "STextBlock": {
+                                                        "Text": "日志摘要",
+                                                        "FontSize": 12,
+                                                        "FontColor": [0.72, 0.78, 0.9, 1.0]
+                                                    }
+                                                },
+                                                {
+                                                    "FillHeight": true,
+                                                    "Padding": [0, 10],
+                                                    "SScrollBox": {
+                                                        "Orientation": "Vertical",
+                                                        "Child": {
+                                                            "SVerticalBox": {
+                                                                "Slots": [
+                                                                    {
+                                                                        "AutoHeight": true,
+                                                                        "Padding": [4, 4],
+                                                                        "STextBlock": {
+                                                                            "Text": "LogCook: Display: Cooked 1847 packages",
+                                                                            "FontSize": 10,
+                                                                            "FontColor": [0.48, 0.52, 0.58, 1.0]
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "AutoHeight": true,
+                                                                        "Padding": [4, 4],
+                                                                        "STextBlock": {
+                                                                            "Text": "LogInit: Display: Build machine: BUILD-AGENT-07",
+                                                                            "FontSize": 10,
+                                                                            "FontColor": [0.45, 0.5, 0.55, 1.0]
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "AutoHeight": true,
+                                                                        "Padding": [4, 4],
+                                                                        "STextBlock": {
+                                                                            "Text": "LogUAT: Display: Stage · Win64 · 成功",
+                                                                            "FontSize": 10,
+                                                                            "FontColor": [0.42, 0.48, 0.54, 1.0]
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            ]
                                         }
-                                    ]
+                                    }
                                 }
                             }
                         ]
                     }
                 },
                 {
+                    "AutoHeight": true,
                     "Padding": [0, 8],
-                    "SHorizontalBox": {
-                        "Slots": [
-                            {
-                                "SButton": {
-                                    "Text": "中止任务",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
-                                    "FontSize": 11,
-                                    "ButtonColor": [0.65, 0.25, 0.22, 1.0]
-                                }
-                            },
-                            {
-                                "Padding": [10, 0],
-                                "SButton": {
-                                    "Text": "导出日志",
-                                    "HAlign": "Center",
-                                    "VAlign": "Center",
-                                    "FontSize": 11
-                                }
+                    "SBorder": {
+                        "Color": [0.06, 0.07, 0.09, 1.0],
+                        "Padding": 10,
+                        "Child": {
+                            "SHorizontalBox": {
+                                "Slots": [
+                                    {
+                                        "FillWidth": 1,
+                                        "VAlign": "Center",
+                                        "STextBlock": {
+                                            "Text": "中间区：左列表 + 右日志 · 顶栏平台与管线分离",
+                                            "FontSize": 10,
+                                            "FontColor": [0.4, 0.42, 0.48, 1.0]
+                                        }
+                                    },
+                                    {
+                                        "AutoWidth": true,
+                                        "Padding": [10, 0],
+                                        "SButton": {
+                                            "Text": "中止任务",
+                                            "FontSize": 11,
+                                            "ButtonColor": [0.62, 0.22, 0.2, 1.0],
+                                            "Padding": [12, 6]
+                                        }
+                                    },
+                                    {
+                                        "Padding": [8, 0],
+                                        "AutoWidth": true,
+                                        "SButton": {
+                                            "Text": "导出日志",
+                                            "FontSize": 11,
+                                            "Padding": [12, 6]
+                                        }
+                                    }
+                                ]
                             }
-                        ]
+                        }
                     }
                 }
             ]

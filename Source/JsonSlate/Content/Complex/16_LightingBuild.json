@@ -1,304 +1,427 @@
 ﻿{
     "TabLabel": "16 光照 / Lightmass · Lumen 烘焙",
     "Root": {
-        "SHorizontalBox": {
+        "SVerticalBox": {
             "Slots": [
                 {
-                    "Padding": [8, 4],
-                    "SVerticalBox": {
+                    "AutoHeight": true,
+                    "SBorder": {
+                        "Color": [0.12, 0.1, 0.06, 1.0],
+                        "Padding": 14,
+                        "Child": {
+                            "SHorizontalBox": {
+                                "Slots": [
+                                    {
+                                        "FillWidth": 1,
+                                        "VAlign": "Center",
+                                        "STextBlock": {
+                                            "Text": "光照构建 · 三栏：关卡上下文 | 质量与管线行 | 统计告警",
+                                            "FontSize": 11,
+                                            "FontColor": [0.85, 0.78, 0.62, 1.0]
+                                        }
+                                    },
+                                    {
+                                        "AutoWidth": true,
+                                        "SImage": {
+                                            "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+                                            "DesiredSize": [20, 20],
+                                            "Tint": [1.0, 0.85, 0.45, 0.9]
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "FillHeight": true,
+                    "Padding": [0, 8],
+                    "SHorizontalBox": {
                         "Slots": [
                             {
-                                "STextBlock": {
-                                    "Text": "关卡光照上下文",
-                                    "FontSize": 14,
-                                    "FontStyle": "Automation.ReportHeader",
-                                    "FontColor": [1.0, 0.95, 0.75, 1.0]
-                                }
-                            },
-                            {
-                                "Padding": [0, 6],
-                                "STextBlock": {
-                                    "Text": "L_Suburbs_Night · 子关卡 x4 已加载",
-                                    "FontSize": 11,
-                                    "FontColor": [0.82, 0.82, 0.88, 1.0]
-                                }
-                            },
-                            {
-                                "Padding": [0, 4],
-                                "STextBlock": {
-                                    "Text": "天空光：固定 · 方向光：可移动（阴影缓存开）",
-                                    "FontSize": 10,
-                                    "FontColor": [0.55, 0.58, 0.62, 1.0]
-                                }
-                            },
-                            {
-                                "Padding": [0, 10],
-                                "SHorizontalBox": {
-                                    "Slots": [
-                                        {
-                                            "SButton": {
-                                                "Text": "仅构建选中",
-                                                "HAlign": "Center",
-                                                "VAlign": "Center",
-                                                "FontSize": 10
-                                            }
-                                        },
-                                        {
-                                            "Padding": [6, 0],
-                                            "SButton": {
-                                                "Text": "构建全部可见",
-                                                "HAlign": "Center",
-                                                "VAlign": "Center",
-                                                "FontSize": 10,
-                                                "ButtonColor": [0.55, 0.4, 0.18, 1.0]
+                                "AutoWidth": true,
+                                "VAlign": "Fill",
+                                "SBox": {
+                                    "WidthOverride": 220,
+                                    "Child": {
+                                        "SBorder": {
+                                            "Color": [0.08, 0.09, 0.11, 1.0],
+                                            "Padding": 12,
+                                            "Child": {
+                                                "SVerticalBox": {
+                                                    "Slots": [
+                                                        {
+                                                            "AutoHeight": true,
+                                                            "STextBlock": {
+                                                                "Text": "关卡光照上下文",
+                                                                "FontSize": 14,
+                                                                "FontStyle": "Automation.ReportHeader",
+                                                                "FontColor": [1.0, 0.94, 0.72, 1.0]
+                                                            }
+                                                        },
+                                                        {
+                                                            "AutoHeight": true,
+                                                            "Padding": [0, 10],
+                                                            "SBorder": {
+                                                                "Color": [0.06, 0.07, 0.09, 1.0],
+                                                                "Padding": 10,
+                                                                "Child": {
+                                                                    "SVerticalBox": {
+                                                                        "Slots": [
+                                                                            {
+                                                                                "AutoHeight": true,
+                                                                                "STextBlock": {
+                                                                                    "Text": "L_Suburbs_Night · 子关卡 x4",
+                                                                                    "FontSize": 11,
+                                                                                    "FontColor": [0.8, 0.8, 0.88, 1.0]
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "AutoHeight": true,
+                                                                                "Padding": [0, 6],
+                                                                                "STextBlock": {
+                                                                                    "Text": "天空光：固定 · 方向光：可移动（阴影缓存）",
+                                                                                    "FontSize": 10,
+                                                                                    "FontColor": [0.52, 0.55, 0.6, 1.0]
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "AutoHeight": true,
+                                                            "Padding": [0, 10],
+                                                            "SHorizontalBox": {
+                                                                "Slots": [
+                                                                    {
+                                                                        "FillWidth": 1,
+                                                                        "SButton": {
+                                                                            "Text": "仅构建选中",
+                                                                            "FontSize": 10,
+                                                                            "Padding": [8, 5]
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "Padding": [6, 0],
+                                                                        "AutoWidth": true,
+                                                                        "SButton": {
+                                                                            "Text": "构建全部可见",
+                                                                            "FontSize": 10,
+                                                                            "ButtonColor": [0.52, 0.38, 0.16, 1.0],
+                                                                            "Padding": [8, 5]
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    ]
+                                                }
                                             }
                                         }
-                                    ]
+                                    }
+                                }
+                            },
+                            {
+                                "FillWidth": 1,
+                                "Padding": [8, 0],
+                                "VAlign": "Fill",
+                                "SBorder": {
+                                    "Color": [0.07, 0.08, 0.1, 1.0],
+                                    "Padding": 12,
+                                    "Child": {
+                                        "SVerticalBox": {
+                                            "Slots": [
+                                                {
+                                                    "AutoHeight": true,
+                                                    "SHorizontalBox": {
+                                                        "Slots": [
+                                                            {
+                                                                "FillWidth": 1,
+                                                                "STextBlock": {
+                                                                    "Text": "质量预设",
+                                                                    "FontSize": 13,
+                                                                    "FontColor": [0.88, 0.9, 1.0, 1.0]
+                                                                }
+                                                            },
+                                                            {
+                                                                "Padding": [8, 0],
+                                                                "AutoWidth": true,
+                                                                "SButton": {
+                                                                    "Text": "预览低",
+                                                                    "FontSize": 10,
+                                                                    "Padding": [6, 4]
+                                                                }
+                                                            },
+                                                            {
+                                                                "Padding": [6, 0],
+                                                                "AutoWidth": true,
+                                                                "SButton": {
+                                                                    "Text": "生产高",
+                                                                    "FontSize": 10,
+                                                                    "ButtonColor": [0.2, 0.45, 0.68, 1.0],
+                                                                    "Padding": [6, 4]
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "FillHeight": true,
+                                                    "Padding": [0, 10],
+                                                    "SBorder": {
+                                                        "Color": [0.05, 0.055, 0.08, 1.0],
+                                                        "Padding": 10,
+                                                        "Child": {
+                                                            "SVerticalBox": {
+                                                                "Slots": [
+                                                                    {
+                                                                        "AutoHeight": true,
+                                                                        "SHorizontalBox": {
+                                                                            "Slots": [
+                                                                                {
+                                                                                    "AutoWidth": true,
+                                                                                    "STextBlock": {
+                                                                                        "Text": "Lightmass",
+                                                                                        "FontSize": 11,
+                                                                                        "FontColor": [0.82, 0.85, 0.9, 1.0]
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "Padding": [8, 0],
+                                                                                    "AutoWidth": true,
+                                                                                    "SImage": {
+                                                                                        "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+                                                                                        "DesiredSize": [40, 8],
+                                                                                        "Tint": [0.45, 0.4, 0.28, 1.0]
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "Padding": [8, 0],
+                                                                                    "FillWidth": 1,
+                                                                                    "STextBlock": {
+                                                                                        "Text": "上次 14m22s · 生产",
+                                                                                        "FontSize": 10,
+                                                                                        "FontColor": [0.55, 0.62, 0.52, 1.0]
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "AutoHeight": true,
+                                                                        "Padding": [0, 8],
+                                                                        "SHorizontalBox": {
+                                                                            "Slots": [
+                                                                                {
+                                                                                    "AutoWidth": true,
+                                                                                    "STextBlock": {
+                                                                                        "Text": "Lumen 场景",
+                                                                                        "FontSize": 11,
+                                                                                        "FontColor": [0.82, 0.85, 0.9, 1.0]
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "Padding": [8, 0],
+                                                                                    "AutoWidth": true,
+                                                                                    "SImage": {
+                                                                                        "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+                                                                                        "DesiredSize": [40, 8],
+                                                                                        "Tint": [0.22, 0.48, 0.4, 1.0]
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "Padding": [8, 0],
+                                                                                    "FillWidth": 1,
+                                                                                    "STextBlock": {
+                                                                                        "Text": "HWRT 关 · gather 高",
+                                                                                        "FontSize": 10,
+                                                                                        "FontColor": [0.52, 0.72, 0.62, 1.0]
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "AutoHeight": true,
+                                                                        "Padding": [0, 8],
+                                                                        "SHorizontalBox": {
+                                                                            "Slots": [
+                                                                                {
+                                                                                    "AutoWidth": true,
+                                                                                    "STextBlock": {
+                                                                                        "Text": "反射捕获",
+                                                                                        "FontSize": 11,
+                                                                                        "FontColor": [0.75, 0.78, 0.82, 1.0]
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "Padding": [8, 0],
+                                                                                    "AutoWidth": true,
+                                                                                    "SImage": {
+                                                                                        "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+                                                                                        "DesiredSize": [40, 8],
+                                                                                        "Tint": [0.45, 0.38, 0.55, 1.0]
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "Padding": [8, 0],
+                                                                                    "FillWidth": 1,
+                                                                                    "STextBlock": {
+                                                                                        "Text": "12 球谐 · 2 待更新",
+                                                                                        "FontSize": 10,
+                                                                                        "FontColor": [1.0, 0.7, 0.38, 1.0]
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "AutoHeight": true,
+                                                    "SHorizontalBox": {
+                                                        "Slots": [
+                                                            {
+                                                                "AutoWidth": true,
+                                                                "SButton": {
+                                                                    "Text": "构建光照",
+                                                                    "FontSize": 11,
+                                                                    "ButtonColor": [0.62, 0.42, 0.14, 1.0],
+                                                                    "Padding": [10, 6]
+                                                                }
+                                                            },
+                                                            {
+                                                                "Padding": [8, 0],
+                                                                "AutoWidth": true,
+                                                                "SButton": {
+                                                                    "Text": "仅反射捕获",
+                                                                    "FontSize": 11,
+                                                                    "Padding": [10, 6]
+                                                                }
+                                                            },
+                                                            {
+                                                                "Padding": [8, 0],
+                                                                "AutoWidth": true,
+                                                                "SButton": {
+                                                                    "Text": "取消 Swarm",
+                                                                    "FontSize": 11,
+                                                                    "ButtonColor": [0.48, 0.2, 0.18, 1.0],
+                                                                    "Padding": [10, 6]
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "AutoWidth": true,
+                                "Padding": [8, 0],
+                                "VAlign": "Fill",
+                                "SBox": {
+                                    "WidthOverride": 200,
+                                    "Child": {
+                                        "SBorder": {
+                                            "Color": [0.1, 0.06, 0.06, 1.0],
+                                            "Padding": 12,
+                                            "Child": {
+                                                "SVerticalBox": {
+                                                    "Slots": [
+                                                        {
+                                                            "AutoHeight": true,
+                                                            "STextBlock": {
+                                                                "Text": "统计 / 告警",
+                                                                "FontSize": 13,
+                                                                "FontStyle": "Automation.ReportHeader",
+                                                                "FontColor": [0.95, 0.82, 0.82, 1.0]
+                                                            }
+                                                        },
+                                                        {
+                                                            "FillHeight": true,
+                                                            "Padding": [0, 10],
+                                                            "SBorder": {
+                                                                "Color": [0.06, 0.05, 0.06, 1.0],
+                                                                "Padding": 10,
+                                                                "Child": {
+                                                                    "SVerticalBox": {
+                                                                        "Slots": [
+                                                                            {
+                                                                                "AutoHeight": true,
+                                                                                "STextBlock": {
+                                                                                    "Text": "重叠静态光：3 处（见日志）",
+                                                                                    "FontSize": 10,
+                                                                                    "FontColor": [1.0, 0.52, 0.42, 1.0]
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "AutoHeight": true,
+                                                                                "Padding": [0, 8],
+                                                                                "STextBlock": {
+                                                                                    "Text": "Lightmap：92% 纹理在 64-128",
+                                                                                    "FontSize": 10,
+                                                                                    "FontColor": [0.5, 0.52, 0.58, 1.0]
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "AutoHeight": true,
+                                                            "SHorizontalBox": {
+                                                                "Slots": [
+                                                                    {
+                                                                        "FillWidth": 1,
+                                                                        "SButton": {
+                                                                            "Text": "视口显示边界",
+                                                                            "FontSize": 10,
+                                                                            "Padding": [8, 5]
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "Padding": [6, 0],
+                                                                        "AutoWidth": true,
+                                                                        "SButton": {
+                                                                            "Text": "导出统计",
+                                                                            "FontSize": 10,
+                                                                            "ButtonColor": [0.32, 0.4, 0.52, 1.0],
+                                                                            "Padding": [8, 5]
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         ]
                     }
                 },
                 {
-                    "Padding": [10, 4],
-                    "SVerticalBox": {
-                        "Slots": [
-                            {
-                                "SHorizontalBox": {
-                                    "Slots": [
-                                        {
-                                            "STextBlock": {
-                                                "Text": "质量预设",
-                                                "FontSize": 13,
-                                                "FontColor": [0.9, 0.92, 1.0, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [12, 0],
-                                            "SButton": {
-                                                "Text": "预览低",
-                                                "HAlign": "Center",
-                                                "VAlign": "Center",
-                                                "FontSize": 10
-                                            }
-                                        },
-                                        {
-                                            "Padding": [6, 0],
-                                            "SButton": {
-                                                "Text": "生产高",
-                                                "HAlign": "Center",
-                                                "VAlign": "Center",
-                                                "FontSize": 10,
-                                                "ButtonColor": [0.22, 0.48, 0.72, 1.0]
-                                            }
-                                        }
-                                    ]
-                                }
-                            },
-                            {
-                                "Padding": [0, 8],
-                                "SVerticalBox": {
-                                    "Slots": [
-                                        {
-                                            "SHorizontalBox": {
-                                                "Slots": [
-                                                    {
-                                                        "STextBlock": {
-                                                            "Text": "Lightmass",
-                                                            "FontSize": 11,
-                                                            "FontColor": [0.85, 0.88, 0.92, 1.0]
-                                                        }
-                                                    },
-                                                    {
-                                                        "Padding": [10, 0],
-                                                        "SBorder": {
-                                                            "Color": [0.35, 0.32, 0.22, 1.0],
-                                                            "Padding": 6
-                                                        }
-                                                    },
-                                                    {
-                                                        "Padding": [8, 0],
-                                                        "STextBlock": {
-                                                            "Text": "上次 14m22s · 质量 生产",
-                                                            "FontSize": 10,
-                                                            "FontColor": [0.6, 0.65, 0.55, 1.0]
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [0, 4],
-                                            "SHorizontalBox": {
-                                                "Slots": [
-                                                    {
-                                                        "STextBlock": {
-                                                            "Text": "Lumen 场景",
-                                                            "FontSize": 11,
-                                                            "FontColor": [0.85, 0.88, 0.92, 1.0]
-                                                        }
-                                                    },
-                                                    {
-                                                        "Padding": [10, 0],
-                                                        "SBorder": {
-                                                            "Color": [0.25, 0.45, 0.38, 1.0],
-                                                            "Padding": 6
-                                                        }
-                                                    },
-                                                    {
-                                                        "Padding": [8, 0],
-                                                        "STextBlock": {
-                                                            "Text": "硬件光追：关 · 最终 gather 质量 高",
-                                                            "FontSize": 10,
-                                                            "FontColor": [0.55, 0.75, 0.65, 1.0]
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [0, 4],
-                                            "SHorizontalBox": {
-                                                "Slots": [
-                                                    {
-                                                        "STextBlock": {
-                                                            "Text": "反射捕获",
-                                                            "FontSize": 11,
-                                                            "FontColor": [0.75, 0.78, 0.82, 1.0]
-                                                        }
-                                                    },
-                                                    {
-                                                        "Padding": [10, 0],
-                                                        "SBorder": {
-                                                            "Color": [0.4, 0.35, 0.55, 1.0],
-                                                            "Padding": 6
-                                                        }
-                                                    },
-                                                    {
-                                                        "Padding": [8, 0],
-                                                        "STextBlock": {
-                                                            "Text": "12 个球谐 · 2 个待更新",
-                                                            "FontSize": 10,
-                                                            "FontColor": [1.0, 0.72, 0.4, 1.0]
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        }
-                                    ]
-                                }
-                            },
-                            {
-                                "Padding": [0, 10],
-                                "SHorizontalBox": {
-                                    "Slots": [
-                                        {
-                                            "SButton": {
-                                                "Text": "构建光照",
-                                                "HAlign": "Center",
-                                                "VAlign": "Center",
-                                                "FontSize": 11,
-                                                "ButtonColor": [0.65, 0.45, 0.15, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [8, 0],
-                                            "SButton": {
-                                                "Text": "仅反射捕获",
-                                                "HAlign": "Center",
-                                                "VAlign": "Center",
-                                                "FontSize": 11
-                                            }
-                                        },
-                                        {
-                                            "Padding": [8, 0],
-                                            "SButton": {
-                                                "Text": "取消 Swarm",
-                                                "HAlign": "Center",
-                                                "VAlign": "Center",
-                                                "FontSize": 11,
-                                                "ButtonColor": [0.5, 0.22, 0.2, 1.0]
-                                            }
-                                        }
-                                    ]
-                                }
+                    "AutoHeight": true,
+                    "SBorder": {
+                        "Color": [0.05, 0.055, 0.07, 1.0],
+                        "Padding": 8,
+                        "Child": {
+                            "STextBlock": {
+                                "Text": "Complex/16",
+                                "FontSize": 9,
+                                "FontColor": [0.4, 0.42, 0.48, 1.0]
                             }
-                        ]
-                    }
-                },
-                {
-                    "Padding": [8, 4],
-                    "SVerticalBox": {
-                        "Slots": [
-                            {
-                                "STextBlock": {
-                                    "Text": "统计 / 告警",
-                                    "FontSize": 13,
-                                    "FontStyle": "Automation.ReportHeader",
-                                    "FontColor": [0.95, 0.85, 0.85, 1.0]
-                                }
-                            },
-                            {
-                                "Padding": [0, 6],
-                                "SHorizontalBox": {
-                                    "Slots": [
-                                        {
-                                            "SBorder": {
-                                                "Color": [0.28, 0.15, 0.15, 1.0],
-                                                "Padding": 8
-                                            }
-                                        }
-                                    ]
-                                }
-                            },
-                            {
-                                "Padding": [0, 6],
-                                "SVerticalBox": {
-                                    "Slots": [
-                                        {
-                                            "STextBlock": {
-                                                "Text": "重叠静态光：3 处（见输出日志）",
-                                                "FontSize": 10,
-                                                "FontColor": [1.0, 0.55, 0.45, 1.0]
-                                            }
-                                        },
-                                        {
-                                            "Padding": [0, 4],
-                                            "STextBlock": {
-                                                "Text": "Lightmap 分辨率：92% 纹理在 64-128",
-                                                "FontSize": 10,
-                                                "FontColor": [0.6, 0.62, 0.65, 1.0]
-                                            }
-                                        }
-                                    ]
-                                }
-                            },
-                            {
-                                "Padding": [0, 8],
-                                "SHorizontalBox": {
-                                    "Slots": [
-                                        {
-                                            "SButton": {
-                                                "Text": "在视口显示边界",
-                                                "HAlign": "Center",
-                                                "VAlign": "Center",
-                                                "FontSize": 10
-                                            }
-                                        },
-                                        {
-                                            "Padding": [8, 0],
-                                            "SButton": {
-                                                "Text": "导出光照图统计",
-                                                "HAlign": "Center",
-                                                "VAlign": "Center",
-                                                "FontSize": 10,
-                                                "ButtonColor": [0.35, 0.42, 0.55, 1.0]
-                                            }
-                                        }
-                                    ]
-                                }
-                            }
-                        ]
+                        }
                     }
                 }
             ]
