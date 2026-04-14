@@ -34,8 +34,9 @@
 4. **Python**：界面加载完成后可执行脚本，按钮点击也可触发；需启用编辑器 Python 插件；脚本放在 `Source/JsonSlate/PythonScripts/`，写法见 `Source/JsonSlate/Doc/JsonSlateUsage.md`。
 5. **嵌套布局**：`SBorder`、`SScrollBox`、`SBox` 与 `SHorizontalBox`、`SVerticalBox` 等可多层嵌套组合。
 6. **可选**：在配置里为 JsonSlate 面板设置自定义标题。
-7. **错误提示**：文件读不到、格式非法或缺少根界面时，在面板内给出中文说明并提示当前文件路径。
-8. **`Temp/`**：目录内为 Slate 与 JSON 互转的**试验工具**，与主流程无关；主能力为 **JSON 驱动编辑器内 Slate 界面**。
+7. **错误提示**：文件读不到、格式非法、缺少根界面或关键字不受支持时，在面板内给出中文说明并提示路径/字段。
+8. **关键字校验**：控件字段采用白名单校验（未知字段直接报错面板），便于快速定位拼写问题。
+9. **`Temp/`**：目录内为 Slate 与 JSON 互转的试验工具，和主流程解耦；主能力仍是 JSON 驱动编辑器内 Slate 界面。
 
 ---
 
@@ -52,7 +53,7 @@
 
 与 `JsonToSlateWidgetConverter::CreateWidgetFromJson` 一致。
 
-当前可写 JSON 键包括：`SCheckBox`、`STextBlock`、`SButton`、`SBorder`、`SBox`、`SHorizontalBox`、`SVerticalBox`、`SImage`、`SAssetThumbnail`（仅编辑器构建）、`SScrollBox`、`SListView`。
+当前可写 JSON 键包括：`SCheckBox`、`STextBlock`、`SButton`、`SEditableTextBox`、`SComboBox`、`SSeparator`、`SBorder`、`SBox`、`SHorizontalBox`、`SVerticalBox`、`SImage`、`SAssetThumbnail`（仅编辑器构建）、`SScrollBox`、`SListView`。
 
 完整字段与顺序见下文 **KeyWords**
 
@@ -64,7 +65,7 @@
 
 - **运行环境**：本仓库中 `JsonSlate` 为 **Editor 类型**插件（见 `JsonSlate.uplugin`），仅在**虚幻编辑器**中加载，不参与打包后的纯运行时逻辑。
 - **模块依赖**：核心为 Slate、Json、编辑器与 **DirectoryWatcher**（热重载）等；`PythonScriptPlugin` / `Python3` 供可选脚本能力，未启用 Python 时仍可仅用 JSON 出界面（不使用脚本相关字段即可）。
-- **其它**：`JsonSlate.Build.cs` 中另引用 `DatasmithCore`、`DatasmithContent`、`AssetRegistry` 等，与当前 JSON→Slate 主路径无直接文档约定；若后续裁剪依赖需同步改构建并自测。
+- **其它**：`JsonSlate.Build.cs` 还声明了 `Json`、`JsonUtilities`、`AssetRegistry` 等模块依赖；若后续裁剪依赖需同步改构建并自测。
 
 ---
 
@@ -84,7 +85,7 @@
 同一对象上若写了多个控件键，**按下面顺序命中第一个**（与 `if` 链一致）：
 
 ```
-SCheckBox → STextBlock → SButton → SBorder → SBox → SHorizontalBox → SVerticalBox → SImage → SAssetThumbnail → SScrollBox → SListView
+SCheckBox → STextBlock → SButton → SEditableTextBox → SComboBox → SSeparator → SBorder → SBox → SHorizontalBox → SVerticalBox → SImage → SAssetThumbnail → SScrollBox → SListView
 ```
 
 ### 各控件 JSON 字段（与实现一致）
@@ -106,13 +107,28 @@ SCheckBox → STextBlock → SButton → SBorder → SBox → SHorizontalBox →
   - `ButtonColor`：`[R,G,B]` 或 `[R,G,B,A]`
   - `Padding`：`[左右, 上下]`，可选（外包 `SBox`）
 
+- **SEditableTextBox**
+  - `Text`、`HintText`、`IsReadOnly`
+  - `WidthOverride` / `HeightOverride`
+
+- **SComboBox**（静态选项）
+  - `Items`（字符串或数字数组）
+  - `SelectedIndex`
+  - `WidthOverride` / `HeightOverride`
+
+- **SSeparator**
+  - `Orientation`（`Vertical` 或默认横向）
+  - `Thickness`
+  - `Color`
+  - `Padding`
+
 - **SHorizontalBox** / **SVerticalBox**
   - `Slots`：**必填**，JSON 数组。
   - **每个槽位对象**可带：
     - `Padding`：`[左右, 上下]`（仅槽位 Padding）
     - **横向盒**：`AutoWidth`、`FillWidth`（数值或 `true`）、`HAlign`、`VAlign`
     - **纵向盒**：`AutoHeight`、`FillHeight`（数值或 `true`）、`HAlign`、`VAlign`
-  - 槽内**子控件**（每槽仅一种，与代码分支一致）：`STextBlock`、`SButton`、`SBorder`、`SHorizontalBox`、`SVerticalBox`、`SImage`、`SAssetThumbnail`、`SScrollBox`、`SListView`、`SBox`
+  - 槽内**子控件**（每槽仅一种，与代码分支一致）：`STextBlock`、`SButton`、`SEditableTextBox`、`SComboBox`、`SSeparator`、`SBorder`、`SHorizontalBox`、`SVerticalBox`、`SImage`、`SAssetThumbnail`、`SScrollBox`、`SListView`、`SBox`
   - **说明**：槽位数组**不包含** `SCheckBox` 分支；若需要 `SCheckBox`，请放在 `SBorder` / `SBox` / `SScrollBox` 的 **`Child`** 等递归路径中（`Child` 仍走完整 `CreateWidgetFromJson`）。
 
 - **SBorder**

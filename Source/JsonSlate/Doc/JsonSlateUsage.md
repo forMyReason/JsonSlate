@@ -106,14 +106,17 @@
 | 1 | `SCheckBox` | 见 §3.6。 |
 | 2 | `STextBlock` | 见 §3.4。 |
 | 3 | `SButton` | 见 §3.5（含 `OnClick`）。 |
-| 4 | `SBorder` | 见 §3.7。 |
-| 5 | `SBox` | 见 §3.8。 |
-| 6 | `SHorizontalBox` | 见 §3.3。 |
-| 7 | `SVerticalBox` | 见 §3.3。 |
-| 8 | `SImage` | 见 §3.9。 |
-| 9 | `SAssetThumbnail` | 见 §3.10（**仅编辑器 `WITH_EDITOR`**）。 |
-| 10 | `SScrollBox` | 见 §3.11。 |
-| 11 | `SListView` | 见 §3.12。 |
+| 4 | `SEditableTextBox` | 见 §3.7。 |
+| 5 | `SComboBox` | 见 §3.8（静态 Items）。 |
+| 6 | `SSeparator` | 见 §3.9。 |
+| 7 | `SBorder` | 见 §3.10。 |
+| 8 | `SBox` | 见 §3.11。 |
+| 9 | `SHorizontalBox` | 见 §3.3。 |
+| 10 | `SVerticalBox` | 见 §3.3。 |
+| 11 | `SImage` | 见 §3.12。 |
+| 12 | `SAssetThumbnail` | 见 §3.13（**仅编辑器 `WITH_EDITOR`**）。 |
+| 13 | `SScrollBox` | 见 §3.14。 |
+| 14 | `SListView` | 见 §3.15。 |
 
 ### 3.3 `SHorizontalBox` / `SVerticalBox` 槽位
 
@@ -126,7 +129,7 @@
 | `AutoHeight` | Bool | 仅纵向盒。 |
 | `FillHeight` | Number 或 Bool | 仅纵向盒。 |
 | `HAlign` / `VAlign` | String | 可选。 |
-| 子控件 | Object | 每槽**仅一个**：`STextBlock` → … → `SBox`（解析顺序见代码）。 |
+| 子控件 | Object | 每槽**仅一个**：`STextBlock` / `SButton` / `SEditableTextBox` / `SComboBox` / `SSeparator` / `SBorder` / `SHorizontalBox` / `SVerticalBox` / `SImage` / `SAssetThumbnail` / `SScrollBox` / `SListView` / `SBox`。 |
 
 ### 3.4 `STextBlock`
 
@@ -155,7 +158,33 @@
 | `Content` | Array | 元素为含 `STextBlock` 的对象，纵向排列。 |
 | `Padding` | Number | 可选。 |
 
-### 3.7 `SBorder`
+### 3.7 `SEditableTextBox`
+
+| 关键字 | 类型 | 说明 |
+| ------ | ---- | ---- |
+| `Text` | String | 初始文本。 |
+| `HintText` | String | 占位提示文本。 |
+| `IsReadOnly` | Bool | 是否只读。 |
+| `WidthOverride` / `HeightOverride` | Number | 可选，`> 0` 时用 `SBox` 包装并覆盖尺寸。 |
+
+### 3.8 `SComboBox`
+
+| 关键字 | 类型 | 说明 |
+| ------ | ---- | ---- |
+| `Items` | Array | 字符串或数字数组；为空时会给一个空字符串兜底项。 |
+| `SelectedIndex` | Number | 初始选中项，越界会自动夹取。 |
+| `WidthOverride` / `HeightOverride` | Number | 可选，`> 0` 时用 `SBox` 包装并覆盖尺寸。 |
+
+### 3.9 `SSeparator`
+
+| 关键字 | 类型 | 说明 |
+| ------ | ---- | ---- |
+| `Orientation` | String | `Vertical` 为竖线，否则横线。 |
+| `Thickness` | Number | 分隔线粗细，`> 0` 生效。 |
+| `Color` | `[R,G,B]` 或 `[R,G,B,A]` | 颜色。 |
+| `Padding` | `[左右, 上下]` | 可选；存在时外包 `SBox`。 |
+
+### 3.10 `SBorder`
 
 | 关键字 | 类型 | 说明 |
 | ------ | ---- | ---- |
@@ -163,7 +192,7 @@
 | `Padding` | Number | 统一内边距。 |
 | `Child` | Object | 可选。递归子树根。 |
 
-### 3.8 `SBox`
+### 3.11 `SBox`
 
 | 关键字 | 类型 | 说明 |
 | ------ | ---- | ---- |
@@ -172,7 +201,7 @@
 | `Padding` | Number 或 `[左右, 上下]` | 可选。 |
 | `HAlign` / `VAlign` | String | 可选。 |
 
-### 3.9 `SImage`
+### 3.12 `SImage`
 
 | 关键字 | 类型 | 说明 |
 | ------ | ---- | ---- |
@@ -181,15 +210,15 @@
 | `Width` / `Height` | Number | 可选；可外包 `SBox`。 |
 | `Tint` / `ColorAndOpacity` | 颜色数组 | 可选。 |
 
-### 3.10 `SAssetThumbnail`
+### 3.13 `SAssetThumbnail`
 
 仅编辑器构建；`ObjectPath` / `SoftObjectPath`，可选 `Width` / `Height`。
 
-### 3.11 `SScrollBox`
+### 3.14 `SScrollBox`
 
 `Child` 必填；`Orientation` 为 `Horizontal` 时横向滚动。
 
-### 3.12 `SListView`
+### 3.15 `SListView`
 
 `Items` 为字符串或数字数组；`ItemHeight` 可选。
 
@@ -204,12 +233,14 @@
 | 路径为空或读文件失败 | 无法读取 JSON。 |
 | 反序列化失败 | JSON 语法无效。 |
 | 合法 JSON 但缺 `Root` 或内容为空 | 无法构建 UI。 |
+| 使用了未支持的控件键或字段 | 显示“Json 关键字无效”错误面板（含具体 Keys 列表）。 |
 
 ---
 
 ## 5. 结构与行为补充
 
-- 每个节点对象上**只应出现一个控件类型键**；根上按 §3.2 顺序匹配，否则 “Unsupported widget type”。
+- 每个节点对象上**只应出现一个控件类型键**；根上按 §3.2 顺序匹配，否则报 “Unsupported widget type”。
+- 每个控件对象字段会做白名单校验（`TryBuildUnknownFieldMessage`）；出现未知字段时直接显示错误面板，避免“静默忽略”。
 - `Slots` 非法时显示红色错误提示，避免崩溃。
 - 热重载后 `TabLabel`、`InitPyCmd` 会随新 JSON 再次应用。
 
@@ -224,14 +255,14 @@
 - 根键须为 `Root`。
 - **交互脚本**：仅 Python（`InitPyCmd`、`SButton.OnClick`），见 §2。
 - `SAssetThumbnail` 非编辑器目标不可用。
-- 已支持 `SEditableTextBox` 与静态 `SComboBox.Items`；更复杂输入控件仍需扩展。
+- 已支持 `SEditableTextBox`、静态 `SComboBox.Items` 与 `SSeparator`；复杂数据绑定/双向状态仍需扩展。
 
 ---
 
 ## 7. 提效与排查
 
 1. 团队内统一 `JsonFilePath` 约定（或后续改配置化）；修改后注意热重载监视的是**新文件所在目录**（见 §1.1 步骤 7）。
-2. 默认已用 **`Content/PythonBridgeDemo.json`** 联调 `InitPyCmd` / `OnClick`；另可试用 **`Example/MiniExample.json`** 或其它 **`Content/Feature/`**、**`Content/Complex/`** 样例（索引见 `Content/README.md`）。
+2. 默认已用 **`Content/PythonBridgeDemo.json`** 联调 `InitPyCmd` / `OnClick`；另可试用 **`Example/MiniExample.json`**、**`Content/Dev/`**、**`Content/Preset/`** 与 **`Content/Complex/`** 样例（索引见 `Content/README.md`）。
 3. 在**当前 `JsonFilePath` 所在目录**下保存该 JSON，即可触发 Tab 刷新。
 4. Python 逻辑放在 `PythonScripts/` 模块中，JSON 只写短 `InitPyCmd` / `OnClick`。
 5. 扩展新控件：在 `CreateWidgetFromJson` 与横/纵槽位链中同步增加分支。
