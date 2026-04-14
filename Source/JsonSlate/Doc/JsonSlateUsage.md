@@ -224,7 +224,7 @@
 - 根键须为 `Root`。
 - **交互脚本**：仅 Python（`InitPyCmd`、`SButton.OnClick`），见 §2。
 - `SAssetThumbnail` 非编辑器目标不可用。
-- `SEditableTextBox` 等未实现。
+- 已支持 `SEditableTextBox` 与静态 `SComboBox.Items`；更复杂输入控件仍需扩展。
 
 ---
 

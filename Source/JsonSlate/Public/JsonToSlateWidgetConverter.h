@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include "CoreMinimal.h"
 #include "Widgets/SWidget.h"
@@ -31,6 +31,12 @@ public:
 
 	// SButton
 	static TSharedRef<SWidget> CreateSButtonFromJson(const TSharedPtr<FJsonObject>& ButtonJson);
+
+	// SEditableTextBox
+	static TSharedRef<SWidget> CreateSEditableTextBoxFromJson(const TSharedPtr<FJsonObject>& EditableTextBoxJson);
+
+	// SComboBox（静态 Items）
+	static TSharedRef<SWidget> CreateSComboBoxFromJson(const TSharedPtr<FJsonObject>& ComboBoxJson);
 	
 	// SHorizontalBox & SVerticalBox
 	static TSharedRef<SWidget> CreateSHorizontalBoxFromJson(const TSharedPtr<FJsonObject>& HorizontalBoxJson);

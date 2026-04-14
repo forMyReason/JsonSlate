@@ -1,4 +1,4 @@
-﻿#include "JsonToSlateWidgetConverter.h"
+#include "JsonToSlateWidgetConverter.h"
 #include "PythonScriptPlugin/Private/PythonScriptPlugin.h"
 #include "Styling/SlateStyleRegistry.h"
 #include "Styling/CoreStyle.h"
@@ -9,6 +9,8 @@
 #include "SlateBasics.h"
 #include "Widgets/SCompoundWidget.h"
 #include "Widgets/Images/SImage.h"
+#include "Widgets/Input/SEditableTextBox.h"
+#include "Widgets/Input/SComboBox.h"
 #include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/Views/SListView.h"
 #include "Widgets/Views/STableRow.h"
@@ -77,6 +79,65 @@ public:
 
 private:
 	TArray<TSharedPtr<FString>> ItemPtrs;
+};
+
+/** 持有静态选项，提供字符串下拉框 */
+class SJsonStringComboBoxWidget : public SCompoundWidget
+{
+public:
+	SLATE_BEGIN_ARGS(SJsonStringComboBoxWidget) {}
+		SLATE_ARGUMENT(TArray<FString>, Items)
+		SLATE_ARGUMENT(int32, SelectedIndex)
+	SLATE_END_ARGS()
+
+	void Construct(const FArguments& InArgs)
+	{
+		for (const FString& Item : InArgs._Items)
+		{
+			OptionItems.Add(MakeShared<FString>(Item));
+		}
+
+		int32 InitIndex = InArgs._SelectedIndex;
+		if (OptionItems.Num() == 0)
+		{
+			OptionItems.Add(MakeShared<FString>(TEXT("")));
+			InitIndex = 0;
+		}
+		InitIndex = FMath::Clamp(InitIndex, 0, OptionItems.Num() - 1);
+		CurrentItem = OptionItems[InitIndex];
+
+		ChildSlot
+		[
+			SAssignNew(ComboBox, SComboBox<TSharedPtr<FString>>)
+			.OptionsSource(&OptionItems)
+			.InitiallySelectedItem(CurrentItem)
+			.OnGenerateWidget_Lambda([](TSharedPtr<FString> InItem)
+			{
+				return SNew(STextBlock)
+					.Text(FText::FromString(InItem.IsValid() ? *InItem : FString()))
+					.Font(FCoreStyle::GetDefaultFontStyle(FName(TEXT("Regular")), 11));
+			})
+			.OnSelectionChanged_Lambda([this](TSharedPtr<FString> InItem, ESelectInfo::Type)
+			{
+				CurrentItem = InItem;
+				if (DisplayTextBlock.IsValid())
+				{
+					DisplayTextBlock->SetText(FText::FromString(CurrentItem.IsValid() ? *CurrentItem : FString()));
+				}
+			})
+			[
+				SAssignNew(DisplayTextBlock, STextBlock)
+				.Text(FText::FromString(CurrentItem.IsValid() ? *CurrentItem : FString()))
+				.Font(FCoreStyle::GetDefaultFontStyle(FName(TEXT("Regular")), 11))
+			]
+		];
+	}
+
+private:
+	TArray<TSharedPtr<FString>> OptionItems;
+	TSharedPtr<FString> CurrentItem;
+	TSharedPtr<SComboBox<TSharedPtr<FString>>> ComboBox;
+	TSharedPtr<STextBlock> DisplayTextBlock;
 };
 
 void SJsonStringListView::Construct(const FArguments& InArgs)
@@ -195,6 +256,25 @@ void SJsonAssetThumbnailWidget::Construct(const FArguments& InArgs)
 
 namespace JsonSlateUI
 {
+	static FString BuildUnsupportedWidgetTypeMessage(const TSharedPtr<FJsonObject>& JsonObject)
+	{
+		if (!JsonObject.IsValid())
+		{
+			return TEXT("Unsupported widget type (invalid json object)");
+		}
+
+		TArray<FString> Keys;
+		JsonObject->Values.GetKeys(Keys);
+		Keys.Sort();
+
+		if (Keys.Num() == 0)
+		{
+			return TEXT("Unsupported widget type (empty object)");
+		}
+
+		return FString::Printf(TEXT("Unsupported widget type. Keys: %s"), *FString::Join(Keys, TEXT(", ")));
+	}
+
 	static FLinearColor LinearColorFromJsonArray(const TArray<TSharedPtr<FJsonValue>>* ColorArray)
 	{
 		if (!ColorArray || ColorArray->Num() < 3)
@@ -320,6 +400,14 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateWidgetFromJson(const TSha
 	{
 		return CreateSButtonFromJson(JsonObject->GetObjectField(TEXT("SButton")));
 	}
+	if (JsonObject->HasField(TEXT("SEditableTextBox")))
+	{
+		return CreateSEditableTextBoxFromJson(JsonObject->GetObjectField(TEXT("SEditableTextBox")));
+	}
+	if (JsonObject->HasField(TEXT("SComboBox")))
+	{
+		return CreateSComboBoxFromJson(JsonObject->GetObjectField(TEXT("SComboBox")));
+	}
 	if (JsonObject->HasField(TEXT("SBorder")))
 	{
 		return CreateSBorderFromJson(JsonObject->GetObjectField(TEXT("SBorder")));
@@ -352,12 +440,16 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateWidgetFromJson(const TSha
 	{
 		return CreateSListViewFromJson(JsonObject->GetObjectField(TEXT("SListView")));
 	}
+
+	const FString UnsupportedMessage = JsonSlateUI::BuildUnsupportedWidgetTypeMessage(JsonObject);
+	UE_LOG(LogTemp, Warning, TEXT("JsonSlate: %s"), *UnsupportedMessage);
+
 	return SNew(SHorizontalBox)
 		+ SHorizontalBox::Slot()
 		.HAlign(HAlign_Center)
 		.VAlign(VAlign_Center)
 		[
-			SNew(STextBlock).Text(FText::FromString(TEXT("Unsupported widget type")))
+			SNew(STextBlock).Text(FText::FromString(UnsupportedMessage))
 		];
 }
 
@@ -495,6 +587,14 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSHorizontalBoxFromJson(co
 		{
 			SlotWidget = CreateSButtonFromJson(ItemObject->GetObjectField(TEXT("SButton")));
 		}
+		else if (ItemObject->HasField(TEXT("SEditableTextBox")))
+		{
+			SlotWidget = CreateSEditableTextBoxFromJson(ItemObject->GetObjectField(TEXT("SEditableTextBox")));
+		}
+		else if (ItemObject->HasField(TEXT("SComboBox")))
+		{
+			SlotWidget = CreateSComboBoxFromJson(ItemObject->GetObjectField(TEXT("SComboBox")));
+		}
 		else if (ItemObject->HasField(TEXT("SBorder")))
 		{
 			SlotWidget = CreateSBorderFromJson(ItemObject->GetObjectField(TEXT("SBorder")));
@@ -629,6 +729,14 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSVerticalBoxFromJson(cons
 		else if (ItemObject->HasField(TEXT("SButton")))
 		{
 			SlotWidget = CreateSButtonFromJson(ItemObject->GetObjectField(TEXT("SButton")));
+		}
+		else if (ItemObject->HasField(TEXT("SEditableTextBox")))
+		{
+			SlotWidget = CreateSEditableTextBoxFromJson(ItemObject->GetObjectField(TEXT("SEditableTextBox")));
+		}
+		else if (ItemObject->HasField(TEXT("SComboBox")))
+		{
+			SlotWidget = CreateSComboBoxFromJson(ItemObject->GetObjectField(TEXT("SComboBox")));
 		}
 		else if (ItemObject->HasField(TEXT("SBorder")))
 		{
@@ -878,6 +986,121 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSButtonFromJson(const TSh
 	}
 
 	return Button;
+}
+
+TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSEditableTextBoxFromJson(const TSharedPtr<FJsonObject>& EditableTextBoxJson)
+{
+	if (!EditableTextBoxJson.IsValid())
+	{
+		return SNew(STextBlock).Text(FText::FromString(TEXT("SEditableTextBox: 无效 JSON")));
+	}
+
+	TSharedRef<SEditableTextBox> EditableTextBox = SNew(SEditableTextBox);
+
+	FString TextValue;
+	if (EditableTextBoxJson->TryGetStringField(TEXT("Text"), TextValue))
+	{
+		EditableTextBox->SetText(FText::FromString(TextValue));
+	}
+
+	FString HintValue;
+	if (EditableTextBoxJson->TryGetStringField(TEXT("HintText"), HintValue))
+	{
+		EditableTextBox->SetHintText(FText::FromString(HintValue));
+	}
+
+	bool bReadOnly = false;
+	if (EditableTextBoxJson->TryGetBoolField(TEXT("IsReadOnly"), bReadOnly))
+	{
+		EditableTextBox->SetIsReadOnly(bReadOnly);
+	}
+
+	float Width = 0.f;
+	float Height = 0.f;
+	const bool bHasWidth = EditableTextBoxJson->TryGetNumberField(TEXT("WidthOverride"), Width) && Width > 0.f;
+	const bool bHasHeight = EditableTextBoxJson->TryGetNumberField(TEXT("HeightOverride"), Height) && Height > 0.f;
+
+	if (bHasWidth || bHasHeight)
+	{
+		TSharedRef<SBox> Wrapper = SNew(SBox);
+		if (bHasWidth)
+		{
+			Wrapper->SetWidthOverride(Width);
+		}
+		if (bHasHeight)
+		{
+			Wrapper->SetHeightOverride(Height);
+		}
+		Wrapper->SetContent(EditableTextBox);
+		return Wrapper;
+	}
+
+	return EditableTextBox;
+}
+
+TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSComboBoxFromJson(const TSharedPtr<FJsonObject>& ComboBoxJson)
+{
+	if (!ComboBoxJson.IsValid())
+	{
+		return SNew(STextBlock).Text(FText::FromString(TEXT("SComboBox: 无效 JSON")));
+	}
+
+	TArray<FString> Items;
+	const TArray<TSharedPtr<FJsonValue>>* ItemsArray = nullptr;
+	if (ComboBoxJson->TryGetArrayField(TEXT("Items"), ItemsArray) && ItemsArray)
+	{
+		for (const TSharedPtr<FJsonValue>& ItemVal : *ItemsArray)
+		{
+			if (!ItemVal.IsValid())
+			{
+				continue;
+			}
+			if (ItemVal->Type == EJson::String)
+			{
+				Items.Add(ItemVal->AsString());
+			}
+			else if (ItemVal->Type == EJson::Number)
+			{
+				Items.Add(FString::Printf(TEXT("%g"), ItemVal->AsNumber()));
+			}
+		}
+	}
+	if (Items.Num() == 0)
+	{
+		Items.Add(TEXT(""));
+	}
+
+	int32 SelectedIndex = 0;
+	double SelectedIndexJson = 0.0;
+	if (ComboBoxJson->TryGetNumberField(TEXT("SelectedIndex"), SelectedIndexJson))
+	{
+		SelectedIndex = FMath::Clamp(FMath::FloorToInt(static_cast<float>(SelectedIndexJson)), 0, Items.Num() - 1);
+	}
+
+	TSharedRef<SWidget> ComboWidget = SNew(SJsonStringComboBoxWidget)
+		.Items(Items)
+		.SelectedIndex(SelectedIndex);
+
+	float Width = 0.f;
+	float Height = 0.f;
+	const bool bHasWidth = ComboBoxJson->TryGetNumberField(TEXT("WidthOverride"), Width) && Width > 0.f;
+	const bool bHasHeight = ComboBoxJson->TryGetNumberField(TEXT("HeightOverride"), Height) && Height > 0.f;
+	if (bHasWidth || bHasHeight)
+	{
+		TSharedRef<SBox> Wrapper = SNew(SBox);
+		if (bHasWidth)
+		{
+			Wrapper->SetWidthOverride(Width);
+		}
+		if (bHasHeight)
+		{
+			Wrapper->SetHeightOverride(Height);
+		}
+		Wrapper->SetContent(ComboWidget);
+		return Wrapper;
+	}
+
+	return ComboWidget;
 }
 
 TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSImageFromJson(const TSharedPtr<FJsonObject>& ImageJson)
