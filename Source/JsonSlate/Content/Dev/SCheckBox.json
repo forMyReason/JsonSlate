@@ -1,11 +1,15 @@
-﻿{
-    "WidgetType": "SCheckBox",
-    "Padding": 2.5,
-    "Content": {
-        "WidgetType": "STextBlock",
-        "Text": "ABCDEFG",
-        "Color": [0.1,0.1,0.1,1.0],
-        "FontSize": 30.0,
-        "Font": "Automation.ReportHeader"
+{
+    "SCheckBox": {
+        "Padding": 2.5,
+        "Content": [
+            {
+                "STextBlock": {
+                    "Text": "启用选项",
+                    "FontSize": 16,
+                    "FontStyle": "Automation.ReportHeader",
+                    "FontColor": [0.9, 0.9, 0.9, 1.0]
+                }
+            }
+        ]
     }
 }

@@ -1,0 +1,7 @@
+﻿{
+    "SComboBox": {
+        "Items": ["SmallProp", "LargeProp", "HighDetail"],
+        "SelectedIndex": 0,
+        "HeightOverride": 28
+    }
+}

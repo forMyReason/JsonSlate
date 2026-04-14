@@ -1,0 +1,21 @@
+{
+    "TabLabel": "JsonSlate v1.0",
+    "InitPyCmd": "init_sample.py",
+    "_Note": [
+        "用途：将要预览的控件 JSON 粘贴到 Root.SBorder.Child 位置。",
+        "粘贴内容应为单个控件对象（例如 {\"SVerticalBox\": {...}}），不要粘贴完整文件（TabLabel/Root）。",
+        "使用前请确认 FJsonSlateModule::JsonFilePath 指向当前 Template.json。"
+    ],
+    "Root": 
+    {
+        "SBorder": 
+        {
+            "Color": [0.0, 0.35, 0.0, 1.0],
+            "Padding": 12,
+            "Child":
+            {
+                
+            }
+        }
+    }
+}

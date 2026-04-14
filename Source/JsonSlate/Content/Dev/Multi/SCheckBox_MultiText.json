@@ -1,0 +1,38 @@
+{
+    "SCheckBox": {
+        "Content": [
+            {
+                "STextBlock": {
+                    "Text": "多行文本 1：主标题",
+                    "FontColor": [0.0, 1.0, 0.0, 1.0],
+                    "FontSize": 20.0,
+                    "FontStyle": "Automation.ReportHeader"
+                }
+            },
+            {
+                "STextBlock": {
+                    "Text": "多行文本 2：高亮警告",
+                    "FontColor": [1.0, 0.0, 0.0, 1.0],
+                    "FontSize": 16.0,
+                    "FontStyle": "Automation.ReportHeader"
+                }
+            },
+            {
+                "STextBlock": {
+                    "Text": "多行文本 3：次级提示",
+                    "FontColor": [0.8, 0.8, 0.8, 1.0],
+                    "FontSize": 13.0,
+                    "FontStyle": "Automation.ReportHeader"
+                }
+            },
+            {
+                "STextBlock": {
+                    "Text": "多行文本 4：蓝色信息",
+                    "FontColor": [0.2, 0.8, 1.0, 1.0],
+                    "FontSize": 13.0,
+                    "FontStyle": "Automation.ReportHeader"
+                }
+            }
+        ]
+    }
+}

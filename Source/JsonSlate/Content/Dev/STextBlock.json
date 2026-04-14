@@ -1,0 +1,10 @@
+{
+    "STextBlock": {
+        "Text": "STextBlock 示例：文本、字号、颜色、对齐",
+        "FontSize": 16,
+        "FontStyle": "Automation.ReportHeader",
+        "FontColor": [0.82, 0.5, 1.0, 1.0],
+        "HAlign": "Center",
+        "VAlign": "Center"
+    }
+}

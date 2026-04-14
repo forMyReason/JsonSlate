@@ -1,0 +1,18 @@
+{
+    "SBox": {
+        "WidthOverride": 360,
+        "HeightOverride": 48,
+        "MinDesiredWidth": 240,
+        "MinDesiredHeight": 36,
+        "Padding": [8, 6],
+        "HAlign": "Center",
+        "VAlign": "Center",
+        "Child": {
+            "STextBlock": {
+                "Text": "SBox 示例：尺寸约束 + Child",
+                "FontSize": 13,
+                "FontColor": [0.9, 0.9, 0.9, 1.0]
+            }
+        }
+    }
+}

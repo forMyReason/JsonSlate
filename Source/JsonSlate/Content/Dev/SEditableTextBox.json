@@ -1,0 +1,8 @@
+{
+    "SEditableTextBox": {
+        "Text": "D:/plm_glb_0/",
+        "HintText": "请输入路径",
+        "IsReadOnly": false,
+        "HeightOverride": 28
+    }
+}

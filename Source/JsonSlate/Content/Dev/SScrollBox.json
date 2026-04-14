@@ -1,0 +1,31 @@
+{
+    "SScrollBox": {
+        "Orientation": "Vertical",
+        "Child": {
+            "SVerticalBox": {
+                "Slots": [
+                    {
+                        "AutoHeight": true,
+                        "Padding": [4, 4],
+                        "STextBlock": { "Text": "SScrollBox 行 1（亮青）", "FontSize": 12, "FontColor": [0.2, 0.9, 1.0, 1.0] }
+                    },
+                    {
+                        "AutoHeight": true,
+                        "Padding": [4, 4],
+                        "STextBlock": { "Text": "SScrollBox 行 2（亮绿）", "FontSize": 12, "FontColor": [0.4, 1.0, 0.4, 1.0] }
+                    },
+                    {
+                        "AutoHeight": true,
+                        "Padding": [4, 4],
+                        "STextBlock": { "Text": "SScrollBox 行 3（亮黄）", "FontSize": 12, "FontColor": [1.0, 0.85, 0.25, 1.0] }
+                    },
+                    {
+                        "AutoHeight": true,
+                        "Padding": [4, 4],
+                        "STextBlock": { "Text": "SScrollBox 行 4（亮红）", "FontSize": 12, "FontColor": [1.0, 0.45, 0.45, 1.0] }
+                    }
+                ]
+            }
+        }
+    }
+}

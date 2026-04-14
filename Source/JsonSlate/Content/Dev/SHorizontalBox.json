@@ -1,14 +1,36 @@
-﻿{
+{
     "SHorizontalBox":
     {
         "Slots": [
             {
-                "SButton":
-                {
-                    "Text": "Click Me Here",
+                "AutoWidth": true,
+                "SButton": {
+                    "Text": "左侧按钮",
+                    "FontSize": 13,
                     "HAlign": "Center",
                     "VAlign": "Center",
-                    "Color" : [0.5, 0.6 , 0.3 ,0.9]
+                    "ButtonColor": [0.2, 0.45, 0.75, 1.0],
+                    "Padding": [10, 6]
+                }
+            },
+            {
+                "Padding": [8, 0],
+                "FillWidth": 1,
+                "HAlign": "Left",
+                "VAlign": "Center",
+                "STextBlock": {
+                    "Text": "中间 FillWidth 示例（占满剩余空间）",
+                    "FontSize": 12,
+                    "FontColor": [0.75, 0.75, 0.75, 1.0]
+                }
+            },
+            {
+                "Padding": [8, 0],
+                "AutoWidth": true,
+                "SEditableTextBox": {
+                    "Text": "Right Value",
+                    "WidthOverride": 160,
+                    "HeightOverride": 28
                 }
             }
         ]

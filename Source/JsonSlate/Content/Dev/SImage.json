@@ -1,0 +1,12 @@
+{
+    "SImage": {
+        "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+        "Image": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+        "DesiredSize": [64, 64],
+        "ImageSize": [48, 48],
+        "Tint": [0.25, 0.7, 1.0, 1.0],
+        "ColorAndOpacity": [1.0, 0.45, 0.32, 1.0],
+        "Width": 96,
+        "Height": 96
+    }
+}

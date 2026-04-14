@@ -1,0 +1,13 @@
+{
+    "SButton": {
+        "Text": "SButton 示例",
+        "FontSize": 14,
+        "FontStyle": "Automation.ReportHeader",
+        "FontColor": [0.95, 0.95, 0.95, 1.0],
+        "HAlign": "Center",
+        "VAlign": "Center",
+        "ButtonColor": [0.2, 0.52, 0.34, 1.0],
+        "Padding": [12, 8],
+        "OnClick": "button_click_sample.py"
+    }
+}
