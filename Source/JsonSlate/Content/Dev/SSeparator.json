@@ -1,0 +1,8 @@
+{
+    "SSeparator": {
+        "Orientation": "Horizontal",
+        "Thickness": 2.0,
+        "Color": [0.3, 0.7, 1.0, 1.0],
+        "Padding": [0, 2]
+    }
+}

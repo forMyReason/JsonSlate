@@ -37,6 +37,9 @@ public:
 
 	// SComboBox（静态 Items）
 	static TSharedRef<SWidget> CreateSComboBoxFromJson(const TSharedPtr<FJsonObject>& ComboBoxJson);
+
+	// SSeparator
+	static TSharedRef<SWidget> CreateSSeparatorFromJson(const TSharedPtr<FJsonObject>& SeparatorJson);
 	
 	// SHorizontalBox & SVerticalBox
 	static TSharedRef<SWidget> CreateSHorizontalBoxFromJson(const TSharedPtr<FJsonObject>& HorizontalBoxJson);

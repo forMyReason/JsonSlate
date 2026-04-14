@@ -11,6 +11,7 @@
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SEditableTextBox.h"
 #include "Widgets/Input/SComboBox.h"
+#include "Widgets/Layout/SSeparator.h"
 #include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/Views/SListView.h"
 #include "Widgets/Views/STableRow.h"
@@ -408,6 +409,10 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateWidgetFromJson(const TSha
 	{
 		return CreateSComboBoxFromJson(JsonObject->GetObjectField(TEXT("SComboBox")));
 	}
+	if (JsonObject->HasField(TEXT("SSeparator")))
+	{
+		return CreateSSeparatorFromJson(JsonObject->GetObjectField(TEXT("SSeparator")));
+	}
 	if (JsonObject->HasField(TEXT("SBorder")))
 	{
 		return CreateSBorderFromJson(JsonObject->GetObjectField(TEXT("SBorder")));
@@ -595,6 +600,10 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSHorizontalBoxFromJson(co
 		{
 			SlotWidget = CreateSComboBoxFromJson(ItemObject->GetObjectField(TEXT("SComboBox")));
 		}
+		else if (ItemObject->HasField(TEXT("SSeparator")))
+		{
+			SlotWidget = CreateSSeparatorFromJson(ItemObject->GetObjectField(TEXT("SSeparator")));
+		}
 		else if (ItemObject->HasField(TEXT("SBorder")))
 		{
 			SlotWidget = CreateSBorderFromJson(ItemObject->GetObjectField(TEXT("SBorder")));
@@ -737,6 +746,10 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSVerticalBoxFromJson(cons
 		else if (ItemObject->HasField(TEXT("SComboBox")))
 		{
 			SlotWidget = CreateSComboBoxFromJson(ItemObject->GetObjectField(TEXT("SComboBox")));
+		}
+		else if (ItemObject->HasField(TEXT("SSeparator")))
+		{
+			SlotWidget = CreateSSeparatorFromJson(ItemObject->GetObjectField(TEXT("SSeparator")));
 		}
 		else if (ItemObject->HasField(TEXT("SBorder")))
 		{
@@ -1101,6 +1114,51 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSComboBoxFromJson(const T
 	}
 
 	return ComboWidget;
+}
+
+TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSSeparatorFromJson(const TSharedPtr<FJsonObject>& SeparatorJson)
+{
+	if (!SeparatorJson.IsValid())
+	{
+		return SNew(STextBlock).Text(FText::FromString(TEXT("SSeparator: 无效 JSON")));
+	}
+
+	EOrientation Orientation = Orient_Horizontal;
+	FString OrientationStr;
+	if (SeparatorJson->TryGetStringField(TEXT("Orientation"), OrientationStr)
+		&& OrientationStr.Equals(TEXT("Vertical"), ESearchCase::IgnoreCase))
+	{
+		Orientation = Orient_Vertical;
+	}
+
+	float Thickness = 1.0f;
+	double ThicknessNumber = 0.0;
+	if (SeparatorJson->TryGetNumberField(TEXT("Thickness"), ThicknessNumber) && ThicknessNumber > 0.0)
+	{
+		Thickness = static_cast<float>(ThicknessNumber);
+	}
+
+	FLinearColor SeparatorColor = FLinearColor::White;
+	const TArray<TSharedPtr<FJsonValue>>* ColorArray = nullptr;
+	if (SeparatorJson->TryGetArrayField(TEXT("Color"), ColorArray))
+	{
+		SeparatorColor = JsonSlateUI::LinearColorFromJsonArray(ColorArray);
+	}
+
+	TSharedRef<SSeparator> Separator = SNew(SSeparator)
+		.Orientation(Orientation)
+		.Thickness(Thickness)
+		.ColorAndOpacity(SeparatorColor);
+
+	const TArray<TSharedPtr<FJsonValue>>* PaddingArray = nullptr;
+	if (SeparatorJson->TryGetArrayField(TEXT("Padding"), PaddingArray) && PaddingArray && PaddingArray->Num() >= 2)
+	{
+		const float LeftRight = static_cast<float>((*PaddingArray)[0]->AsNumber());
+		const float TopBottom = static_cast<float>((*PaddingArray)[1]->AsNumber());
+		return SNew(SBox).Padding(FMargin(LeftRight, TopBottom))[Separator];
+	}
+
+	return Separator;
 }
 
 TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSImageFromJson(const TSharedPtr<FJsonObject>& ImageJson)
