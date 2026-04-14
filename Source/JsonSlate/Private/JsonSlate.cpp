@@ -1,8 +1,9 @@
-﻿// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "JsonSlate.h"
 #include "JsonSlateStyle.h"
 #include "JsonSlateCommands.h"
+#include "JsonSlateErrorPanel.h"
 #include "DirectoryWatcherModule.h"
 #include "FileCache.h"
 #include "Misc/MessageDialog.h"
@@ -19,7 +20,7 @@
 static const FName JsonSlateTabName("JsonSlate");
 
 /** JSON 加载失败时的统一错误面板：标题 + 说明（含路径提示） */
-static TSharedRef<SWidget> MakeJsonSlateJsonErrorPanel(const FString& ErrorTypeTitle, const FString& DetailBody, const FString& FilePathForHint)
+TSharedRef<SWidget> MakeJsonSlateJsonErrorPanel(const FString& ErrorTypeTitle, const FString& DetailBody, const FString& FilePathForHint)
 {
 	const FString PathBlock = FilePathForHint.IsEmpty()
 		? FString()

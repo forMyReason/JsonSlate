@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "CoreMinimal.h"
 #include "Widgets/SWidget.h"
@@ -64,6 +64,6 @@ public:
 	static TSharedRef<SWidget> CreateSListViewFromJson(const TSharedPtr<FJsonObject>& ListJson);
 
 private:
-	// 设置控件属性
+	// TODO: 设置控件属性
 	static void SetCommonProperties(const TSharedPtr<FJsonObject>& JsonObject, TSharedRef<SWidget> Widget);
 };

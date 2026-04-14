@@ -1,4 +1,5 @@
 #include "JsonToSlateWidgetConverter.h"
+#include "JsonSlateErrorPanel.h"
 #include "PythonScriptPlugin/Private/PythonScriptPlugin.h"
 #include "Styling/SlateStyleRegistry.h"
 #include "Styling/CoreStyle.h"
@@ -257,6 +258,87 @@ void SJsonAssetThumbnailWidget::Construct(const FArguments& InArgs)
 
 namespace JsonSlateUI
 {
+	static const TSet<FString>* GetAllowedWidgetFields(const FString& WidgetType)
+	{
+		static const TSet<FString> SCheckBoxFields = { TEXT("Content"), TEXT("Padding") };
+		static const TSet<FString> STextBlockFields = { TEXT("Text"), TEXT("FontSize"), TEXT("FontStyle"), TEXT("FontColor"), TEXT("HAlign"), TEXT("VAlign") };
+		static const TSet<FString> SButtonFields = { TEXT("Text"), TEXT("FontSize"), TEXT("FontStyle"), TEXT("FontColor"), TEXT("HAlign"), TEXT("VAlign"), TEXT("OnClick"), TEXT("ButtonColor"), TEXT("Padding") };
+		static const TSet<FString> SEditableTextBoxFields = { TEXT("Text"), TEXT("HintText"), TEXT("IsReadOnly"), TEXT("WidthOverride"), TEXT("HeightOverride") };
+		static const TSet<FString> SComboBoxFields = { TEXT("Items"), TEXT("SelectedIndex"), TEXT("WidthOverride"), TEXT("HeightOverride") };
+		static const TSet<FString> SSeparatorFields = { TEXT("Orientation"), TEXT("Thickness"), TEXT("Color"), TEXT("Padding") };
+		static const TSet<FString> SBorderFields = { TEXT("Color"), TEXT("Padding"), TEXT("Child") };
+		static const TSet<FString> SBoxFields = { TEXT("Child"), TEXT("WidthOverride"), TEXT("HeightOverride"), TEXT("MinDesiredWidth"), TEXT("MinDesiredHeight"), TEXT("Padding"), TEXT("HAlign"), TEXT("VAlign") };
+		static const TSet<FString> SHorizontalBoxFields = { TEXT("Slots") };
+		static const TSet<FString> SVerticalBoxFields = { TEXT("Slots") };
+		static const TSet<FString> SImageFields = { TEXT("Texture"), TEXT("Image"), TEXT("DesiredSize"), TEXT("ImageSize"), TEXT("Tint"), TEXT("ColorAndOpacity"), TEXT("Width"), TEXT("Height") };
+		static const TSet<FString> SAssetThumbnailFields = { TEXT("ObjectPath"), TEXT("SoftObjectPath"), TEXT("Width"), TEXT("Height") };
+		static const TSet<FString> SScrollBoxFields = { TEXT("Orientation"), TEXT("Child") };
+		static const TSet<FString> SListViewFields = { TEXT("Items"), TEXT("ItemHeight") };
+
+		if (WidgetType.Equals(TEXT("SCheckBox"))) return &SCheckBoxFields;
+		if (WidgetType.Equals(TEXT("STextBlock"))) return &STextBlockFields;
+		if (WidgetType.Equals(TEXT("SButton"))) return &SButtonFields;
+		if (WidgetType.Equals(TEXT("SEditableTextBox"))) return &SEditableTextBoxFields;
+		if (WidgetType.Equals(TEXT("SComboBox"))) return &SComboBoxFields;
+		if (WidgetType.Equals(TEXT("SSeparator"))) return &SSeparatorFields;
+		if (WidgetType.Equals(TEXT("SBorder"))) return &SBorderFields;
+		if (WidgetType.Equals(TEXT("SBox"))) return &SBoxFields;
+		if (WidgetType.Equals(TEXT("SHorizontalBox"))) return &SHorizontalBoxFields;
+		if (WidgetType.Equals(TEXT("SVerticalBox"))) return &SVerticalBoxFields;
+		if (WidgetType.Equals(TEXT("SImage"))) return &SImageFields;
+		if (WidgetType.Equals(TEXT("SAssetThumbnail"))) return &SAssetThumbnailFields;
+		if (WidgetType.Equals(TEXT("SScrollBox"))) return &SScrollBoxFields;
+		if (WidgetType.Equals(TEXT("SListView"))) return &SListViewFields;
+		return nullptr;
+	}
+
+	static bool TryBuildUnknownFieldMessage(const FString& WidgetType, const TSharedPtr<FJsonObject>& WidgetJson, FString& OutMessage)
+	{
+		if (!WidgetJson.IsValid())
+		{
+			return false;
+		}
+
+		const TSet<FString>* AllowedFields = GetAllowedWidgetFields(WidgetType);
+		if (!AllowedFields)
+		{
+			return false;
+		}
+
+		TArray<FString> UnknownKeys;
+		for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : WidgetJson->Values)
+		{
+			if (!AllowedFields->Contains(Pair.Key))
+			{
+				UnknownKeys.Add(Pair.Key);
+			}
+		}
+
+		if (UnknownKeys.Num() == 0)
+		{
+			return false;
+		}
+
+		UnknownKeys.Sort();
+		TArray<FString> QualifiedUnknownKeys;
+		QualifiedUnknownKeys.Reserve(UnknownKeys.Num());
+		for (const FString& Key : UnknownKeys)
+		{
+			QualifiedUnknownKeys.Add(FString::Printf(TEXT("%s.%s"), *WidgetType, *Key));
+		}
+		OutMessage = FString::Printf(TEXT("Unsupported widget type. Keys: %s"), *FString::Join(QualifiedUnknownKeys, TEXT(", ")));
+		return true;
+	}
+
+	static TSharedRef<SWidget> MakeValidationErrorWidget(const FString& Message)
+	{
+		const FString Title = TEXT("[错误类型] Json 关键字无效");
+		const FString Body = FString::Printf(
+			TEXT("原因：检测到未支持的控件类型或字段。\n解决：请检查关键字拼写，确认仅使用当前版本支持的字段。\n\n详情：%s"),
+			*Message);
+		return MakeJsonSlateJsonErrorPanel(Title, Body, FString());
+	}
+
 	static FString BuildUnsupportedWidgetTypeMessage(const TSharedPtr<FJsonObject>& JsonObject)
 	{
 		if (!JsonObject.IsValid())
@@ -391,71 +473,147 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateWidgetFromJson(const TSha
 
 	if (JsonObject->HasField(TEXT("SCheckBox")))
 	{
-		return CreateSCheckBoxFromJson(JsonObject->GetObjectField(TEXT("SCheckBox")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SCheckBox"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SCheckBox"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSCheckBoxFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("STextBlock")))
 	{
-		return CreateSTextBlockFromJson(JsonObject->GetObjectField(TEXT("STextBlock")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("STextBlock"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("STextBlock"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSTextBlockFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SButton")))
 	{
-		return CreateSButtonFromJson(JsonObject->GetObjectField(TEXT("SButton")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SButton"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SButton"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSButtonFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SEditableTextBox")))
 	{
-		return CreateSEditableTextBoxFromJson(JsonObject->GetObjectField(TEXT("SEditableTextBox")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SEditableTextBox"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SEditableTextBox"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSEditableTextBoxFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SComboBox")))
 	{
-		return CreateSComboBoxFromJson(JsonObject->GetObjectField(TEXT("SComboBox")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SComboBox"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SComboBox"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSComboBoxFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SSeparator")))
 	{
-		return CreateSSeparatorFromJson(JsonObject->GetObjectField(TEXT("SSeparator")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SSeparator"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SSeparator"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSSeparatorFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SBorder")))
 	{
-		return CreateSBorderFromJson(JsonObject->GetObjectField(TEXT("SBorder")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SBorder"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SBorder"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSBorderFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SBox")))
 	{
-		return CreateSBoxFromJson(JsonObject->GetObjectField(TEXT("SBox")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SBox"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SBox"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSBoxFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SHorizontalBox")))
 	{
-		return CreateSHorizontalBoxFromJson(JsonObject->GetObjectField(TEXT("SHorizontalBox")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SHorizontalBox"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SHorizontalBox"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSHorizontalBoxFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SVerticalBox")))
 	{
-		return CreateSVerticalBoxFromJson(JsonObject->GetObjectField(TEXT("SVerticalBox")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SVerticalBox"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SVerticalBox"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSVerticalBoxFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SImage")))
 	{
-		return CreateSImageFromJson(JsonObject->GetObjectField(TEXT("SImage")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SImage"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SImage"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSImageFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SAssetThumbnail")))
 	{
-		return CreateSAssetThumbnailFromJson(JsonObject->GetObjectField(TEXT("SAssetThumbnail")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SAssetThumbnail"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SAssetThumbnail"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSAssetThumbnailFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SScrollBox")))
 	{
-		return CreateSScrollBoxFromJson(JsonObject->GetObjectField(TEXT("SScrollBox")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SScrollBox"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SScrollBox"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSScrollBoxFromJson(WidgetJson);
 	}
 	if (JsonObject->HasField(TEXT("SListView")))
 	{
-		return CreateSListViewFromJson(JsonObject->GetObjectField(TEXT("SListView")));
+		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SListView"));
+		FString Message;
+		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SListView"), WidgetJson, Message))
+		{
+			return JsonSlateUI::MakeValidationErrorWidget(Message);
+		}
+		return CreateSListViewFromJson(WidgetJson);
 	}
 
 	const FString UnsupportedMessage = JsonSlateUI::BuildUnsupportedWidgetTypeMessage(JsonObject);
-	UE_LOG(LogTemp, Warning, TEXT("JsonSlate: %s"), *UnsupportedMessage);
-
-	return SNew(SHorizontalBox)
-		+ SHorizontalBox::Slot()
-		.HAlign(HAlign_Center)
-		.VAlign(VAlign_Center)
-		[
-			SNew(STextBlock).Text(FText::FromString(UnsupportedMessage))
-		];
+	return JsonSlateUI::MakeValidationErrorWidget(UnsupportedMessage);
 }
 
 TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSCheckBoxFromJson(const TSharedPtr<FJsonObject>& CheckBoxJson)
