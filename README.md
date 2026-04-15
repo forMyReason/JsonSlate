@@ -1,4 +1,4 @@
-﻿# JsonSlate
+# JsonSlate
 
 > 在虚幻编辑器中用 **JSON 数据驱动实时生成 Slate UI**，且支持 Python 联动触发逻辑。
 
@@ -9,6 +9,8 @@
 - [编辑器里如何打开](#编辑器里如何打开)
 - [默认 JSON 路径（可改）](#默认-json-路径可改)
 - [已支持的控件（节选）](#已支持的控件节选)
+- [JSON 智能提示与模板](#json-智能提示与模板)
+- [Schema 维护与自动化](#schema-维护与自动化)
 - [依赖与环境](#依赖与环境)
 - [KeyWords](#keywords)
 
@@ -23,6 +25,10 @@
 | 读文件、Nomad Tab、目录监视、错误面板 | `Source/JsonSlate/Private/JsonSlate.cpp` |
 | 完整 JSON 关键字、Python 规则、流程 | `Source/JsonSlate/Doc/JsonSlateUsage.md` |
 | `Content/` 下样例索引 | `Source/JsonSlate/Content/README.md` |
+| JSON Schema（自动生成） | `Source/JsonSlate/Content/JsonSlate.schema.json` |
+| Schema 生成脚本 | `Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py` |
+| Schema 维护说明 | `Source/JsonSlate/Content/SCHEMA_MAINTENANCE.md` |
+| Rider Live Templates 指南 | `Source/JsonSlate/Content/RIDER_LIVE_TEMPLATES.md` |
 
 ---
 
@@ -36,7 +42,10 @@
 6. **可选**：在配置里为 JsonSlate 面板设置自定义标题。
 7. **错误提示**：文件读不到、格式非法、缺少根界面或关键字不受支持时，在面板内给出中文说明并提示路径/字段。
 8. **关键字校验**：控件字段采用白名单校验（未知字段直接报错面板），便于快速定位拼写问题。
-9. **`Temp/`**：目录内为 Slate 与 JSON 互转的试验工具，和主流程解耦；主能力仍是 JSON 驱动编辑器内 Slate 界面。
+9. **JSON 智能提示（Schema）**：`Content/**/*.json` 可使用 `JsonSlate.schema.json` 获取字段补全、类型校验与关键字拼写约束。
+10. **模板骨架（VSCode/Cursor）**：Schema 提供控件骨架模板（如 `SButton skeleton` / `SButton payload`），提升录入速度。
+11. **Rider 方案**：Rider 侧可用 Schema 做校验提示，并通过 Live Templates 获得模板插入（见 `RIDER_LIVE_TEMPLATES.md`）。
+12. **`Temp/`**：目录内为 Slate 与 JSON 互转的试验工具，和主流程解耦；主能力仍是 JSON 驱动编辑器内 Slate 界面。
 
 ---
 
@@ -49,6 +58,25 @@
 
 ---
 
+## 默认 JSON 路径（可改）
+
+`FJsonSlateModule::JsonFilePath` 定义在 `Source/JsonSlate/Public/JsonSlate.h`，默认值为：
+
+- `FolderPath + "PythonBridgeDemo.json"`（即 `Source/JsonSlate/Content/PythonBridgeDemo.json`）
+
+你可以按需改为：
+
+- `Content/Dev/*.json`（调试关键字与控件结构）
+- `Content/Preset/*.json` 或 `Content/Complex/*.json`（样式/流程样例）
+- `Example/MiniExample.json`（入门最小样例）
+
+注意：
+
+- 热重载监听的是 **当前 JsonFilePath 对应文件所在目录**
+- 若切换路径到其它目录（如 `Example/`），监视目录也会一起切换
+
+---
+
 ## 已支持的控件（节选）
 
 与 `JsonToSlateWidgetConverter::CreateWidgetFromJson` 一致。
@@ -58,6 +86,46 @@
 完整字段与顺序见下文 **KeyWords**
 
 细节与示例见 `Source/JsonSlate/Doc/JsonSlateUsage.md`、`Content/README.md`。
+
+---
+
+## JSON 智能提示与模板
+
+- **Schema 文件**：`Source/JsonSlate/Content/JsonSlate.schema.json`
+- **适用范围**：`Source/JsonSlate/Content/**/*.json`
+- **推荐写法**：在 JSON 中保留
+  - `"$schema": "../JsonSlate.schema.json"`（按相对路径调整）
+- **编辑器行为差异**：
+  - **VSCode / Cursor**：支持字段补全 + 校验 + `defaultSnippets` 模板骨架
+  - **Rider**：稳定支持字段补全 + 校验；模板骨架建议使用 Live Templates（见下文与 `RIDER_LIVE_TEMPLATES.md`）
+
+---
+
+## Schema 维护与自动化
+
+- **不要手改** `JsonSlate.schema.json`，应修改生成来源后重新生成。
+- **字段关键字来源**：
+  - `Source/JsonSlate/Private/JsonToSlateWidgetConverter.cpp`
+  - 关键函数：`GetAllowedWidgetFields`
+- **类型/模板规则来源**：
+  - `Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
+  - 关键函数：`field_schema`、`widget_skeleton`
+
+常用命令（仓库根目录执行）：
+
+- 生成/更新 Schema：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
+- 仅检查是否过期（CI 推荐）：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1 -Check`
+- 安装 pre-commit（提交前自动更新并暂存 schema）：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_precommit_hook.ps1`
+- 安装 Rider Live Templates（一键）：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1`
+
+详细维护流程与 IDE 配置见：
+
+- `Source/JsonSlate/Content/SCHEMA_MAINTENANCE.md`
+- `Source/JsonSlate/Content/RIDER_LIVE_TEMPLATES.md`
 
 ---
 

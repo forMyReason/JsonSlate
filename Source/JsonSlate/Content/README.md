@@ -66,5 +66,8 @@
 - 安装 pre-commit（自动更新并 `git add` Schema）：
   - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_precommit_hook.ps1`
   - 若本地已有其他 pre-commit，可用 `-Force` 覆盖：`...install_precommit_hook.ps1 -Force`
+- Rider Live Templates（一键安装）：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1`
+  - 详细说明见：`RIDER_LIVE_TEMPLATES.md`
 
 Schema 生成脚本来源：`Tools/generate_jsonslate_schema.py`，会解析 `Private/JsonToSlateWidgetConverter.cpp` 中 `GetAllowedWidgetFields` 的控件与字段集合。

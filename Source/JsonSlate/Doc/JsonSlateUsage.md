@@ -40,6 +40,27 @@
 
 仅描述 `Root` 下控件树、**不写** `InitPyCmd`、且所有 `SButton` **不写** `OnClick` 时，**不需要**执行任何 Python，也**不要求**编辑器启用 Python 插件——界面仍可由 JSON 单独驱动。
 
+### 1.3 JSON Schema 与 IDE 提示
+
+为提升 JSON 编写效率，建议在 `Content/**/*.json` 中保留 `$schema` 字段，例如：
+
+```json
+{
+  "$schema": "../JsonSlate.schema.json"
+}
+```
+
+说明：
+
+- Schema 文件：`Source/JsonSlate/Content/JsonSlate.schema.json`
+- 生成脚本：`Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
+- 维护说明：`Source/JsonSlate/Content/SCHEMA_MAINTENANCE.md`
+
+IDE 体验差异：
+
+- **VSCode / Cursor**：字段补全 + 类型校验 + `defaultSnippets` 模板骨架
+- **Rider**：字段补全 + 类型校验；模板骨架建议使用 Live Templates（见 `Source/JsonSlate/Content/RIDER_LIVE_TEMPLATES.md`）
+
 ---
 
 ## 2. Python 触发机制（当前实现）
