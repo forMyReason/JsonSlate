@@ -1,0 +1,1453 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jsonslate.local/schema/JsonSlate.schema.json",
+  "title": "JsonSlate UI Schema",
+  "description": "Auto-generated schema for JsonSlate widget JSON files.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/templateDocument"
+    },
+    {
+      "$ref": "#/$defs/widgetWrapper"
+    }
+  ],
+  "$defs": {
+    "templateDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "TabLabel": {
+          "type": "string"
+        },
+        "InitPyCmd": {
+          "type": "string"
+        },
+        "_Note": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Root": {
+          "$ref": "#/$defs/widgetWrapper"
+        }
+      },
+      "required": [
+        "Root"
+      ]
+    },
+    "widgetWrapper": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "SCheckBox": {
+          "$ref": "#/$defs/SCheckBox"
+        },
+        "STextBlock": {
+          "$ref": "#/$defs/STextBlock"
+        },
+        "SButton": {
+          "$ref": "#/$defs/SButton"
+        },
+        "SEditableTextBox": {
+          "$ref": "#/$defs/SEditableTextBox"
+        },
+        "SComboBox": {
+          "$ref": "#/$defs/SComboBox"
+        },
+        "SSeparator": {
+          "$ref": "#/$defs/SSeparator"
+        },
+        "SBorder": {
+          "$ref": "#/$defs/SBorder"
+        },
+        "SBox": {
+          "$ref": "#/$defs/SBox"
+        },
+        "SHorizontalBox": {
+          "$ref": "#/$defs/SHorizontalBox"
+        },
+        "SVerticalBox": {
+          "$ref": "#/$defs/SVerticalBox"
+        },
+        "SImage": {
+          "$ref": "#/$defs/SImage"
+        },
+        "SAssetThumbnail": {
+          "$ref": "#/$defs/SAssetThumbnail"
+        },
+        "SScrollBox": {
+          "$ref": "#/$defs/SScrollBox"
+        },
+        "SListView": {
+          "$ref": "#/$defs/SListView"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "SCheckBox"
+          ]
+        },
+        {
+          "required": [
+            "STextBlock"
+          ]
+        },
+        {
+          "required": [
+            "SButton"
+          ]
+        },
+        {
+          "required": [
+            "SEditableTextBox"
+          ]
+        },
+        {
+          "required": [
+            "SComboBox"
+          ]
+        },
+        {
+          "required": [
+            "SSeparator"
+          ]
+        },
+        {
+          "required": [
+            "SBorder"
+          ]
+        },
+        {
+          "required": [
+            "SBox"
+          ]
+        },
+        {
+          "required": [
+            "SHorizontalBox"
+          ]
+        },
+        {
+          "required": [
+            "SVerticalBox"
+          ]
+        },
+        {
+          "required": [
+            "SImage"
+          ]
+        },
+        {
+          "required": [
+            "SAssetThumbnail"
+          ]
+        },
+        {
+          "required": [
+            "SScrollBox"
+          ]
+        },
+        {
+          "required": [
+            "SListView"
+          ]
+        }
+      ],
+      "defaultSnippets": [
+        {
+          "label": "SCheckBox skeleton",
+          "description": "Insert SCheckBox template",
+          "body": {
+            "SCheckBox": {
+              "Padding": 4,
+              "Content": [
+                {
+                  "STextBlock": {
+                    "Text": "启用选项"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "STextBlock skeleton",
+          "description": "Insert STextBlock template",
+          "body": {
+            "STextBlock": {
+              "Text": "文本",
+              "FontSize": 12,
+              "FontColor": [
+                0.9,
+                0.9,
+                0.9,
+                1.0
+              ],
+              "HAlign": "Left",
+              "VAlign": "Center"
+            }
+          }
+        },
+        {
+          "label": "SButton skeleton",
+          "description": "Insert SButton template",
+          "body": {
+            "SButton": {
+              "Text": "按钮",
+              "FontSize": 14,
+              "FontStyle": "Automation.ReportHeader",
+              "FontColor": [
+                0.95,
+                0.95,
+                0.95,
+                1.0
+              ],
+              "HAlign": "Center",
+              "VAlign": "Center",
+              "ButtonColor": [
+                0.2,
+                0.52,
+                0.34,
+                1.0
+              ],
+              "Padding": [
+                12,
+                8
+              ],
+              "OnClick": "button_click_sample.py"
+            }
+          }
+        },
+        {
+          "label": "SEditableTextBox skeleton",
+          "description": "Insert SEditableTextBox template",
+          "body": {
+            "SEditableTextBox": {
+              "Text": "",
+              "HintText": "请输入",
+              "IsReadOnly": false,
+              "WidthOverride": 200,
+              "HeightOverride": 28
+            }
+          }
+        },
+        {
+          "label": "SComboBox skeleton",
+          "description": "Insert SComboBox template",
+          "body": {
+            "SComboBox": {
+              "Items": [
+                "选项A",
+                "选项B"
+              ],
+              "SelectedIndex": 0,
+              "WidthOverride": 220,
+              "HeightOverride": 28
+            }
+          }
+        },
+        {
+          "label": "SSeparator skeleton",
+          "description": "Insert SSeparator template",
+          "body": {
+            "SSeparator": {
+              "Orientation": "Horizontal",
+              "Thickness": 1,
+              "Color": [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ],
+              "Padding": [
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "label": "SBox skeleton",
+          "description": "Insert SBox template",
+          "body": {
+            "SBox": {
+              "WidthOverride": 260,
+              "HeightOverride": 80,
+              "Padding": 8,
+              "HAlign": "Fill",
+              "VAlign": "Fill",
+              "Child": {
+                "STextBlock": {
+                  "Text": "SBox.Child",
+                  "FontSize": 12
+                }
+              }
+            }
+          }
+        },
+        {
+          "label": "SHorizontalBox skeleton",
+          "description": "Insert SHorizontalBox template",
+          "body": {
+            "SHorizontalBox": {
+              "Slots": [
+                {
+                  "AutoWidth": true,
+                  "SButton": {
+                    "Text": "左侧"
+                  }
+                },
+                {
+                  "FillWidth": 1,
+                  "STextBlock": {
+                    "Text": "右侧内容"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "SVerticalBox skeleton",
+          "description": "Insert SVerticalBox template",
+          "body": {
+            "SVerticalBox": {
+              "Slots": [
+                {
+                  "AutoHeight": true,
+                  "STextBlock": {
+                    "Text": "第一行"
+                  }
+                },
+                {
+                  "AutoHeight": true,
+                  "SButton": {
+                    "Text": "第二行按钮"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "SImage skeleton",
+          "description": "Insert SImage template",
+          "body": {
+            "SImage": {
+              "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+              "DesiredSize": [
+                64,
+                64
+              ],
+              "Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        {
+          "label": "SAssetThumbnail skeleton",
+          "description": "Insert SAssetThumbnail template",
+          "body": {
+            "SAssetThumbnail": {
+              "ObjectPath": "/Game/YourAsset.YourAsset",
+              "Width": 200,
+              "Height": 112
+            }
+          }
+        },
+        {
+          "label": "SScrollBox skeleton",
+          "description": "Insert SScrollBox template",
+          "body": {
+            "SScrollBox": {
+              "Orientation": "Vertical",
+              "Child": {
+                "SVerticalBox": {
+                  "Slots": [
+                    {
+                      "AutoHeight": true,
+                      "STextBlock": {
+                        "Text": "Scroll item 1"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "label": "SListView skeleton",
+          "description": "Insert SListView template",
+          "body": {
+            "SListView": {
+              "Items": [
+                "Item A",
+                "Item B",
+                "Item C"
+              ],
+              "ItemHeight": 22
+            }
+          }
+        }
+      ]
+    },
+    "number2": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "number3or4": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 4
+    },
+    "paddingArray": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 4
+    },
+    "slotItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Padding": {
+          "$ref": "#/$defs/number2"
+        },
+        "AutoWidth": {
+          "type": "boolean"
+        },
+        "FillWidth": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "AutoHeight": {
+          "type": "boolean"
+        },
+        "FillHeight": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "HAlign": {
+          "type": "string",
+          "enum": [
+            "Left",
+            "Center",
+            "Right",
+            "Fill"
+          ]
+        },
+        "VAlign": {
+          "type": "string",
+          "enum": [
+            "Top",
+            "Center",
+            "Bottom",
+            "Fill"
+          ]
+        },
+        "SCheckBox": {
+          "$ref": "#/$defs/SCheckBox"
+        },
+        "STextBlock": {
+          "$ref": "#/$defs/STextBlock"
+        },
+        "SButton": {
+          "$ref": "#/$defs/SButton"
+        },
+        "SEditableTextBox": {
+          "$ref": "#/$defs/SEditableTextBox"
+        },
+        "SComboBox": {
+          "$ref": "#/$defs/SComboBox"
+        },
+        "SSeparator": {
+          "$ref": "#/$defs/SSeparator"
+        },
+        "SBorder": {
+          "$ref": "#/$defs/SBorder"
+        },
+        "SBox": {
+          "$ref": "#/$defs/SBox"
+        },
+        "SHorizontalBox": {
+          "$ref": "#/$defs/SHorizontalBox"
+        },
+        "SVerticalBox": {
+          "$ref": "#/$defs/SVerticalBox"
+        },
+        "SImage": {
+          "$ref": "#/$defs/SImage"
+        },
+        "SAssetThumbnail": {
+          "$ref": "#/$defs/SAssetThumbnail"
+        },
+        "SScrollBox": {
+          "$ref": "#/$defs/SScrollBox"
+        },
+        "SListView": {
+          "$ref": "#/$defs/SListView"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "SCheckBox"
+          ]
+        },
+        {
+          "required": [
+            "STextBlock"
+          ]
+        },
+        {
+          "required": [
+            "SButton"
+          ]
+        },
+        {
+          "required": [
+            "SEditableTextBox"
+          ]
+        },
+        {
+          "required": [
+            "SComboBox"
+          ]
+        },
+        {
+          "required": [
+            "SSeparator"
+          ]
+        },
+        {
+          "required": [
+            "SBorder"
+          ]
+        },
+        {
+          "required": [
+            "SBox"
+          ]
+        },
+        {
+          "required": [
+            "SHorizontalBox"
+          ]
+        },
+        {
+          "required": [
+            "SVerticalBox"
+          ]
+        },
+        {
+          "required": [
+            "SImage"
+          ]
+        },
+        {
+          "required": [
+            "SAssetThumbnail"
+          ]
+        },
+        {
+          "required": [
+            "SScrollBox"
+          ]
+        },
+        {
+          "required": [
+            "SListView"
+          ]
+        }
+      ],
+      "defaultSnippets": [
+        {
+          "label": "SCheckBox in slot",
+          "description": "Insert SCheckBox payload inside slot item",
+          "body": {
+            "SCheckBox": {
+              "Padding": 4,
+              "Content": [
+                {
+                  "STextBlock": {
+                    "Text": "启用选项"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "STextBlock in slot",
+          "description": "Insert STextBlock payload inside slot item",
+          "body": {
+            "STextBlock": {
+              "Text": "文本",
+              "FontSize": 12,
+              "FontColor": [
+                0.9,
+                0.9,
+                0.9,
+                1.0
+              ],
+              "HAlign": "Left",
+              "VAlign": "Center"
+            }
+          }
+        },
+        {
+          "label": "SButton in slot",
+          "description": "Insert SButton payload inside slot item",
+          "body": {
+            "SButton": {
+              "Text": "按钮",
+              "FontSize": 14,
+              "FontStyle": "Automation.ReportHeader",
+              "FontColor": [
+                0.95,
+                0.95,
+                0.95,
+                1.0
+              ],
+              "HAlign": "Center",
+              "VAlign": "Center",
+              "ButtonColor": [
+                0.2,
+                0.52,
+                0.34,
+                1.0
+              ],
+              "Padding": [
+                12,
+                8
+              ],
+              "OnClick": "button_click_sample.py"
+            }
+          }
+        },
+        {
+          "label": "SEditableTextBox in slot",
+          "description": "Insert SEditableTextBox payload inside slot item",
+          "body": {
+            "SEditableTextBox": {
+              "Text": "",
+              "HintText": "请输入",
+              "IsReadOnly": false,
+              "WidthOverride": 200,
+              "HeightOverride": 28
+            }
+          }
+        },
+        {
+          "label": "SComboBox in slot",
+          "description": "Insert SComboBox payload inside slot item",
+          "body": {
+            "SComboBox": {
+              "Items": [
+                "选项A",
+                "选项B"
+              ],
+              "SelectedIndex": 0,
+              "WidthOverride": 220,
+              "HeightOverride": 28
+            }
+          }
+        },
+        {
+          "label": "SSeparator in slot",
+          "description": "Insert SSeparator payload inside slot item",
+          "body": {
+            "SSeparator": {
+              "Orientation": "Horizontal",
+              "Thickness": 1,
+              "Color": [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ],
+              "Padding": [
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "label": "SBox in slot",
+          "description": "Insert SBox payload inside slot item",
+          "body": {
+            "SBox": {
+              "WidthOverride": 260,
+              "HeightOverride": 80,
+              "Padding": 8,
+              "HAlign": "Fill",
+              "VAlign": "Fill",
+              "Child": {
+                "STextBlock": {
+                  "Text": "SBox.Child",
+                  "FontSize": 12
+                }
+              }
+            }
+          }
+        },
+        {
+          "label": "SHorizontalBox in slot",
+          "description": "Insert SHorizontalBox payload inside slot item",
+          "body": {
+            "SHorizontalBox": {
+              "Slots": [
+                {
+                  "AutoWidth": true,
+                  "SButton": {
+                    "Text": "左侧"
+                  }
+                },
+                {
+                  "FillWidth": 1,
+                  "STextBlock": {
+                    "Text": "右侧内容"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "SVerticalBox in slot",
+          "description": "Insert SVerticalBox payload inside slot item",
+          "body": {
+            "SVerticalBox": {
+              "Slots": [
+                {
+                  "AutoHeight": true,
+                  "STextBlock": {
+                    "Text": "第一行"
+                  }
+                },
+                {
+                  "AutoHeight": true,
+                  "SButton": {
+                    "Text": "第二行按钮"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "SImage in slot",
+          "description": "Insert SImage payload inside slot item",
+          "body": {
+            "SImage": {
+              "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+              "DesiredSize": [
+                64,
+                64
+              ],
+              "Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        {
+          "label": "SAssetThumbnail in slot",
+          "description": "Insert SAssetThumbnail payload inside slot item",
+          "body": {
+            "SAssetThumbnail": {
+              "ObjectPath": "/Game/YourAsset.YourAsset",
+              "Width": 200,
+              "Height": 112
+            }
+          }
+        },
+        {
+          "label": "SScrollBox in slot",
+          "description": "Insert SScrollBox payload inside slot item",
+          "body": {
+            "SScrollBox": {
+              "Orientation": "Vertical",
+              "Child": {
+                "SVerticalBox": {
+                  "Slots": [
+                    {
+                      "AutoHeight": true,
+                      "STextBlock": {
+                        "Text": "Scroll item 1"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "label": "SListView in slot",
+          "description": "Insert SListView payload inside slot item",
+          "body": {
+            "SListView": {
+              "Items": [
+                "Item A",
+                "Item B",
+                "Item C"
+              ],
+              "ItemHeight": 22
+            }
+          }
+        }
+      ]
+    },
+    "SCheckBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Content": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "STextBlock": {
+                "$ref": "#/$defs/STextBlock"
+              }
+            },
+            "required": [
+              "STextBlock"
+            ]
+          }
+        },
+        "Padding": {
+          "type": "number"
+        }
+      },
+      "defaultSnippets": [
+        {
+          "label": "SCheckBox payload",
+          "description": "Insert SCheckBox object fields",
+          "body": {
+            "Padding": 4,
+            "Content": [
+              {
+                "STextBlock": {
+                  "Text": "启用选项"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "STextBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Text": {
+          "type": "string"
+        },
+        "FontSize": {
+          "type": "number"
+        },
+        "FontStyle": {
+          "type": "string"
+        },
+        "FontColor": {
+          "$ref": "#/$defs/number3or4"
+        },
+        "HAlign": {
+          "type": "string",
+          "enum": [
+            "Left",
+            "Center",
+            "Right",
+            "Fill"
+          ]
+        },
+        "VAlign": {
+          "type": "string",
+          "enum": [
+            "Top",
+            "Center",
+            "Bottom",
+            "Fill"
+          ]
+        }
+      },
+      "defaultSnippets": [
+        {
+          "label": "STextBlock payload",
+          "description": "Insert STextBlock object fields",
+          "body": {
+            "Text": "文本",
+            "FontSize": 12,
+            "FontColor": [
+              0.9,
+              0.9,
+              0.9,
+              1.0
+            ],
+            "HAlign": "Left",
+            "VAlign": "Center"
+          }
+        }
+      ]
+    },
+    "SButton": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Text": {
+          "type": "string"
+        },
+        "FontSize": {
+          "type": "number"
+        },
+        "FontStyle": {
+          "type": "string"
+        },
+        "FontColor": {
+          "$ref": "#/$defs/number3or4"
+        },
+        "HAlign": {
+          "type": "string",
+          "enum": [
+            "Left",
+            "Center",
+            "Right",
+            "Fill"
+          ]
+        },
+        "VAlign": {
+          "type": "string",
+          "enum": [
+            "Top",
+            "Center",
+            "Bottom",
+            "Fill"
+          ]
+        },
+        "OnClick": {
+          "type": "string"
+        },
+        "ButtonColor": {
+          "$ref": "#/$defs/number3or4"
+        },
+        "Padding": {
+          "$ref": "#/$defs/number2"
+        }
+      },
+      "defaultSnippets": [
+        {
+          "label": "SButton payload",
+          "description": "Insert SButton object fields",
+          "body": {
+            "Text": "按钮",
+            "FontSize": 14,
+            "FontStyle": "Automation.ReportHeader",
+            "FontColor": [
+              0.95,
+              0.95,
+              0.95,
+              1.0
+            ],
+            "HAlign": "Center",
+            "VAlign": "Center",
+            "ButtonColor": [
+              0.2,
+              0.52,
+              0.34,
+              1.0
+            ],
+            "Padding": [
+              12,
+              8
+            ],
+            "OnClick": "button_click_sample.py"
+          }
+        }
+      ]
+    },
+    "SEditableTextBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Text": {
+          "type": "string"
+        },
+        "HintText": {
+          "type": "string"
+        },
+        "IsReadOnly": {
+          "type": "boolean"
+        },
+        "WidthOverride": {
+          "type": "number"
+        },
+        "HeightOverride": {
+          "type": "number"
+        }
+      },
+      "defaultSnippets": [
+        {
+          "label": "SEditableTextBox payload",
+          "description": "Insert SEditableTextBox object fields",
+          "body": {
+            "Text": "",
+            "HintText": "请输入",
+            "IsReadOnly": false,
+            "WidthOverride": 200,
+            "HeightOverride": 28
+          }
+        }
+      ]
+    },
+    "SComboBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Items": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        },
+        "SelectedIndex": {
+          "type": "number"
+        },
+        "WidthOverride": {
+          "type": "number"
+        },
+        "HeightOverride": {
+          "type": "number"
+        }
+      },
+      "defaultSnippets": [
+        {
+          "label": "SComboBox payload",
+          "description": "Insert SComboBox object fields",
+          "body": {
+            "Items": [
+              "选项A",
+              "选项B"
+            ],
+            "SelectedIndex": 0,
+            "WidthOverride": 220,
+            "HeightOverride": 28
+          }
+        }
+      ]
+    },
+    "SSeparator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Orientation": {
+          "type": "string",
+          "enum": [
+            "Horizontal",
+            "Vertical"
+          ]
+        },
+        "Thickness": {
+          "type": "number"
+        },
+        "Color": {
+          "$ref": "#/$defs/number3or4"
+        },
+        "Padding": {
+          "$ref": "#/$defs/number2"
+        }
+      },
+      "defaultSnippets": [
+        {
+          "label": "SSeparator payload",
+          "description": "Insert SSeparator object fields",
+          "body": {
+            "Orientation": "Horizontal",
+            "Thickness": 1,
+            "Color": [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            "Padding": [
+              0,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    "SBorder": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Color": {
+          "$ref": "#/$defs/number3or4"
+        },
+        "Padding": {
+          "type": "number"
+        },
+        "Child": {
+          "$ref": "#/$defs/widgetWrapper"
+        }
+      }
+    },
+    "SBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Child": {
+          "$ref": "#/$defs/widgetWrapper"
+        },
+        "WidthOverride": {
+          "type": "number"
+        },
+        "HeightOverride": {
+          "type": "number"
+        },
+        "MinDesiredWidth": {
+          "type": "number"
+        },
+        "MinDesiredHeight": {
+          "type": "number"
+        },
+        "Padding": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/paddingArray"
+            }
+          ]
+        },
+        "HAlign": {
+          "type": "string",
+          "enum": [
+            "Left",
+            "Center",
+            "Right",
+            "Fill"
+          ]
+        },
+        "VAlign": {
+          "type": "string",
+          "enum": [
+            "Top",
+            "Center",
+            "Bottom",
+            "Fill"
+          ]
+        }
+      },
+      "required": [
+        "Child"
+      ],
+      "defaultSnippets": [
+        {
+          "label": "SBox payload",
+          "description": "Insert SBox object fields",
+          "body": {
+            "WidthOverride": 260,
+            "HeightOverride": 80,
+            "Padding": 8,
+            "HAlign": "Fill",
+            "VAlign": "Fill",
+            "Child": {
+              "STextBlock": {
+                "Text": "SBox.Child",
+                "FontSize": 12
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SHorizontalBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slotItem"
+          }
+        }
+      },
+      "required": [
+        "Slots"
+      ],
+      "defaultSnippets": [
+        {
+          "label": "SHorizontalBox payload",
+          "description": "Insert SHorizontalBox object fields",
+          "body": {
+            "Slots": [
+              {
+                "AutoWidth": true,
+                "SButton": {
+                  "Text": "左侧"
+                }
+              },
+              {
+                "FillWidth": 1,
+                "STextBlock": {
+                  "Text": "右侧内容"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SVerticalBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slotItem"
+          }
+        }
+      },
+      "required": [
+        "Slots"
+      ],
+      "defaultSnippets": [
+        {
+          "label": "SVerticalBox payload",
+          "description": "Insert SVerticalBox object fields",
+          "body": {
+            "Slots": [
+              {
+                "AutoHeight": true,
+                "STextBlock": {
+                  "Text": "第一行"
+                }
+              },
+              {
+                "AutoHeight": true,
+                "SButton": {
+                  "Text": "第二行按钮"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Texture": {
+          "type": "string"
+        },
+        "Image": {
+          "type": "string"
+        },
+        "DesiredSize": {
+          "$ref": "#/$defs/number2"
+        },
+        "ImageSize": {
+          "$ref": "#/$defs/number2"
+        },
+        "Tint": {
+          "$ref": "#/$defs/number3or4"
+        },
+        "ColorAndOpacity": {
+          "$ref": "#/$defs/number3or4"
+        },
+        "Width": {
+          "type": "number"
+        },
+        "Height": {
+          "type": "number"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "Texture"
+          ]
+        },
+        {
+          "required": [
+            "Image"
+          ]
+        }
+      ],
+      "defaultSnippets": [
+        {
+          "label": "SImage payload",
+          "description": "Insert SImage object fields",
+          "body": {
+            "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+            "DesiredSize": [
+              64,
+              64
+            ],
+            "Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "SAssetThumbnail": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ObjectPath": {
+          "type": "string"
+        },
+        "SoftObjectPath": {
+          "type": "string"
+        },
+        "Width": {
+          "type": "number"
+        },
+        "Height": {
+          "type": "number"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "ObjectPath"
+          ]
+        },
+        {
+          "required": [
+            "SoftObjectPath"
+          ]
+        }
+      ],
+      "defaultSnippets": [
+        {
+          "label": "SAssetThumbnail payload",
+          "description": "Insert SAssetThumbnail object fields",
+          "body": {
+            "ObjectPath": "/Game/YourAsset.YourAsset",
+            "Width": 200,
+            "Height": 112
+          }
+        }
+      ]
+    },
+    "SScrollBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Orientation": {
+          "type": "string",
+          "enum": [
+            "Horizontal",
+            "Vertical"
+          ]
+        },
+        "Child": {
+          "$ref": "#/$defs/widgetWrapper"
+        }
+      },
+      "required": [
+        "Child"
+      ],
+      "defaultSnippets": [
+        {
+          "label": "SScrollBox payload",
+          "description": "Insert SScrollBox object fields",
+          "body": {
+            "Orientation": "Vertical",
+            "Child": {
+              "SVerticalBox": {
+                "Slots": [
+                  {
+                    "AutoHeight": true,
+                    "STextBlock": {
+                      "Text": "Scroll item 1"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SListView": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Items": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        },
+        "ItemHeight": {
+          "type": "number"
+        }
+      },
+      "defaultSnippets": [
+        {
+          "label": "SListView payload",
+          "description": "Insert SListView object fields",
+          "body": {
+            "Items": [
+              "Item A",
+              "Item B",
+              "Item C"
+            ],
+            "ItemHeight": 22
+          }
+        }
+      ]
+    }
+  }
+}

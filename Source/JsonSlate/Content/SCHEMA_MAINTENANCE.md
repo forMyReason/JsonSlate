@@ -1,0 +1,184 @@
+# JsonSlate Schema 维护指南
+
+本文给未来维护者说明：**如何修改 `JsonSlate.schema.json`，以及应该改哪里**。
+
+> 结论先说：不要手改 `JsonSlate.schema.json`，应修改生成来源并重新生成。
+
+---
+
+## 文件关系（先理解这一张图）
+
+- 运行时关键字来源：`JsonSlate/Source/JsonSlate/Private/JsonToSlateWidgetConverter.cpp`
+  - 关键函数：`GetAllowedWidgetFields`
+- Schema 生成器：`JsonSlate/Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
+- 生成结果：`JsonSlate/Source/JsonSlate/Content/JsonSlate.schema.json`
+
+也就是说：
+
+1. C++ 决定“支持哪些控件/字段”
+2. Python 决定“字段类型、模板骨架、提示行为”
+3. 最后生成 JSON Schema
+
+---
+
+## 常用命令
+
+在仓库根目录执行：
+
+- 生成/更新 schema
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
+- 仅检查 schema 是否过期（CI 推荐）
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1 -Check`
+- 直接调用 Python 生成器
+  - `python JsonSlate/Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
+
+---
+
+## 你该改哪里
+
+## 1) 新增/删除控件字段（关键字）
+
+改 `JsonToSlateWidgetConverter.cpp` 的 `GetAllowedWidgetFields`：
+
+- 例如 `SButtonFields`、`SBoxFields`、`SImageFields` 这些集合
+- 修改后重新运行生成脚本，schema 会自动同步新增/删除字段
+
+---
+
+## 2) 修改字段类型规则
+
+改 `generate_jsonslate_schema.py` 的 `field_schema(widget, field)`：
+
+- 这里控制字段是 `string/number/boolean/array/object`
+- 例如：
+  - `Padding` 在不同控件可映射为 number 或数组
+  - `Color`、`FontColor` 使用 `number3or4`
+  - `HAlign/VAlign` 使用枚举
+
+如果某字段类型不符合预期，优先看这个函数。
+
+---
+
+## 3) 修改自动补全模板（骨架）
+
+改 `generate_jsonslate_schema.py` 的 `widget_skeleton(widget)`：
+
+- 每个控件骨架都在这个字典里
+- 例如 `SButton` 的默认模板字段与默认值
+- 返回 `None` 代表该控件不提供模板
+
+当前策略说明：
+
+- `SBorder` 故意不提供模板（避免误导固定结构）
+- `slotItem` 不提供“整段 Slot 模板”，只提供控件键值模板
+
+---
+
+## 4) 修改模板出现的位置
+
+`generate_jsonslate_schema.py` 中有三处 `defaultSnippets`：
+
+- `build_widget_wrapper`：顶层对象里提示 “`SButton skeleton`” 这种整段模板
+- `build_slot_item`：Slot 内提示 “`SButton in slot`”
+- `build_widget_definitions`：在 `"SButton": <value>` 的值位置提示 “`SButton payload`”
+
+如果你觉得模板太多/太少，可以在这三处调整。
+
+---
+
+## 推荐修改流程（每次都照做）
+
+1. 改 C++ 关键字（如有）
+2. 改 Python 生成规则（类型/模板）
+3. 运行：
+   - `update_jsonslate_schema.ps1`
+4. 打开 `Dev/*.json` 手测补全
+5. 运行：
+   - `update_jsonslate_schema.ps1 -Check`
+6. 提交变更（建议 C++ 与 schema 同一提交）
+
+---
+
+## 常见问题排查
+
+## 1) 只看到字段名，看不到模板
+
+先检查：
+
+- 当前 JSON 是否语法正确（多一个 `}` 会严重影响提示）
+- 当前光标是否在“对象值位置”
+- 是否在 `slotItem` 语境（与顶层语境不同）
+
+然后：
+
+- `Developer: Reload Window` 重新加载编辑器（schema 缓存可能未刷新）
+
+---
+
+## 4) 不同 IDE 下如何让 schema 生效（Rider / VSCode / Cursor）
+
+### 通用做法（推荐）
+
+在 JSON 文件里保留 `$schema` 字段，例如：
+
+```json
+{
+  "$schema": "../JsonSlate.schema.json"
+}
+```
+
+这样同一份文件在不同编辑器中都更容易自动识别。
+
+### VSCode / Cursor
+
+本仓库已经提供 `.vscode/settings.json` 的 schema 映射。  
+若仍未生效，可手动检查：
+
+- 是否打开的是仓库根目录（不是只打开单个子文件夹）
+- `fileMatch` 是否覆盖当前 JSON 路径
+- 执行 `Developer: Reload Window` 刷新缓存
+
+### Rider
+
+若 `$schema` 未自动生效，可手动配置：
+
+1. 打开 `Settings`
+2. 进入 `Languages & Frameworks` -> `Schemas and DTDs` -> `JSON Schema Mappings`
+3. 新增一个本地 schema，指向：
+   - `JsonSlate/Source/JsonSlate/Content/JsonSlate.schema.json`
+4. 添加文件匹配模式：
+   - `JsonSlate/Source/JsonSlate/Content/**/*.json`
+
+配置后重新打开 JSON 文件，补全与校验应生效。
+
+---
+
+## 2) 改了 C++ 字段，但 schema 没变化
+
+通常原因：
+
+- 忘了重新生成 schema
+- `GetAllowedWidgetFields` 的写法偏离当前解析正则（生成器依赖该结构）
+
+可先运行：
+
+- `python JsonSlate/Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py --check`
+
+---
+
+## 3) 想临时手改 schema 可以吗
+
+可以，但**不建议**。下次执行生成脚本会被覆盖。  
+正确做法是改生成器，再生成。
+
+---
+
+## 维护原则（建议）
+
+- 运行时真实支持什么，schema 就写什么（避免“提示可写但运行时报错”）
+- 模板只放常用、低歧义控件
+- 对多分支结构（如 `Slot`、`SBorder.Child`）保持约束明确但不过度僵硬
+
+---
+
+如需进一步降低维护成本，可继续把 `field_schema` 拆成“按控件的独立映射表”，让非 Python 熟悉者也能快速编辑。

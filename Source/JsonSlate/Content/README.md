@@ -53,3 +53,18 @@
 - `AllKeywordsDemo.json`：关键字段覆盖样例。
 - `../Example/MiniExample.json`：插件目录外的可选入门示例。
 - Python 联动（`InitPyCmd` / `OnClick`）依赖 `Source/JsonSlate/PythonScripts/` 与 Python 插件。
+
+## Json Schema 自动生成
+
+`JsonSlate.schema.json` 可由脚本自动生成，避免手工维护关键字列表。
+详细维护说明见：`SCHEMA_MAINTENANCE.md`。
+
+- 生成/更新 Schema：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
+- 仅检查是否最新（适合 CI）：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1 -Check`
+- 安装 pre-commit（自动更新并 `git add` Schema）：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_precommit_hook.ps1`
+  - 若本地已有其他 pre-commit，可用 `-Force` 覆盖：`...install_precommit_hook.ps1 -Force`
+
+Schema 生成脚本来源：`Tools/generate_jsonslate_schema.py`，会解析 `Private/JsonToSlateWidgetConverter.cpp` 中 `GetAllowedWidgetFields` 的控件与字段集合。
