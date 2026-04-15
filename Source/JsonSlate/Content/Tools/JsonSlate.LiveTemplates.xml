@@ -1,0 +1,47 @@
+<templateSet group="JsonSlate">
+  <template name="jsbtn" value="&quot;SButton&quot;: {&#10;  &quot;Text&quot;: &quot;按钮&quot;,&#10;  &quot;FontSize&quot;: 14,&#10;  &quot;FontStyle&quot;: &quot;Automation.ReportHeader&quot;,&#10;  &quot;FontColor&quot;: [0.95, 0.95, 0.95, 1.0],&#10;  &quot;HAlign&quot;: &quot;Center&quot;,&#10;  &quot;VAlign&quot;: &quot;Center&quot;,&#10;  &quot;ButtonColor&quot;: [0.2, 0.52, 0.34, 1.0],&#10;  &quot;Padding&quot;: [12, 8],&#10;  &quot;OnClick&quot;: &quot;button_click_sample.py&quot;&#10;}$END$" description="JsonSlate SButton skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jstxt" value="&quot;STextBlock&quot;: {&#10;  &quot;Text&quot;: &quot;文本&quot;,&#10;  &quot;FontSize&quot;: 12,&#10;  &quot;FontColor&quot;: [0.9, 0.9, 0.9, 1.0],&#10;  &quot;HAlign&quot;: &quot;Left&quot;,&#10;  &quot;VAlign&quot;: &quot;Center&quot;&#10;}$END$" description="JsonSlate STextBlock skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jsedit" value="&quot;SEditableTextBox&quot;: {&#10;  &quot;Text&quot;: &quot;&quot;,&#10;  &quot;HintText&quot;: &quot;请输入&quot;,&#10;  &quot;IsReadOnly&quot;: false,&#10;  &quot;WidthOverride&quot;: 200,&#10;  &quot;HeightOverride&quot;: 28&#10;}$END$" description="JsonSlate SEditableTextBox skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jscmb" value="&quot;SComboBox&quot;: {&#10;  &quot;Items&quot;: [&quot;选项A&quot;, &quot;选项B&quot;],&#10;  &quot;SelectedIndex&quot;: 0,&#10;  &quot;WidthOverride&quot;: 220,&#10;  &quot;HeightOverride&quot;: 28&#10;}$END$" description="JsonSlate SComboBox skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jsbox" value="&quot;SBox&quot;: {&#10;  &quot;WidthOverride&quot;: 260,&#10;  &quot;HeightOverride&quot;: 80,&#10;  &quot;Padding&quot;: 8,&#10;  &quot;HAlign&quot;: &quot;Fill&quot;,&#10;  &quot;VAlign&quot;: &quot;Fill&quot;,&#10;  &quot;Child&quot;: {&#10;    &quot;STextBlock&quot;: {&#10;      &quot;Text&quot;: &quot;SBox.Child&quot;,&#10;      &quot;FontSize&quot;: 12&#10;    }&#10;  }&#10;}$END$" description="JsonSlate SBox skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jshb" value="&quot;SHorizontalBox&quot;: {&#10;  &quot;Slots&quot;: [&#10;    {&#10;      &quot;AutoWidth&quot;: true,&#10;      &quot;SButton&quot;: {&#10;        &quot;Text&quot;: &quot;左侧&quot;&#10;      }&#10;    },&#10;    {&#10;      &quot;FillWidth&quot;: 1,&#10;      &quot;STextBlock&quot;: {&#10;        &quot;Text&quot;: &quot;右侧内容&quot;&#10;      }&#10;    }&#10;  ]&#10;}$END$" description="JsonSlate SHorizontalBox skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jsvb" value="&quot;SVerticalBox&quot;: {&#10;  &quot;Slots&quot;: [&#10;    {&#10;      &quot;AutoHeight&quot;: true,&#10;      &quot;STextBlock&quot;: {&#10;        &quot;Text&quot;: &quot;第一行&quot;&#10;      }&#10;    },&#10;    {&#10;      &quot;AutoHeight&quot;: true,&#10;      &quot;SButton&quot;: {&#10;        &quot;Text&quot;: &quot;第二行按钮&quot;&#10;      }&#10;    }&#10;  ]&#10;}$END$" description="JsonSlate SVerticalBox skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jsimg" value="&quot;SImage&quot;: {&#10;  &quot;Texture&quot;: &quot;/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture&quot;,&#10;  &quot;DesiredSize&quot;: [64, 64],&#10;  &quot;Tint&quot;: [1.0, 1.0, 1.0, 1.0]&#10;}$END$" description="JsonSlate SImage skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jsscroll" value="&quot;SScrollBox&quot;: {&#10;  &quot;Orientation&quot;: &quot;Vertical&quot;,&#10;  &quot;Child&quot;: {&#10;    &quot;SVerticalBox&quot;: {&#10;      &quot;Slots&quot;: [&#10;        {&#10;          &quot;AutoHeight&quot;: true,&#10;          &quot;STextBlock&quot;: {&#10;            &quot;Text&quot;: &quot;Scroll item 1&quot;&#10;          }&#10;        }&#10;      ]&#10;    }&#10;  }&#10;}$END$" description="JsonSlate SScrollBox skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+</templateSet>

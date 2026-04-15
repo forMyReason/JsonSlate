@@ -1,0 +1,234 @@
+# Rider Live Templates（JsonSlate）
+
+本文用于 Rider 用户：当 JSON Schema 只有自动提示、没有 `defaultSnippets` 模板时，使用 Rider 的 Live Templates 实现“输入缩写 -> Tab 展开骨架”。
+
+## 适用范围
+
+- 文件类型：`JSON`
+- 目录建议：`JsonSlate/Source/JsonSlate/Content/**/*.json`
+
+> 说明：按当前团队约定，本文**不提供 `Slot` 和 `SBorder` 的整段模板**（避免误导固定结构）。  
+> 但可以提供常用控件模板，插入后自行放入 `Child`/`Slots`。
+
+---
+
+## 一键安装（推荐）
+
+本仓库已提供可直接导入 Rider 的模板文件与安装脚本：
+
+- 模板源文件：`Tools/JsonSlate.LiveTemplates.xml`
+- 安装脚本：`Tools/install_rider_live_templates.ps1`
+
+在仓库根目录执行：
+
+- 安装到最近使用的 Rider 版本：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1`
+- 安装到所有 Rider 版本目录：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1 -AllVersions`
+- 覆盖已安装模板：
+  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1 -Force`
+
+安装后请重启 Rider（或执行 `File -> Invalidate Caches / Restart`）。
+
+---
+
+## 在 Rider 里创建模板（一次性）
+
+1. 打开 `Settings`  
+2. 进入 `Editor` -> `Live Templates`  
+3. 点击 `+`，新建 `Template Group`（例如 `JsonSlate`）  
+4. 在该 Group 里逐条新增模板（下方给出缩写和内容）  
+5. `Applicable in` 选择 `JSON`  
+6. `Expand with` 建议选择 `Tab`  
+
+---
+
+## 模板清单
+
+## 1) SButton
+
+- Abbreviation: `jsbtn`
+- Description: `JsonSlate SButton skeleton`
+
+```json
+"SButton": {
+  "Text": "按钮",
+  "FontSize": 14,
+  "FontStyle": "Automation.ReportHeader",
+  "FontColor": [0.95, 0.95, 0.95, 1.0],
+  "HAlign": "Center",
+  "VAlign": "Center",
+  "ButtonColor": [0.2, 0.52, 0.34, 1.0],
+  "Padding": [12, 8],
+  "OnClick": "button_click_sample.py"
+}$END$
+```
+
+## 2) STextBlock
+
+- Abbreviation: `jstxt`
+- Description: `JsonSlate STextBlock skeleton`
+
+```json
+"STextBlock": {
+  "Text": "文本",
+  "FontSize": 12,
+  "FontColor": [0.9, 0.9, 0.9, 1.0],
+  "HAlign": "Left",
+  "VAlign": "Center"
+}$END$
+```
+
+## 3) SEditableTextBox
+
+- Abbreviation: `jsedit`
+- Description: `JsonSlate SEditableTextBox skeleton`
+
+```json
+"SEditableTextBox": {
+  "Text": "",
+  "HintText": "请输入",
+  "IsReadOnly": false,
+  "WidthOverride": 200,
+  "HeightOverride": 28
+}$END$
+```
+
+## 4) SComboBox
+
+- Abbreviation: `jscmb`
+- Description: `JsonSlate SComboBox skeleton`
+
+```json
+"SComboBox": {
+  "Items": ["选项A", "选项B"],
+  "SelectedIndex": 0,
+  "WidthOverride": 220,
+  "HeightOverride": 28
+}$END$
+```
+
+## 5) SBox
+
+- Abbreviation: `jsbox`
+- Description: `JsonSlate SBox skeleton`
+
+```json
+"SBox": {
+  "WidthOverride": 260,
+  "HeightOverride": 80,
+  "Padding": 8,
+  "HAlign": "Fill",
+  "VAlign": "Fill",
+  "Child": {
+    "STextBlock": {
+      "Text": "SBox.Child",
+      "FontSize": 12
+    }
+  }
+}$END$
+```
+
+## 6) SHorizontalBox
+
+- Abbreviation: `jshb`
+- Description: `JsonSlate SHorizontalBox skeleton`
+
+```json
+"SHorizontalBox": {
+  "Slots": [
+    {
+      "AutoWidth": true,
+      "SButton": {
+        "Text": "左侧"
+      }
+    },
+    {
+      "FillWidth": 1,
+      "STextBlock": {
+        "Text": "右侧内容"
+      }
+    }
+  ]
+}$END$
+```
+
+## 7) SVerticalBox
+
+- Abbreviation: `jsvb`
+- Description: `JsonSlate SVerticalBox skeleton`
+
+```json
+"SVerticalBox": {
+  "Slots": [
+    {
+      "AutoHeight": true,
+      "STextBlock": {
+        "Text": "第一行"
+      }
+    },
+    {
+      "AutoHeight": true,
+      "SButton": {
+        "Text": "第二行按钮"
+      }
+    }
+  ]
+}$END$
+```
+
+## 8) SImage
+
+- Abbreviation: `jsimg`
+- Description: `JsonSlate SImage skeleton`
+
+```json
+"SImage": {
+  "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+  "DesiredSize": [64, 64],
+  "Tint": [1.0, 1.0, 1.0, 1.0]
+}$END$
+```
+
+## 9) SScrollBox
+
+- Abbreviation: `jsscroll`
+- Description: `JsonSlate SScrollBox skeleton`
+
+```json
+"SScrollBox": {
+  "Orientation": "Vertical",
+  "Child": {
+    "SVerticalBox": {
+      "Slots": [
+        {
+          "AutoHeight": true,
+          "STextBlock": {
+            "Text": "Scroll item 1"
+          }
+        }
+      ]
+    }
+  }
+}$END$
+```
+
+---
+
+## 使用建议
+
+- 在对象位置输入缩写（如 `jsbtn`）后按 `Tab` 展开。
+- 展开后先改 `Text / OnClick / Padding` 等关键参数。
+- 结构组合时优先参考：
+  - `Dev/Template.json`
+  - `Dev/SHorizontalBox.json`
+  - `AllKeywordsDemo.json`
+
+---
+
+## 和 Schema 的关系
+
+- Schema 负责：字段提示、类型校验、拼写报错
+- Rider Live Templates 负责：快速插入骨架
+
+两者配合，效果最接近 VSCode 的“提示 + 模板”体验。
