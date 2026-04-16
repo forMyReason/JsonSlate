@@ -1,0 +1,11 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "/Source/JsonSlate/Content/*.json",
+        "/Source/JsonSlate/Content/**/*.json"
+      ],
+      "url": "./Source/JsonSlate/Content/JsonSlate.schema.json"
+    }
+  ]
+}
