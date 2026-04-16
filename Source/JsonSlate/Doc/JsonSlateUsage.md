@@ -2,6 +2,8 @@
 
 本文档描述 **JsonSlate** 插件中 `FJsonToSlateWidgetConverter` 与 `FJsonSlateModule::GenerateSlateFromJsonFile` 的行为：如何用 JSON 描述界面、运行时如何加载、**Python 如何作为当前唯一的脚本触发层**，以及实践注意点。
 
+**版本基线**：本文与当前回归套件以 **UE 5.4** 为开发验证版本。
+
 **路径约定**：下文以 `…/Plugins/L_UnrealPlugins/JsonSlate/Source/JsonSlate/` 为准（随工程插件挂载路径可能略有不同）。插件目录名须与 `IPluginManager::FindPlugin("JsonSlate")` 一致。模块入口类为 **`FJsonSlateModule`**（见 `Public/JsonSlate.h`）。**默认 `JsonFilePath`** 在头文件中为 `FolderPath + "PythonBridgeDemo.json"`，即 **`Content/PythonBridgeDemo.json`**（`FolderPath` 指向本模块 `Content/` 目录）。
 
 ### 编辑器入口
@@ -288,6 +290,8 @@ IDE 体验差异：
 4. Python 逻辑放在 `PythonScripts/` 模块中，JSON 只写短 `InitPyCmd` / `OnClick`。
 5. 扩展新控件：在 `CreateWidgetFromJson` 与横/纵槽位链中同步增加分支。
 6. 问题排查：Output Log 中带 `JsonSlate` 的日志 + 确认 Python 插件 + `.py` 路径与 §2.3 目录一致。
+7. 改动关键字/字段后，建议运行回归：
+   - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
 
 ---
 

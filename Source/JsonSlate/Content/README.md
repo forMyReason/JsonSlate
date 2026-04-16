@@ -71,3 +71,12 @@
   - 详细说明见：`RIDER_LIVE_TEMPLATES.md`
 
 Schema 生成脚本来源：`Tools/generate_jsonslate_schema.py`，会解析 `Private/JsonToSlateWidgetConverter.cpp` 中 `GetAllowedWidgetFields` 的控件与字段集合。
+
+## 回归测试
+
+`Regression/` 目录包含 JSON 结构回归样例（`valid/` 与 `invalid/`）。
+
+- 执行命令：
+  - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+- 详细说明：
+  - `Regression/README.md`

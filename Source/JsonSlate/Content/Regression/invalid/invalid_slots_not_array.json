@@ -1,0 +1,11 @@
+{
+  "Root": {
+    "SHorizontalBox": {
+      "Slots": {
+        "SButton": {
+          "Text": "Bad slots type"
+        }
+      }
+    }
+  }
+}

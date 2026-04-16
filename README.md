@@ -11,6 +11,8 @@
 - [已支持的控件（节选）](#已支持的控件节选)
 - [JSON 智能提示与模板](#json-智能提示与模板)
 - [Schema 维护与自动化](#schema-维护与自动化)
+- [回归测试套件](#回归测试套件)
+- [兼容性说明](#兼容性说明)
 - [依赖与环境](#依赖与环境)
 - [KeyWords](#keywords)
 
@@ -126,6 +128,30 @@
 
 - `Source/JsonSlate/Content/SCHEMA_MAINTENANCE.md`
 - `Source/JsonSlate/Content/RIDER_LIVE_TEMPLATES.md`
+
+---
+
+## 回归测试套件
+
+- 套件目录：`Source/JsonSlate/Content/Regression/`
+  - `valid/`：应通过样例
+  - `invalid/`：应失败样例
+- 执行脚本：`Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+- 运行命令（仓库根目录）：
+  - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+
+该脚本会读取当前 `JsonToSlateWidgetConverter.cpp` 的关键字白名单并进行结构校验，适合在改动关键字/字段后做快速回归。
+
+---
+
+## 兼容性说明
+
+- **当前开发与文档验证版本**：`Unreal Engine 5.4`
+- 本插件能力（关键字、错误面板、Schema、回归脚本）均以 UE5.4 当前实现为基准维护。
+- 若升级 UE 版本（如 5.5+）：
+  - 请先跑 `run_jsonslate_regression.py`
+  - 再跑 `update_jsonslate_schema.ps1 -Check`
+  - 如 `JsonToSlateWidgetConverter.cpp` 逻辑有改动，请同步更新 `JsonSlateUsage.md` 与 Schema 相关文档。
 
 ---
 

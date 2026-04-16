@@ -1,0 +1,49 @@
+{
+  "TabLabel": "Regression Nested",
+  "InitPyCmd": "print('regression init')",
+  "Root": {
+    "SBorder": {
+      "Color": [0.1, 0.2, 0.3, 1.0],
+      "Padding": 8,
+      "Child": {
+        "SVerticalBox": {
+          "Slots": [
+            {
+              "AutoHeight": true,
+              "STextBlock": {
+                "Text": "Header",
+                "FontSize": 14
+              }
+            },
+            {
+              "FillHeight": 1,
+              "SScrollBox": {
+                "Orientation": "Vertical",
+                "Child": {
+                  "SHorizontalBox": {
+                    "Slots": [
+                      {
+                        "AutoWidth": true,
+                        "SButton": {
+                          "Text": "Run",
+                          "OnClick": "print('run')"
+                        }
+                      },
+                      {
+                        "FillWidth": 1,
+                        "SEditableTextBox": {
+                          "HintText": "Input here",
+                          "WidthOverride": 200
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
