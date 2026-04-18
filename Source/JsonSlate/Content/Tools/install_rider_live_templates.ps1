@@ -1,3 +1,6 @@
+# Installs JsonSlate Rider Live Templates from JsonSlate.LiveTemplates.xml.
+# Keep template count in sync with widget types in JsonToSlateWidgetConverter.cpp (GetAllowedWidgetFields / CreateWidgetFromJson).
+
 param(
     [string]$RiderConfigDir = "",
     [switch]$AllVersions,
@@ -9,8 +12,17 @@ $ErrorActionPreference = "Stop"
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $sourceXml = Join-Path $toolsDir "JsonSlate.LiveTemplates.xml"
 
+# One Live Template per supported top-level widget keyword (see GetAllowedWidgetFields).
+$expectedTemplateCount = 14
+
 if (-not (Test-Path -LiteralPath $sourceXml)) {
     throw "Template source file not found: $sourceXml"
+}
+
+$rawXml = Get-Content -LiteralPath $sourceXml -Raw
+$templateCount = [regex]::Matches($rawXml, '<template name="').Count
+if ($templateCount -ne $expectedTemplateCount) {
+    throw "JsonSlate.LiveTemplates.xml: found $templateCount <template> entries, expected $expectedTemplateCount (sync with C++ widget list)."
 }
 
 function Get-RiderConfigDirs {
@@ -56,6 +68,6 @@ foreach ($configDir in $targetConfigDirs) {
     $installed += $targetFile
 }
 
-Write-Host "[JsonSlate] Installed Rider Live Templates:" -ForegroundColor Green
+Write-Host "[JsonSlate] Installed Rider Live Templates ($templateCount shortcuts, matches $expectedTemplateCount C++ widget keywords):" -ForegroundColor Green
 $installed | ForEach-Object { Write-Host ("  - " + $_) }
 Write-Host "[JsonSlate] Restart Rider (or File -> Invalidate Caches / Restart) to ensure templates appear." -ForegroundColor Yellow

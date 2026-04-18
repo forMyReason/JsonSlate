@@ -7,8 +7,7 @@
 - 文件类型：`JSON`
 - 目录建议：`JsonSlate/Source/JsonSlate/Content/**/*.json`
 
-> 说明：按当前团队约定，本文**不提供 `Slot` 和 `SBorder` 的整段模板**（避免误导固定结构）。  
-> 但可以提供常用控件模板，插入后自行放入 `Child`/`Slots`。
+> 说明：Live Template 与 C++ 中 `GetAllowedWidgetFields` 支持的顶层控件关键字**一一对应**（共 14 条）。展开后请按实际场景修改字段；`Slots` / `Child` 嵌套结构仅作示例。
 
 ---
 
@@ -213,6 +212,82 @@
 }$END$
 ```
 
+## 10) SAssetThumbnail
+
+- Abbreviation: `jsath`
+- Description: `JsonSlate SAssetThumbnail skeleton (editor targets)`
+
+```json
+"SAssetThumbnail": {
+  "ObjectPath": "/Engine/EditorResources/S_Actor.S_Actor",
+  "Width": 120,
+  "Height": 120
+}$END$
+```
+
+## 11) SBorder
+
+- Abbreviation: `jsbrd`
+- Description: `JsonSlate SBorder skeleton`
+
+```json
+"SBorder": {
+  "Color": [0.12, 0.13, 0.15, 1.0],
+  "Padding": 8,
+  "Child": {
+    "STextBlock": {
+      "Text": "SBorder.Child",
+      "FontSize": 12
+    }
+  }
+}$END$
+```
+
+## 12) SCheckBox
+
+- Abbreviation: `jscheck`
+- Description: `JsonSlate SCheckBox skeleton`
+
+```json
+"SCheckBox": {
+  "Padding": 2,
+  "Content": [
+    {
+      "STextBlock": {
+        "Text": "选项",
+        "FontSize": 12
+      }
+    }
+  ]
+}$END$
+```
+
+## 13) SListView
+
+- Abbreviation: `jslist`
+- Description: `JsonSlate SListView skeleton`
+
+```json
+"SListView": {
+  "Items": ["A", "B", "C"],
+  "ItemHeight": 24
+}$END$
+```
+
+## 14) SSeparator
+
+- Abbreviation: `jssep`
+- Description: `JsonSlate SSeparator skeleton`
+
+```json
+"SSeparator": {
+  "Orientation": "Horizontal",
+  "Thickness": 1.0,
+  "Color": [0.4, 0.4, 0.45, 1.0],
+  "Padding": [0, 4]
+}$END$
+```
+
 ---
 
 ## 使用建议
@@ -221,8 +296,7 @@
 - 展开后先改 `Text / OnClick / Padding` 等关键参数。
 - 结构组合时优先参考：
   - `../Content/Dev/Template.json`
-  - `../Content/Dev/SHorizontalBox.json`
-  - `../Content/AllKeywordsDemo.json`
+  - `../Content/Dev/*.json`
 
 ---
 

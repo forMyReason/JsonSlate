@@ -44,4 +44,29 @@
       <option name="JSON" value="true" />
     </context>
   </template>
+  <template name="jsath" value="&quot;SAssetThumbnail&quot;: {&#10;  &quot;ObjectPath&quot;: &quot;/Engine/EditorResources/S_Actor.S_Actor&quot;,&#10;  &quot;Width&quot;: 120,&#10;  &quot;Height&quot;: 120&#10;}$END$" description="JsonSlate SAssetThumbnail skeleton (editor targets)" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jsbrd" value="&quot;SBorder&quot;: {&#10;  &quot;Color&quot;: [0.12, 0.13, 0.15, 1.0],&#10;  &quot;Padding&quot;: 8,&#10;  &quot;Child&quot;: {&#10;    &quot;STextBlock&quot;: {&#10;      &quot;Text&quot;: &quot;SBorder.Child&quot;,&#10;      &quot;FontSize&quot;: 12&#10;    }&#10;  }&#10;}$END$" description="JsonSlate SBorder skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jscheck" value="&quot;SCheckBox&quot;: {&#10;  &quot;Padding&quot;: 2,&#10;  &quot;Content&quot;: [&#10;    {&#10;      &quot;STextBlock&quot;: {&#10;        &quot;Text&quot;: &quot;选项&quot;,&#10;        &quot;FontSize&quot;: 12&#10;      }&#10;    }&#10;  ]&#10;}$END$" description="JsonSlate SCheckBox skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jslist" value="&quot;SListView&quot;: {&#10;  &quot;Items&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;],&#10;  &quot;ItemHeight&quot;: 24&#10;}$END$" description="JsonSlate SListView skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
+  <template name="jssep" value="&quot;SSeparator&quot;: {&#10;  &quot;Orientation&quot;: &quot;Horizontal&quot;,&#10;  &quot;Thickness&quot;: 1.0,&#10;  &quot;Color&quot;: [0.4, 0.4, 0.45, 1.0],&#10;  &quot;Padding&quot;: [0, 4]&#10;}$END$" description="JsonSlate SSeparator skeleton" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JSON" value="true" />
+    </context>
+  </template>
 </templateSet>
