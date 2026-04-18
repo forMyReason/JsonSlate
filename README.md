@@ -97,7 +97,7 @@
 - **适用范围**：`Source/JsonSlate/Content/**/*.json`
 - **推荐写法**：在 JSON 中保留
   - `"$schema": "../JsonSlate.schema.json"`（按相对路径调整）
-- **编辑器行为差异**：
+- **编辑器行为差异**（各软件如何让 schema 生效见 [Schema 维护 · 第 4 节](Source/JsonSlate/Doc/SCHEMA_MAINTENANCE.md#schema-ide)）：
   - **VSCode / Cursor**：支持字段补全 + 校验 + `defaultSnippets` 模板骨架
   - **Rider**：稳定支持字段补全 + 校验；模板骨架建议使用 Live Templates（见下文与 `Source/JsonSlate/Doc/RIDER_LIVE_TEMPLATES.md`）
 

@@ -115,6 +115,8 @@
 
 ---
 
+<a id="schema-ide"></a>
+
 ## 4) 不同 IDE 下如何让 schema 生效（Rider / VSCode / Cursor）
 
 ### 通用做法（推荐）
