@@ -29,6 +29,10 @@
 
 安装后请重启 Rider（或执行 `File -> Invalidate Caches / Restart`）。
 
+如果出现对应的 Template Group，则为安装成功：
+
+![JsonSlateSetting.png](Imgs/JsonSlateSetting.png)
+
 ---
 
 ## 在 Rider 里创建模板（一次性）

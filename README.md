@@ -185,8 +185,8 @@ SCheckBox → STextBlock → SButton → SEditableTextBox → SComboBox → SSep
 ### 各控件 JSON 字段（与实现一致）
 
 - **SCheckBox**
-  - `Content`：数组，元素为含 `STextBlock` 的对象（纵向排列）。
-  - `Padding`：数值，可选。
+  - `Content`：数组，元素为含 `STextBlock` 的对象（纵向排列）；**不含 `STextBlock` 的项会被跳过**（不报错）。
+  - `Padding`：数值，可选（`SCheckBox` 外边距）。
 
 - **STextBlock**
   - `Text`
@@ -211,10 +211,10 @@ SCheckBox → STextBlock → SButton → SEditableTextBox → SComboBox → SSep
   - `WidthOverride` / `HeightOverride`
 
 - **SSeparator**
-  - `Orientation`（`Vertical` 或默认横向）
+  - `Orientation`：为 `Vertical`（忽略大小写）时为竖线，否则为**横向**（默认）。
   - `Thickness`
-  - `Color`
-  - `Padding`
+  - `Color`：`[R,G,B]` 或 `[R,G,B,A]`
+  - `Padding`：可选；**须为** `[左右, 上下]` 数组（与 `SButton` 槽外包形式相同），否则不包外层 `SBox`。
 
 - **SHorizontalBox** / **SVerticalBox**
   - `Slots`：**必填**，JSON 数组。
@@ -251,7 +251,7 @@ SCheckBox → STextBlock → SButton → SEditableTextBox → SComboBox → SSep
   - `Orientation`：`Horizontal` 时为横向滚动，否则纵向
 
 - **SListView**
-  - `Items`：字符串或数字组成的数组
-  - `ItemHeight`：可选
+  - `Items`：字符串或数字组成的数组（缺省或空则列表为空）
+  - `ItemHeight`：可选；未写或 ≤0 时按 **22** 逻辑像素行高
 
 更细的约定、错误面板与 Python 规则见 **`Source/JsonSlate/Doc/JsonSlateUsage.md`**（文中路径均相对于本插件根目录 `JsonSlate/`）。
