@@ -16,8 +16,8 @@
 
 本仓库已提供可直接导入 Rider 的模板文件与安装脚本：
 
-- 模板源文件：`Tools/JsonSlate.LiveTemplates.xml`
-- 安装脚本：`Tools/install_rider_live_templates.ps1`
+- 模板源文件：`../Content/Tools/JsonSlate.LiveTemplates.xml`
+- 安装脚本：`../Content/Tools/install_rider_live_templates.ps1`
 
 在仓库根目录执行：
 
@@ -220,9 +220,9 @@
 - 在对象位置输入缩写（如 `jsbtn`）后按 `Tab` 展开。
 - 展开后先改 `Text / OnClick / Padding` 等关键参数。
 - 结构组合时优先参考：
-  - `Dev/Template.json`
-  - `Dev/SHorizontalBox.json`
-  - `AllKeywordsDemo.json`
+  - `../Content/Dev/Template.json`
+  - `../Content/Dev/SHorizontalBox.json`
+  - `../Content/AllKeywordsDemo.json`
 
 ---
 

@@ -56,12 +56,12 @@
 
 - Schema 文件：`Source/JsonSlate/Content/JsonSlate.schema.json`
 - 生成脚本：`Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
-- 维护说明：`Source/JsonSlate/Content/SCHEMA_MAINTENANCE.md`
+- 维护说明：`Source/JsonSlate/Doc/SCHEMA_MAINTENANCE.md`
 
 IDE 体验差异：
 
 - **VSCode / Cursor**：字段补全 + 类型校验 + `defaultSnippets` 模板骨架
-- **Rider**：字段补全 + 类型校验；模板骨架建议使用 Live Templates（见 `Source/JsonSlate/Content/RIDER_LIVE_TEMPLATES.md`）
+- **Rider**：字段补全 + 类型校验；模板骨架建议使用 Live Templates（见 `Source/JsonSlate/Doc/RIDER_LIVE_TEMPLATES.md`）
 
 ---
 

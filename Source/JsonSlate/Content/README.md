@@ -57,7 +57,7 @@
 ## Json Schema 自动生成
 
 `JsonSlate.schema.json` 可由脚本自动生成，避免手工维护关键字列表。
-详细维护说明见：`SCHEMA_MAINTENANCE.md`。
+详细维护说明见：`../Doc/SCHEMA_MAINTENANCE.md`。
 
 - 生成/更新 Schema：
   - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
@@ -68,7 +68,7 @@
   - 若本地已有其他 pre-commit，可用 `-Force` 覆盖：`...install_precommit_hook.ps1 -Force`
 - Rider Live Templates（一键安装）：
   - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1`
-  - 详细说明见：`RIDER_LIVE_TEMPLATES.md`
+  - 详细说明见：`../Doc/RIDER_LIVE_TEMPLATES.md`
 
 Schema 生成脚本来源：`Tools/generate_jsonslate_schema.py`，会解析 `Private/JsonToSlateWidgetConverter.cpp` 中 `GetAllowedWidgetFields` 的控件与字段集合。
 

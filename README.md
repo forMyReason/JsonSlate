@@ -29,8 +29,8 @@
 | `Content/` 下样例索引 | `Source/JsonSlate/Content/README.md` |
 | JSON Schema（自动生成） | `Source/JsonSlate/Content/JsonSlate.schema.json` |
 | Schema 生成脚本 | `Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py` |
-| Schema 维护说明 | `Source/JsonSlate/Content/SCHEMA_MAINTENANCE.md` |
-| Rider Live Templates 指南 | `Source/JsonSlate/Content/RIDER_LIVE_TEMPLATES.md` |
+| Schema 维护说明 | `Source/JsonSlate/Doc/SCHEMA_MAINTENANCE.md` |
+| Rider Live Templates 指南 | `Source/JsonSlate/Doc/RIDER_LIVE_TEMPLATES.md` |
 
 ---
 
@@ -46,7 +46,7 @@
 8. **关键字校验**：控件字段采用白名单校验（未知字段直接报错面板），便于快速定位拼写问题。
 9. **JSON 智能提示（Schema）**：`Content/**/*.json` 可使用 `JsonSlate.schema.json` 获取字段补全、类型校验与关键字拼写约束。
 10. **模板骨架（VSCode/Cursor）**：Schema 提供控件骨架模板（如 `SButton skeleton` / `SButton payload`），提升录入速度。
-11. **Rider 方案**：Rider 侧可用 Schema 做校验提示，并通过 Live Templates 获得模板插入（见 `RIDER_LIVE_TEMPLATES.md`）。
+11. **Rider 方案**：Rider 侧可用 Schema 做校验提示，并通过 Live Templates 获得模板插入（见 `Source/JsonSlate/Doc/RIDER_LIVE_TEMPLATES.md`）。
 12. **`Temp/`**：目录内为 Slate 与 JSON 互转的试验工具，和主流程解耦；主能力仍是 JSON 驱动编辑器内 Slate 界面。
 
 ---
@@ -99,7 +99,7 @@
   - `"$schema": "../JsonSlate.schema.json"`（按相对路径调整）
 - **编辑器行为差异**：
   - **VSCode / Cursor**：支持字段补全 + 校验 + `defaultSnippets` 模板骨架
-  - **Rider**：稳定支持字段补全 + 校验；模板骨架建议使用 Live Templates（见下文与 `RIDER_LIVE_TEMPLATES.md`）
+  - **Rider**：稳定支持字段补全 + 校验；模板骨架建议使用 Live Templates（见下文与 `Source/JsonSlate/Doc/RIDER_LIVE_TEMPLATES.md`）
 
 ---
 
@@ -126,8 +126,8 @@
 
 详细维护流程与 IDE 配置见：
 
-- `Source/JsonSlate/Content/SCHEMA_MAINTENANCE.md`
-- `Source/JsonSlate/Content/RIDER_LIVE_TEMPLATES.md`
+- `Source/JsonSlate/Doc/SCHEMA_MAINTENANCE.md`
+- `Source/JsonSlate/Doc/RIDER_LIVE_TEMPLATES.md`
 
 ---
 
