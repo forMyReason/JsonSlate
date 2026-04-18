@@ -1,6 +1,6 @@
 # Rider Live Templates（JsonSlate）
 
-本文用于 Rider 用户：当 JSON Schema 只有自动提示、没有 `defaultSnippets` 模板时，使用 Rider 的 Live Templates 实现“输入缩写 -> Tab 展开骨架”。
+本文用于 Rider 用户：在 Schema 的 `defaultSnippets` 覆盖不足或不便触发时（例如部分控件在生成器里未提供骨架），可用 Live Templates 实现“输入缩写 -> Tab 展开骨架”。当前仓库为 **14** 个顶层控件各提供一条模板，与 C++ 关键字一致。
 
 ## 适用范围
 

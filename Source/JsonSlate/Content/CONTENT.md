@@ -3,8 +3,8 @@
 本目录是 `JsonSlate` 的 JSON 样例集合。将 `JsonSlate.h` 中 `FJsonSlateModule::JsonFilePath` 指向目标 JSON 后，打开 JsonSlate Tab 即可预览。
 
 - 默认入口：`PythonBridgeDemo.json`（`JsonFilePath = FolderPath + "PythonBridgeDemo.json"`，定义见 `Public/JsonSlate.h`）。
-- **页面级** JSON（默认入口、`Preset/`、`Complex/`、`Dev/Template.json` 等）以 **`Root`** 为内容根；**`Dev/*.json`**（除 `Template.json`）为单控件参考片段，不含外层 `Root`。
-- 热重载监听 **`JsonFilePath` 所指文件所在目录**。
+- **页面级** JSON（默认入口、`Preset/`、`Complex/`、`Dev/Template.json` 等）以 `**Root`** 为内容根；`**Dev/*.json**`（除 `Template.json`）为单控件参考片段，不含外层 `Root`。
+- 热重载监听 `**JsonFilePath` 所指文件所在目录**。
 
 ## Dev/
 
@@ -30,8 +30,8 @@
 
 与 `JsonToSlateWidgetConverter` 行为对齐时请注意：
 
-- **`SAssetThumbnail`**：完整缩略图仅在 **编辑器构建**（`WITH_EDITOR`）下可用；打包/非编辑器目标会退化为提示用 `STextBlock`，不会加载真实缩略图。
-- **`SCheckBox` 与 `Slots`**：`SHorizontalBox` / `SVerticalBox` 的 `Slots` 数组项**不能**把 `SCheckBox` 当作该对象上的唯一顶层键（槽位解析链未包含它）。需要放进横向/竖向布局时，请外包一层会走通用 `Child` 解析的容器（例如 `SBox`、`SBorder`、`SScrollBox` 的 `Child`），再在子对象里写 `SCheckBox`。
+- `**SAssetThumbnail`**：完整缩略图仅在 **编辑器构建**（`WITH_EDITOR`）下可用；打包/非编辑器目标会退化为提示用 `STextBlock`，不会加载真实缩略图。
+- `**SCheckBox` 与 `Slots`**：`SHorizontalBox` / `SVerticalBox` 的 `Slots` 数组项**不能**把 `SCheckBox` 当作该对象上的唯一顶层键（槽位解析链未包含它）。需要放进横向/竖向布局时，请外包一层会走通用 `Child` 解析的容器（例如 `SBox`、`SBorder`、`SScrollBox` 的 `Child`），再在子对象里写 `SCheckBox`。
 
 ## Preset/
 
@@ -41,18 +41,19 @@
 
 `Complex/` 中的样例仍处于**开发初期**：主要面向**游戏研发管线**（构建、资源、协作、工具链等）相关的界面示意，结构与文案会持续调整，**不代表最终定稿**。若你有更贴近实际管线的布局、命名或交互想法，欢迎直接提交 **Pull Request** 一起完善。
 
-| 文件 | 场景简述 |
-| --- | --- |
-| `Complex/09_ContentBrowserWorkflow.json` | 内容浏览器 / 资源管理三栏布局。 |
-| `Complex/10_BuildCookDeploy.json` | 构建 / Cook / 部署流程。 |
-| `Complex/11_ReleaseQA_Checklist.json` | 发版 QA 检查与签核。 |
-| `Complex/12_MultiplayerSession.json` | 联机会话管理。 |
-| `Complex/13_MaterialLiveTune.json` | 材质参数调优。 |
-| `Complex/14_AnimationSequencer.json` | 动画 / Sequencer 工作流。 |
-| `Complex/15_VFXBudgetNiagara.json` | VFX 预算与诊断。 |
-| `Complex/16_LightingBuild.json` | 光照构建流程。 |
-| `Complex/17_DataTableLocalization.json` | 数据表与本地化流程。 |
-| `Complex/18_SourceControlReview.json` | 版本审查与提交确认。 |
+
+| 文件                                       | 场景简述                |
+| ---------------------------------------- | ------------------- |
+| `Complex/09_ContentBrowserWorkflow.json` | 内容浏览器 / 资源管理三栏布局。   |
+| `Complex/10_BuildCookDeploy.json`        | 构建 / Cook / 部署流程。   |
+| `Complex/11_ReleaseQA_Checklist.json`    | 发版 QA 检查与签核。        |
+| `Complex/12_MultiplayerSession.json`     | 联机会话管理。             |
+| `Complex/13_MaterialLiveTune.json`       | 材质参数调优。             |
+| `Complex/14_AnimationSequencer.json`     | 动画 / Sequencer 工作流。 |
+| `Complex/15_VFXBudgetNiagara.json`       | VFX 预算与诊断。          |
+| `Complex/16_LightingBuild.json`          | 光照构建流程。             |
+| `Complex/17_DataTableLocalization.json`  | 数据表与本地化流程。          |
+| `Complex/18_SourceControlReview.json`    | 版本审查与提交确认。          |
 
 
 ## Tools/

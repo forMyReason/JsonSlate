@@ -24,12 +24,12 @@
 ### 1.1 从打开标签页到显示 UI
 
 1. **入口**：通过上述菜单或工具栏打开 Nomad 标签页 → `OnSpawnPluginTab` → `GenerateSlateFromJsonFile`。
-2. **读文件**：从 `FJsonSlateModule::JsonFilePath` 读取 JSON 文本（默认见 `JsonSlate.h`：`Content/PythonBridgeDemo.json`；可按需改为 `Content/` 下其它 JSON 或 `Example/MiniExample.json` 等）。
+2. **读文件**：从 `FJsonSlateModule::JsonFilePath` 读取 JSON 文本（默认见 `JsonSlate.h`：`Content/PythonBridgeDemo.json`；可按需改为 `Content/` 下其它 JSON 或 `Source/JsonSlate/Example/MiniExample.json` 等）。
 3. **反序列化**：`FJsonSerializer::Deserialize` → 根对象 `FJsonObject`。
 4. **构建界面**：若存在 `Root`，取其对象，调用 `CreateWidgetFromJson(Root)` 递归生成 `SWidget` 树。
 5. **InitPyCmd（可选）**：若根 JSON 含 `InitPyCmd`，在**界面已成功生成后**调用 `ExecPythonSpecification`（规则见 §3）。
 6. **Tab 标题**：若存在 `TabLabel`，由 `InitWidgetProperty` 设置 Dock Tab 标题。
-7. **热重载**：`DirectoryWatcher` 监听 **`FPaths::GetPath(JsonFilePath)`**（即 JSON 文件**所在目录**，不是整个插件根目录）。当**当前加载的 JSON 文件名**与磁盘上被修改的文件一致时，下一帧刷新 Tab 内容，并再次执行步骤 4–6（含 `InitPyCmd`、`TabLabel`）。默认指向 `Content/PythonBridgeDemo.json` 时，监视的是 **`Content/`**；若将 `JsonFilePath` 改为 `Example/MiniExample.json`，监视目录会变为 **`Example/`**。
+7. **热重载**：`DirectoryWatcher` 监听 **`FPaths::GetPath(JsonFilePath)`**（即 JSON 文件**所在目录**，不是整个插件根目录）。当**当前加载的 JSON 文件名**与磁盘上被修改的文件一致时，下一帧刷新 Tab 内容，并再次执行步骤 4–6（含 `InitPyCmd`、`TabLabel`）。默认指向 `Content/PythonBridgeDemo.json` 时，监视的是 **`Content/`**；若将 `JsonFilePath` 改为 `Source/JsonSlate/Example/MiniExample.json`，监视目录会变为 **`Source/JsonSlate/Example/`**。
 
 ```
 读 JsonFilePath → Deserialize
@@ -285,7 +285,7 @@ IDE 体验差异：
 ## 7. 提效与排查
 
 1. 团队内统一 `JsonFilePath` 约定（或后续改配置化）；修改后注意热重载监视的是**新文件所在目录**（见 §1.1 步骤 7）。
-2. 默认已用 **`Content/PythonBridgeDemo.json`** 联调 `InitPyCmd` / `OnClick`；另可试用 **`Example/MiniExample.json`**、**`Content/Dev/`**、**`Content/Preset/`** 与 **`Content/Complex/`** 样例（索引见 `Content/README.md`）。
+2. 默认已用 **`Content/PythonBridgeDemo.json`** 联调 `InitPyCmd` / `OnClick`；另可试用 **`Source/JsonSlate/Example/MiniExample.json`**、**`Content/Dev/`**、**`Content/Preset/`** 与 **`Content/Complex/`** 样例（索引见 **`Source/JsonSlate/Content/CONTENT.md`**）。
 3. 在**当前 `JsonFilePath` 所在目录**下保存该 JSON，即可触发 Tab 刷新。
 4. Python 逻辑放在 `PythonScripts/` 模块中，JSON 只写短 `InitPyCmd` / `OnClick`。
 5. 扩展新控件：在 `CreateWidgetFromJson` 与横/纵槽位链中同步增加分支。
@@ -339,7 +339,8 @@ IDE 体验差异：
 | `Public/JsonSlateCommands.h` / `Private/JsonSlateCommands.cpp` | 编辑器命令 `JsonSlatePluginAction` |
 | `Public/JsonSlateStyle.h` / `Private/JsonSlateStyle.cpp` | 工具栏图标样式（`JsonSlateStyle`） |
 | `Content/PythonBridgeDemo.json` | 代码默认 `JsonFilePath` 指向；`InitPyCmd` / `OnClick` 与 `PythonScripts/` 联调 |
-| `Example/MiniExample.json` | 可选入门/嵌套布局示例（需在 `JsonSlate.h` 中改 `JsonFilePath`） |
+| `Content/CONTENT.md` | `Content/` 下样例目录说明（Dev / Preset / Complex / Tools / Regression） |
+| `Source/JsonSlate/Example/MiniExample.json` | 可选入门/嵌套布局示例（需在 `JsonSlate.h` 中改 `JsonFilePath`） |
 | `PythonScripts/*.py` | 供 JSON 中 `*.py` 文件名引用 |
 
 ---

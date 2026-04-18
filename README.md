@@ -26,7 +26,7 @@
 | JSON → Slate 转换 | `Source/JsonSlate/Public/JsonToSlateWidgetConverter.h` |
 | 读文件、Nomad Tab、目录监视、错误面板 | `Source/JsonSlate/Private/JsonSlate.cpp` |
 | 完整 JSON 关键字、Python 规则、流程 | `Source/JsonSlate/Doc/JsonSlateUsage.md` |
-| `Content/` 下样例索引 | `Source/JsonSlate/Content/README.md` |
+| `Content/` 下样例索引 | `Source/JsonSlate/Content/CONTENT.md` |
 | JSON Schema（自动生成） | `Source/JsonSlate/Content/JsonSlate.schema.json` |
 | Schema 生成脚本 | `Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py` |
 | Schema 维护说明 | `Source/JsonSlate/Doc/SCHEMA_MAINTENANCE.md` |
@@ -36,7 +36,7 @@
 
 ## 功能概要
 
-1. **用 JSON 描述界面**：一份配置文件描述整页布局与控件树（排列、文本、按钮、图片、列表等），顶层 JSON 必须包含 **`Root`**，其值为单棵控件树。结构约定见 `Source/JsonSlate/Doc/JsonSlateUsage.md` 与下文 **KeyWords**。
+1. **用 JSON 描述界面**：一份**页面级**配置文件描述整页布局与控件树（排列、文本、按钮、图片、列表等），须包含 **`Root`**，其值为单棵控件树（`Content/Dev/*.json` 等单控件片段见 `Source/JsonSlate/Content/CONTENT.md`）。结构约定见 `Source/JsonSlate/Doc/JsonSlateUsage.md` 与下文 **KeyWords**。
 2. **保存即刷新**：只监视**当前所用配置文件所在文件夹**；该文件在磁盘保存后，下一帧刷新已打开的 JsonSlate 面板（须先打开面板）。
 3. **同层多实例**：同一行或同一列中可多次放置同类控件。
 4. **Python**：界面加载完成后可执行脚本，按钮点击也可触发；需启用编辑器 Python 插件；脚本放在 `Source/JsonSlate/PythonScripts/`，写法见 `Source/JsonSlate/Doc/JsonSlateUsage.md`。
@@ -70,12 +70,12 @@
 
 - `Content/Dev/*.json`（调试关键字与控件结构）
 - `Content/Preset/*.json` 或 `Content/Complex/*.json`（样式/流程样例）
-- `Example/MiniExample.json`（入门最小样例）
+- `Source/JsonSlate/Example/MiniExample.json`（入门最小样例）
 
 注意：
 
 - 热重载监听的是 **当前 JsonFilePath 对应文件所在目录**
-- 若切换路径到其它目录（如 `Example/`），监视目录也会一起切换
+- 若切换路径到其它目录（如 `Source/JsonSlate/Example/`），监视目录也会一起切换
 
 ---
 
@@ -87,7 +87,7 @@
 
 完整字段与顺序见下文 **KeyWords**
 
-细节与示例见 `Source/JsonSlate/Doc/JsonSlateUsage.md`、`Content/README.md`。
+细节与示例见 `Source/JsonSlate/Doc/JsonSlateUsage.md`、`Source/JsonSlate/Content/CONTENT.md`。
 
 ---
 

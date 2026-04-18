@@ -69,7 +69,7 @@
 
 当前策略说明：
 
-- `SBorder` 故意不提供模板（避免误导固定结构）
+- **`defaultSnippets`（VSCode / Cursor）**：`SBorder` 在 `widget_skeleton` 中仍**不提供** Schema 插入模板（避免误导固定结构）；Rider 侧另有 **14 控件** Live Templates（含 `SBorder`），见 `Doc/RIDER_LIVE_TEMPLATES.md`。安装脚本会校验模板数量与 `GetAllowedWidgetFields` 一致。
 - `slotItem` 不提供“整段 Slot 模板”，只提供控件键值模板
 
 ---
