@@ -25,6 +25,7 @@
 
 | 说明 | 路径 |
 |------|------|
+| AI / Agent 速查（路径、命令、红线） | `AGENTS.md` |
 | 模块入口（`FJsonSlateModule`、`JsonFilePath` / `FolderPath` 静态默认值） | `Source/JsonSlate/Public/JsonSlate.h` |
 | JSON → Slate 转换 | `Source/JsonSlate/Public/JsonToSlateWidgetConverter.h` |
 | 读文件、Nomad Tab、目录监视、错误面板 | `Source/JsonSlate/Private/JsonSlate.cpp` |
@@ -231,7 +232,7 @@ SCheckBox → STextBlock → SButton → SEditableTextBox → SComboBox → SSep
 - **SBorder**
   - `Color`：`[R,G,B]` 或 `[R,G,B,A]`
   - `Padding`：数值
-  - `Child`：单个对象，内部再写一个控件键（递归）
+  - `Child`：可选；若提供则为单个对象，内部再写一个控件键（递归）。省略时仅渲染边框样式，无子控件。
 
 - **SBox**
   - `Child`：**必填**（单控件键对象）

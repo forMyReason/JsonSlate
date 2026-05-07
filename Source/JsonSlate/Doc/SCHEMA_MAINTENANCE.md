@@ -36,16 +36,14 @@
 
 ## 你该改哪里
 
-## 1) 新增/删除控件字段（关键字）
+### 1. 新增/删除控件字段（关键字）
 
 改 `JsonToSlateWidgetConverter.cpp` 的 `GetAllowedWidgetFields`：
 
 - 例如 `SButtonFields`、`SBoxFields`、`SImageFields` 这些集合
 - 修改后重新运行生成脚本，schema 会自动同步新增/删除字段
 
----
-
-## 2) 修改字段类型规则
+### 2. 修改字段类型规则
 
 改 `generate_jsonslate_schema.py` 的 `field_schema(widget, field)`：
 
@@ -57,9 +55,7 @@
 
 如果某字段类型不符合预期，优先看这个函数。
 
----
-
-## 3) 修改自动补全模板（骨架）
+### 3. 修改自动补全模板（骨架）
 
 改 `generate_jsonslate_schema.py` 的 `widget_skeleton(widget)`：
 
@@ -72,9 +68,7 @@
 - **`defaultSnippets`（VSCode / Cursor）**：`SBorder` 在 `widget_skeleton` 中仍**不提供** Schema 插入模板（避免误导固定结构）；Rider 侧另有 **14 控件** Live Templates（含 `SBorder`），见 `Doc/RIDER_LIVE_TEMPLATES.md`。安装脚本会校验模板数量与 `GetAllowedWidgetFields` 一致。
 - `slotItem` 不提供“整段 Slot 模板”，只提供控件键值模板
 
----
-
-## 4) 修改模板出现的位置
+### 4. 修改模板出现的位置（defaultSnippets）
 
 `generate_jsonslate_schema.py` 中有三处 `defaultSnippets`：
 
@@ -101,7 +95,7 @@
 
 ## 常见问题排查
 
-## 1) 只看到字段名，看不到模板
+### 只看到字段名，看不到模板
 
 先检查：
 
@@ -117,9 +111,9 @@
 
 <a id="schema-ide"></a>
 
-## 4) 不同 IDE 下如何让 schema 生效（Rider / VSCode / Cursor）
+### 不同 IDE 下如何让 schema 生效（Rider / VSCode / Cursor）
 
-### 通用做法（推荐）
+#### 通用做法（推荐）
 
 在 JSON 文件里保留 `$schema` 字段，例如：
 
@@ -131,16 +125,20 @@
 
 这样同一份文件在不同编辑器中都更容易自动识别。
 
-### VSCode / Cursor
+#### VSCode / Cursor
 
-本仓库已经提供 `.vscode/settings.json` 的 schema 映射。  
+Schema 映射由版本库内的配置文件提供：
+
+- 工作区为 **`L_UnrealPlugins` 仓库根目录**时：`L_UnrealPlugins/.vscode/settings.json`（匹配 `JsonSlate/Source/JsonSlate/Content/**/*.json`）。
+- 工作区仅为 **`JsonSlate` 插件根目录**时：`JsonSlate/.vscode/settings.json`（匹配 `Source/JsonSlate/Content/**/*.json`）。
+
 若仍未生效，可手动检查：
 
-- 是否打开的是仓库根目录（不是只打开单个子文件夹）
-- `fileMatch` 是否覆盖当前 JSON 路径
+- 是否用上述其一作为 Cursor/VSCode 的「文件夹」根打开（只打开更深层的子目录时 `fileMatch` 可能对不上）
+- `fileMatch` 是否覆盖当前 JSON 的相对路径
 - 执行 `Developer: Reload Window` 刷新缓存
 
-### Rider
+#### Rider
 
 若 `$schema` 未自动生效，可手动配置：
 
@@ -153,9 +151,7 @@
 
 配置后重新打开 JSON 文件，补全与校验应生效。
 
----
-
-## 2) 改了 C++ 字段，但 schema 没变化
+### 改了 C++ 字段，但 schema 没变化
 
 通常原因：
 
@@ -166,9 +162,7 @@
 
 - `python JsonSlate/Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py --check`
 
----
-
-## 3) 想临时手改 schema 可以吗
+### 想临时手改 schema 可以吗
 
 可以，但**不建议**。下次执行生成脚本会被覆盖。  
 正确做法是改生成器，再生成。

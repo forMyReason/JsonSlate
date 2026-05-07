@@ -20,7 +20,7 @@
 
 在仓库根目录执行：
 
-- 安装到最近使用的 Rider 版本：
+- 安装到脚本检测到的 Rider 版本目录（通常为本机已安装的 Rider）：
   - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1`
 - 安装到所有 Rider 版本目录：
   - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1 -AllVersions`
