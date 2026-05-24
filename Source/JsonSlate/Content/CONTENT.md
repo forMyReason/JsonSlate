@@ -3,8 +3,8 @@
 本目录是 `JsonSlate` 的 JSON 样例集合。将 `JsonSlate.h` 中 `FJsonSlateModule::JsonFilePath` 指向目标 JSON 后，打开 JsonSlate Tab 即可预览。
 
 - 默认入口：`PythonBridgeDemo.json`（`JsonFilePath = FolderPath + "PythonBridgeDemo.json"`，定义见 `Public/JsonSlate.h`）。
-- **页面级** JSON（默认入口、`Preset/`、`Complex/`、`Dev/Template.json` 等）以 `**Root`** 为内容根；`**Dev/*.json**`（除 `Template.json`）为单控件参考片段，不含外层 `Root`。
-- 热重载监听 `**JsonFilePath` 所指文件所在目录**。
+- **页面级** JSON（默认入口、`Preset/`、`Complex/`、`Dev/Template.json` 等）以 **`Root`** 为内容根；**`Dev/*.json`**（除 `Template.json`）为单控件参考片段，不含外层 `Root`。
+- 热重载监听 **`JsonFilePath` 所指文件所在目录**。
 
 ## Dev/
 
@@ -30,8 +30,8 @@
 
 与 `JsonToSlateWidgetConverter` 行为对齐时请注意：
 
-- `**SAssetThumbnail`**：完整缩略图仅在 **编辑器构建**（`WITH_EDITOR`）下可用；打包/非编辑器目标会退化为提示用 `STextBlock`，不会加载真实缩略图。
-- `**SCheckBox` 与 `Slots`**：`SHorizontalBox` / `SVerticalBox` 的 `Slots` 数组项**不能**把 `SCheckBox` 当作该对象上的唯一顶层键（槽位解析链未包含它）。需要放进横向/竖向布局时，请外包一层会走通用 `Child` 解析的容器（例如 `SBox`、`SBorder`、`SScrollBox` 的 `Child`），再在子对象里写 `SCheckBox`。
+- **`SAssetThumbnail`**：完整缩略图仅在 **编辑器构建**（`WITH_EDITOR`）下可用；打包/非编辑器目标会退化为提示用 `STextBlock`，不会加载真实缩略图。
+- **`SCheckBox` 与 `Slots`**：`SHorizontalBox` / `SVerticalBox` 的 `Slots` 数组项**不能**把 `SCheckBox` 当作该对象上的唯一顶层键（槽位解析链未包含它）。需要放进横向/竖向布局时，请外包一层会走通用 `Child` 解析的容器（例如 `SBox`、`SBorder`、`SScrollBox` 的 `Child`），再在子对象里写 `SCheckBox`。
 
 ## Preset/
 
@@ -74,7 +74,7 @@
   - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1`
   - 详细说明见：`../Doc/RIDER_LIVE_TEMPLATES.md`
 
-Schema 生成脚本来源：`Tools/generate_jsonslate_schema.py`，会解析 `Source/JsonSlate/Private/JsonToSlateWidgetConverter.cpp` 中 `GetAllowedWidgetFields` 的控件与字段集合（路径相对于 **插件根目录** `JsonSlate/`）。
+Schema 生成脚本：`Tools/generate_jsonslate_schema.py`（相对本 `Content/` 目录）；白名单来源：`../Private/JsonToSlateWidgetConverter.cpp` 中 `GetAllowedWidgetFields`。
 
 ## Regression/
 

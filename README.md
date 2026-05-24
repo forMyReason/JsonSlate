@@ -40,7 +40,7 @@
 
 ## 功能概要
 
-1. **用 JSON 描述界面**：一份**页面级**配置文件描述整页布局与控件树（排列、文本、按钮、图片、列表等），须包含 **`Root`**，其值为单棵控件树（`Content/Dev/*.json` 等单控件片段见 `Source/JsonSlate/Content/CONTENT.md`）。结构约定见 `Source/JsonSlate/Doc/JsonSlateUsage.md` 与下文 **KeyWords**。
+1. **用 JSON 描述界面**：一份**页面级**配置文件描述整页布局与控件树（排列、文本、按钮、图片、列表等），须包含 **`Root`**，其值为单棵控件树（`Source/JsonSlate/Content/Dev/*.json` 等单控件片段见 `Source/JsonSlate/Content/CONTENT.md`）。结构约定见 `Source/JsonSlate/Doc/JsonSlateUsage.md` 与下文 **KeyWords**。
 2. **保存即刷新**：只监视**当前所用配置文件所在文件夹**；该文件在磁盘保存后，下一帧刷新已打开的 JsonSlate 面板（须先打开面板）。
 3. **同层多实例**：同一行或同一列中可多次放置同类控件。
 4. **Python**：界面加载完成后可执行脚本，按钮点击也可触发；需启用编辑器 Python 插件；脚本放在 `Source/JsonSlate/PythonScripts/`，写法见 `Source/JsonSlate/Doc/JsonSlateUsage.md`。
@@ -48,10 +48,10 @@
 6. **可选**：在配置里为 JsonSlate 面板设置自定义标题。
 7. **错误提示**：文件读不到、格式非法、缺少根界面或关键字不受支持时，在面板内给出中文说明并提示路径/字段。
 8. **关键字校验**：控件字段采用白名单校验（未知字段直接报错面板），便于快速定位拼写问题。
-9. **JSON 智能提示（Schema）**：`Content/**/*.json` 可使用 `JsonSlate.schema.json` 获取字段补全、类型校验与关键字拼写约束。
+9. **JSON 智能提示（Schema）**：`Source/JsonSlate/Content/**/*.json` 可使用 `JsonSlate.schema.json` 获取字段补全、类型校验与关键字拼写约束。
 10. **模板骨架（VSCode/Cursor）**：Schema 提供控件骨架模板（如 `SButton skeleton` / `SButton payload`），提升录入速度。
 11. **Rider 方案**：Rider 侧可用 Schema 做校验提示，并通过 Live Templates 获得模板插入（见 `Source/JsonSlate/Doc/RIDER_LIVE_TEMPLATES.md`）。
-12. **`Temp/`**：目录内为 Slate 与 JSON 互转的试验工具，和主流程解耦；主能力仍是 JSON 驱动编辑器内 Slate 界面。
+12. **`Source/JsonSlate/Temp/`**：目录内为 Slate 与 JSON 互转的试验工具，和主流程解耦；主能力仍是 JSON 驱动编辑器内 Slate 界面。
 
 ---
 
@@ -70,10 +70,10 @@
 
 - `FolderPath + "PythonBridgeDemo.json"`（即 `Source/JsonSlate/Content/PythonBridgeDemo.json`）
 
-你可以按需改为：
+你可以按需改为（路径均相对于插件根目录 `JsonSlate/`，与 `JsonSlate.h` 中 `FolderPath` / `JsonFilePath` 写法一致）：
 
-- `Content/Dev/*.json`（调试关键字与控件结构）
-- `Content/Preset/*.json` 或 `Content/Complex/*.json`（样式/流程样例）
+- `Source/JsonSlate/Content/Dev/*.json`（调试关键字与控件结构）
+- `Source/JsonSlate/Content/Preset/*.json` 或 `Source/JsonSlate/Content/Complex/*.json`（样式/流程样例）
 - `Source/JsonSlate/Example/MiniExample.json`（入门最小样例）
 
 注意：
@@ -258,4 +258,4 @@ SCheckBox → STextBlock → SButton → SEditableTextBox → SComboBox → SSep
   - `Items`：字符串或数字组成的数组（缺省或空则列表为空）
   - `ItemHeight`：可选；未写或 ≤0 时按 **22** 逻辑像素行高
 
-更细的约定、错误面板与 Python 规则见 **`Source/JsonSlate/Doc/JsonSlateUsage.md`**（文中路径均相对于本插件根目录 `JsonSlate/`）。
+更细的约定、错误面板与 Python 规则见 **`Source/JsonSlate/Doc/JsonSlateUsage.md`**（文中 `Content/`、`Example/`、`Public/` 等路径相对于模块根 **`Source/JsonSlate/`**，与 `JsonSlate.h` 中 `FolderPath` 一致；本文 `README` 则多用相对插件根 `JsonSlate/` 的完整路径）。

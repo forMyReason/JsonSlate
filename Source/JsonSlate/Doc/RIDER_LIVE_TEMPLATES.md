@@ -29,9 +29,7 @@
 
 安装后请重启 Rider（或执行 `File -> Invalidate Caches / Restart`）。
 
-如果出现对应的 Template Group，则为安装成功：
-
-![JsonSlateSetting.png](Imgs/JsonSlateSetting.png)
+安装成功后，在 `Settings` → `Editor` → `Live Templates` 中应出现 **JsonSlate** 分组（含 14 条模板）。
 
 ---
 
