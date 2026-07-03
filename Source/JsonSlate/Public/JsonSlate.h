@@ -42,13 +42,3 @@ private:
 	void DestroyFileWatcher() const;
 	void OnFileChanged(const TArray<FFileChangeData>& FileChanges);
 };
-
-// Example
-FString FJsonSlateModule::FolderPath = FPaths::ProjectPluginsDir() + TEXT("L_UnrealPlugins/JsonSlate/Source/JsonSlate/Content/");
-FString FJsonSlateModule::JsonFilePath = FolderPath + TEXT("PythonBridgeDemo.json");
-
-// Early Test
-FString FJsonSlateModule::JsonPath_SCheckBox = FolderPath + TEXT("SCheckBox.json");
-FString FJsonSlateModule::JsonPath_SHorizontalBox = FolderPath + TEXT("SHorizontalBox.json");
-FString FJsonSlateModule::JsonPath_SBorder = FolderPath + TEXT("SBorder.json");
-FString FJsonSlateModule::JsonPath_current = FolderPath + TEXT("current.json");

@@ -17,6 +17,13 @@
 
 #define LOCTEXT_NAMESPACE "FJsonSlateModule"
 
+FString FJsonSlateModule::FolderPath = FPaths::ProjectPluginsDir() + TEXT("L_UnrealPlugins/JsonSlate/Source/JsonSlate/Content/");
+FString FJsonSlateModule::JsonFilePath = FJsonSlateModule::FolderPath + TEXT("PythonBridgeDemo.json");
+FString FJsonSlateModule::JsonPath_SCheckBox = FJsonSlateModule::FolderPath + TEXT("SCheckBox.json");
+FString FJsonSlateModule::JsonPath_SHorizontalBox = FJsonSlateModule::FolderPath + TEXT("SHorizontalBox.json");
+FString FJsonSlateModule::JsonPath_SBorder = FJsonSlateModule::FolderPath + TEXT("SBorder.json");
+FString FJsonSlateModule::JsonPath_current = FJsonSlateModule::FolderPath + TEXT("current.json");
+
 static const FName JsonSlateTabName("JsonSlate");
 
 /** JSON 加载失败时的统一错误面板：标题 + 说明（含路径提示） */
