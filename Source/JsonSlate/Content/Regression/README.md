@@ -24,4 +24,8 @@ python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py
 - `Slots` 类型、必填约束及水平/垂直 Slot 元字段隔离
 - `SCheckBox.Content` 当前实现约束
 
-> 说明：该脚本直接调用 `generate_jsonslate_schema.py` 构建同一份内存 Schema，再用内置的 JSON Schema 子集校验器执行回归，不依赖第三方库，适合作为本地快速检查与 CI 前置检查。
+> 说明：该脚本直接调用 `generate_jsonslate_schema.py` 构建同一份内存 Schema，再用内置的 JSON Schema 子集校验器执行回归，不依赖第三方库，适合作为本地快速检查与 CI 前置检查。脚本另含 Python 安全边界与发布资源的静态契约检查，但不替代 UE 编译或编辑器 Automation 测试。
+
+## UE Automation 测试
+
+真实 Slate 构造测试位于 `Source/JsonSlate/Private/Tests/JsonSlateWidgetConverterTests.cpp`，测试组为 `JsonSlate.Converter`。在已安装并编译插件的 UE 5.4 宿主工程中，通过 Session Frontend 或根目录 `README.md` 的命令行示例运行。

@@ -25,6 +25,7 @@
 - 生成/更新 Schema：`powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
 - 仅检查 Schema 是否过期：同上，追加 `-Check`
 - 回归：`python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+- UE Automation：在已编译插件的 UE 5.4 宿主工程中运行 `JsonSlate` 测试组；命令行示例见 `README.md#回归测试套件`。
 - 可选（同目录）：`install_precommit_hook.ps1`（提交前自动更新 Schema）、`install_rider_live_templates.ps1`
 
 若当前 shell 已在插件根目录 `JsonSlate/` 下，上述路径去掉前缀 `JsonSlate/`。

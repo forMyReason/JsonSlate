@@ -156,6 +156,24 @@ JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Un
 
 该脚本与 Schema 生成器共用同一份契约，校验关键字白名单、字段类型、必填项、递归结构及横纵 Slot 规则，并静态检查 Python 可选依赖与默认拒绝执行的安全边界，适合在改动关键字/字段或脚本集成后做快速回归。
 
+持续集成配置位于 `.github/workflows/ci.yml`，在 Windows 环境执行 Schema 过期检查、上述静态回归与 Python 语法检查。该工作流**不编译 Unreal C++，也不运行编辑器测试**。
+
+### UE Automation 测试
+
+`Source/JsonSlate/Private/Tests/JsonSlateWidgetConverterTests.cpp` 包含 `JsonSlate.Converter.SupportedWidgets`、`NestedLayout` 与 `InvalidNodes` 三组编辑器测试，覆盖基础控件构造、嵌套 Slot 与非法节点错误面板。也可在编辑器 **Session Frontend → Automation** 中搜索 `JsonSlate` 运行。
+
+先将本插件安装到宿主工程并完成 UE 5.4 编译，再在 PowerShell 执行（替换引擎与工程路径）：
+
+```powershell
+& "C:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" `
+  "C:\Path\YourProject.uproject" `
+  -ExecCmds="Automation RunTests JsonSlate" `
+  -TestExit="Automation Test Queue Empty" `
+  -unattended -NullRHI -nop4 -log
+```
+
+检查日志中的测试成功/失败计数，不要仅凭进程退出码判断结果。自动化 CI 若需执行此步骤，应使用安装 UE 5.4 且能访问宿主工程的 Windows 自托管 runner。
+
 ---
 
 ## 兼容性说明
