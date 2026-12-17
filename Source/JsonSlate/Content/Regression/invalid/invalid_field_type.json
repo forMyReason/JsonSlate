@@ -1,0 +1,8 @@
+{
+  "Root": {
+    "STextBlock": {
+      "Text": "FontSize must be numeric",
+      "FontSize": "12"
+    }
+  }
+}

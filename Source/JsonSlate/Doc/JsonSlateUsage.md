@@ -115,10 +115,12 @@ IDE 体验差异：
 
 | 关键字 | 类型 | 说明 |
 | ------ | ---- | ---- |
+| `$schema` | String | 可选。JSON Schema 路径，用于 IDE 补全与校验。 |
 | `Root` | Object | **必填**（否则见 §4 错误面板）。唯一根控件对象，见 §3.2。 |
 | `TabLabel` | String | 可选。Dock Tab 标题。 |
 | `InitPyCmd` | String | 可选。生成 Widget 后执行 Python，规则见 §2。 |
-| `InitTabSize` | Array | 预留；当前未应用。 |
+| `InitTabSize` | `[W,H]` | 预留；当前未应用。 |
+| `_Note` | String Array | 可选。仅记录说明，不参与界面构建。 |
 
 ### 3.2 根控件键（`Root` 内仅择一，`CreateWidgetFromJson`）
 
@@ -152,7 +154,7 @@ IDE 体验差异：
 | `AutoHeight` | Bool | 仅纵向盒。 |
 | `FillHeight` | Number 或 Bool | 仅纵向盒。 |
 | `HAlign` / `VAlign` | String | 可选。 |
-| 子控件 | Object | 每槽**仅一个**：`STextBlock` / `SButton` / `SEditableTextBox` / `SComboBox` / `SSeparator` / `SBorder` / `SHorizontalBox` / `SVerticalBox` / `SImage` / `SAssetThumbnail` / `SScrollBox` / `SListView` / `SBox`。 |
+| 子控件 | Object | 每槽**仅一个**：支持 §3.2 中全部 14 种控件。 |
 
 ### 3.4 `STextBlock`
 

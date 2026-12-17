@@ -1,0 +1,12 @@
+{
+  "Root": {
+    "SScrollBox": {
+      "Child": {
+        "SButton": {
+          "Text": "Nested whitelist check",
+          "UnknownField": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "Root": {
+    "SHorizontalBox": {
+      "Slots": [
+        {
+          "AutoHeight": true,
+          "STextBlock": {
+            "Text": "AutoHeight belongs to vertical slots"
+          }
+        }
+      ]
+    }
+  }
+}

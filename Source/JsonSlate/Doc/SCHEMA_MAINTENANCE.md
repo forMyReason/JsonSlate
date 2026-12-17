@@ -12,12 +12,14 @@
   - 关键函数：`GetAllowedWidgetFields`
 - Schema 生成器：`JsonSlate/Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
 - 生成结果：`JsonSlate/Source/JsonSlate/Content/JsonSlate.schema.json`
+- 静态回归：`JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+  - 直接复用生成器的 `build_schema`，不再另维护控件、Slot 或字段类型清单
 
 也就是说：
 
 1. C++ 决定“支持哪些控件/字段”
-2. Python 决定“字段类型、模板骨架、提示行为”
-3. 最后生成 JSON Schema
+2. Python 决定“字段类型、必填项、Slot 规则、模板骨架、提示行为”
+3. 最后生成 JSON Schema；回归脚本使用同一份内存 Schema 校验正反例
 
 ---
 
@@ -31,6 +33,8 @@
   - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1 -Check`
 - 直接调用 Python 生成器
   - `python JsonSlate/Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
+- 运行静态回归
+  - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
 
 ---
 
@@ -89,6 +93,7 @@
 4. 打开 `Dev/*.json` 手测补全
 5. 运行：
    - `update_jsonslate_schema.ps1 -Check`
+   - `run_jsonslate_regression.py`
 6. 提交变更（建议 C++ 与 schema 同一提交）
 
 ---
@@ -173,7 +178,8 @@ Schema 映射由版本库内的配置文件提供：
 
 - 运行时真实支持什么，schema 就写什么（避免“提示可写但运行时报错”）
 - 模板只放常用、低歧义控件
-- 对多分支结构（如 `Slot`、`SBorder.Child`）保持约束明确但不过度僵硬
+- 节点与 Slot 使用共享的 `exactlyOneWidget` 约束，确保多控件键始终被拒绝
+- 水平/垂直 Slot 分别使用 `horizontalSlotItem` / `verticalSlotItem`，与运行时元字段白名单一致
 
 ---
 

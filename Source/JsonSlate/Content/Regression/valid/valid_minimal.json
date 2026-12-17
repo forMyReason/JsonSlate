@@ -1,4 +1,5 @@
 {
+  "$schema": "../../JsonSlate.schema.json",
   "Root": {
     "STextBlock": {
       "Text": "JsonSlate regression minimal",

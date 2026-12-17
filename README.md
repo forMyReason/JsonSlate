@@ -155,7 +155,7 @@ JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Un
 - 运行命令（仓库根目录）：
   - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
 
-该脚本会读取当前 `JsonToSlateWidgetConverter.cpp` 的关键字白名单并进行结构校验，适合在改动关键字/字段后做快速回归。
+该脚本与 Schema 生成器共用同一份契约，校验关键字白名单、字段类型、必填项、递归结构及横纵 Slot 规则，适合在改动关键字/字段后做快速回归。
 
 ---
 

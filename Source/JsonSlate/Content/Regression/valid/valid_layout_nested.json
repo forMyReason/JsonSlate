@@ -1,6 +1,9 @@
 {
+  "$schema": "../../JsonSlate.schema.json",
   "TabLabel": "Regression Nested",
   "InitPyCmd": "print('regression init')",
+  "InitTabSize": [800, 600],
+  "_Note": ["Top-level metadata and nested slots"],
   "Root": {
     "SBorder": {
       "Color": [0.1, 0.2, 0.3, 1.0],
@@ -13,6 +16,18 @@
               "STextBlock": {
                 "Text": "Header",
                 "FontSize": 14
+              }
+            },
+            {
+              "AutoHeight": true,
+              "SCheckBox": {
+                "Content": [
+                  {
+                    "STextBlock": {
+                      "Text": "Nested checkbox"
+                    }
+                  }
+                ]
               }
             },
             {

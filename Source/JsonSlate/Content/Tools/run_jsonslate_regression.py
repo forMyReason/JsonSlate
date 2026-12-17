@@ -2,25 +2,18 @@
 """
 Run JsonSlate JSON regression checks without third-party dependencies.
 
-Checks:
-1) All JSON files in Regression/valid must pass.
-2) All JSON files in Regression/invalid must fail.
-
-The validator intentionally mirrors current runtime rules:
-- Widget keys and allowed fields are parsed from GetAllowedWidgetFields in
-  JsonToSlateWidgetConverter.cpp.
-- Slot child widgets follow current slot-branch implementation.
+The generator and this suite share the same in-memory schema. Widget keys and
+allowed fields still originate from GetAllowedWidgetFields in the C++ converter.
 """
 
 from __future__ import annotations
 
 import json
-import re
-import sys
-from collections import OrderedDict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Tuple
+
+from generate_jsonslate_schema import build_schema, parse_widget_fields
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -30,45 +23,6 @@ VALID_DIR = REGRESSION_DIR / "valid"
 INVALID_DIR = REGRESSION_DIR / "invalid"
 CONVERTER_CPP = CONTENT_DIR.parent / "Private" / "JsonToSlateWidgetConverter.cpp"
 
-FIELD_SET_PATTERN = re.compile(
-    r"static\s+const\s+TSet<FString>\s+(\w+)\s*=\s*\{([^}]*)\};",
-    re.S,
-)
-TEXT_LITERAL_PATTERN = re.compile(r'TEXT\("([^"]+)"\)')
-WIDGET_TO_SET_PATTERN = re.compile(
-    r'if\s*\(WidgetType\.Equals\(TEXT\("([^"]+)"\)\)\)\s*return\s*&(\w+);'
-)
-
-
-SLOT_META_KEYS = {
-    "Padding",
-    "AutoWidth",
-    "FillWidth",
-    "AutoHeight",
-    "FillHeight",
-    "HAlign",
-    "VAlign",
-}
-
-# Mirrors current SHorizontalBox/SVerticalBox slot branch list.
-SLOT_ALLOWED_WIDGETS = {
-    "STextBlock",
-    "SButton",
-    "SEditableTextBox",
-    "SComboBox",
-    "SSeparator",
-    "SBorder",
-    "SHorizontalBox",
-    "SVerticalBox",
-    "SImage",
-    "SAssetThumbnail",
-    "SScrollBox",
-    "SListView",
-    "SBox",
-}
-
-TOP_LEVEL_ALLOWED = {"Root", "TabLabel", "InitPyCmd", "InitTabSize", "_Note", "$schema"}
-
 
 @dataclass
 class ValidationResult:
@@ -76,152 +30,107 @@ class ValidationResult:
     errors: List[str]
 
 
-def parse_widget_fields(cpp_text: str) -> "OrderedDict[str, List[str]]":
-    set_fields: Dict[str, List[str]] = {}
-    for set_name, body in FIELD_SET_PATTERN.findall(cpp_text):
-        set_fields[set_name] = TEXT_LITERAL_PATTERN.findall(body)
-
-    ordered: "OrderedDict[str, List[str]]" = OrderedDict()
-    for widget, set_name in WIDGET_TO_SET_PATTERN.findall(cpp_text):
-        fields = set_fields.get(set_name)
-        if fields:
-            ordered[widget] = fields
-    if not ordered:
-        raise RuntimeError("Failed to parse widget fields from converter source.")
-    return ordered
+def resolve_ref(reference: str, root_schema: Dict) -> Dict:
+    if not reference.startswith("#/"):
+        raise ValueError(f"Only local schema references are supported: {reference}")
+    target = root_schema
+    for part in reference[2:].split("/"):
+        target = target[part.replace("~1", "/").replace("~0", "~")]
+    return target
 
 
-def choose_widget_key(obj: Dict, widget_order: List[str]) -> str | None:
-    for w in widget_order:
-        if w in obj:
-            return w
-    return None
+def matches_type(value: object, expected: str) -> bool:
+    if expected == "object":
+        return isinstance(value, dict)
+    if expected == "array":
+        return isinstance(value, list)
+    if expected == "string":
+        return isinstance(value, str)
+    if expected == "boolean":
+        return isinstance(value, bool)
+    if expected == "number":
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    if expected == "null":
+        return value is None
+    raise ValueError(f"Unsupported schema type: {expected}")
 
 
-def validate_slot_item(
-    item: object,
-    widget_order: List[str],
-    widget_fields: Dict[str, List[str]],
-    errors: List[str],
-    path: str,
-) -> None:
-    if not isinstance(item, dict):
-        errors.append(f"{path}: slot item must be object")
-        return
+def validate_node(value: object, schema: Dict, root_schema: Dict, path: str = "$") -> List[str]:
+    """Validate the JSON Schema subset emitted by generate_jsonslate_schema.py."""
+    if "$ref" in schema:
+        return validate_node(value, resolve_ref(schema["$ref"], root_schema), root_schema, path)
 
-    widget_keys = [k for k in item.keys() if k in SLOT_ALLOWED_WIDGETS]
-    unknown_keys = [k for k in item.keys() if k not in SLOT_META_KEYS and k not in SLOT_ALLOWED_WIDGETS]
-    for k in unknown_keys:
-        errors.append(f"{path}: unknown slot key '{k}'")
-
-    if len(widget_keys) == 0:
-        errors.append(f"{path}: slot item must contain one widget key")
-        return
-    if len(widget_keys) > 1:
-        errors.append(f"{path}: slot item has multiple widget keys: {widget_keys}")
-
-    widget = widget_keys[0]
-    body = item.get(widget)
-    validate_widget_body(widget, body, widget_order, widget_fields, errors, f"{path}.{widget}")
-
-
-def validate_widget_wrapper(
-    wrapper: object,
-    widget_order: List[str],
-    widget_fields: Dict[str, List[str]],
-    errors: List[str],
-    path: str,
-) -> None:
-    if not isinstance(wrapper, dict):
-        errors.append(f"{path}: widget wrapper must be object")
-        return
-
-    widget_keys = [k for k in wrapper.keys() if k in widget_fields]
-    if len(widget_keys) == 0:
-        errors.append(f"{path}: unsupported widget keys: {list(wrapper.keys())}")
-        return
-    if len(widget_keys) > 1:
-        errors.append(f"{path}: ambiguous wrapper (multiple widget keys): {widget_keys}")
-
-    chosen = choose_widget_key(wrapper, widget_order)
-    if chosen is None:
-        errors.append(f"{path}: no recognizable widget in wrapper")
-        return
-    validate_widget_body(chosen, wrapper.get(chosen), widget_order, widget_fields, errors, f"{path}.{chosen}")
-
-
-def validate_widget_body(
-    widget: str,
-    body: object,
-    widget_order: List[str],
-    widget_fields: Dict[str, List[str]],
-    errors: List[str],
-    path: str,
-) -> None:
-    if not isinstance(body, dict):
-        errors.append(f"{path}: widget body must be object")
-        return
-
-    allowed_fields = set(widget_fields[widget])
-    for key in body.keys():
-        if key not in allowed_fields:
-            errors.append(f"{path}: unknown field '{key}' for {widget}")
-
-    if "Child" in body:
-        validate_widget_wrapper(body["Child"], widget_order, widget_fields, errors, f"{path}.Child")
-
-    if "Slots" in body:
-        slots = body["Slots"]
-        if not isinstance(slots, list):
-            errors.append(f"{path}.Slots: must be array")
-        else:
-            for i, slot in enumerate(slots):
-                validate_slot_item(slot, widget_order, widget_fields, errors, f"{path}.Slots[{i}]")
-
-    if widget == "SCheckBox" and "Content" in body:
-        content = body["Content"]
-        if not isinstance(content, list):
-            errors.append(f"{path}.Content: must be array")
-        else:
-            for i, item in enumerate(content):
-                if not isinstance(item, dict):
-                    errors.append(f"{path}.Content[{i}]: must be object")
-                    continue
-                keys = list(item.keys())
-                if keys != ["STextBlock"] and sorted(keys) != ["STextBlock"]:
-                    errors.append(f"{path}.Content[{i}]: only STextBlock is supported in current runtime")
-                if "STextBlock" in item:
-                    validate_widget_body(
-                        "STextBlock", item["STextBlock"], widget_order, widget_fields, errors, f"{path}.Content[{i}].STextBlock"
-                    )
-
-
-def validate_document(doc: object, widget_order: List[str], widget_fields: Dict[str, List[str]]) -> ValidationResult:
     errors: List[str] = []
-    if not isinstance(doc, dict):
-        return ValidationResult(False, ["root json must be object"])
 
-    for key in doc.keys():
-        if key not in TOP_LEVEL_ALLOWED:
-            errors.append(f"top-level: unknown key '{key}'")
+    if "allOf" in schema:
+        for branch in schema["allOf"]:
+            errors.extend(validate_node(value, branch, root_schema, path))
 
-    if "Root" not in doc:
-        errors.append("top-level: missing required key 'Root'")
-    else:
-        validate_widget_wrapper(doc["Root"], widget_order, widget_fields, errors, "Root")
+    if "oneOf" in schema:
+        branch_errors = [validate_node(value, branch, root_schema, path) for branch in schema["oneOf"]]
+        matches = sum(not branch for branch in branch_errors)
+        if matches != 1:
+            errors.append(f"{path}: expected exactly one matching schema, matched {matches}")
 
+    if "anyOf" in schema:
+        if all(validate_node(value, branch, root_schema, path) for branch in schema["anyOf"]):
+            errors.append(f"{path}: value does not match any allowed schema")
+
+    if "not" in schema:
+        if not validate_node(value, schema["not"], root_schema, path):
+            errors.append(f"{path}: value matches a disallowed schema")
+
+    expected_type = schema.get("type")
+    if expected_type is not None:
+        expected_types = expected_type if isinstance(expected_type, list) else [expected_type]
+        if not any(matches_type(value, item) for item in expected_types):
+            errors.append(f"{path}: expected type {expected_type}, got {type(value).__name__}")
+            return errors
+
+    if "enum" in schema and value not in schema["enum"]:
+        errors.append(f"{path}: expected one of {schema['enum']}, got {value!r}")
+
+    if isinstance(value, dict):
+        for key in schema.get("required", []):
+            if key not in value:
+                errors.append(f"{path}: missing required key '{key}'")
+
+        properties = schema.get("properties", {})
+        if schema.get("additionalProperties") is False:
+            for key in value:
+                if key not in properties:
+                    errors.append(f"{path}: unknown key '{key}'")
+
+        for key, item in value.items():
+            if key in properties:
+                errors.extend(validate_node(item, properties[key], root_schema, f"{path}.{key}"))
+
+    if isinstance(value, list):
+        if "minItems" in schema and len(value) < schema["minItems"]:
+            errors.append(f"{path}: expected at least {schema['minItems']} items")
+        if "maxItems" in schema and len(value) > schema["maxItems"]:
+            errors.append(f"{path}: expected at most {schema['maxItems']} items")
+        if "items" in schema:
+            for index, item in enumerate(value):
+                errors.extend(validate_node(item, schema["items"], root_schema, f"{path}[{index}]"))
+
+    return errors
+
+
+def validate_document(doc: object, schema: Dict) -> ValidationResult:
+    errors = validate_node(doc, schema, schema)
     return ValidationResult(ok=len(errors) == 0, errors=errors)
 
 
-def run_case(file_path: Path, expect_valid: bool, widget_order: List[str], widget_fields: Dict[str, List[str]]) -> Tuple[bool, str]:
+def run_case(file_path: Path, expect_valid: bool, schema: Dict) -> Tuple[bool, str]:
     try:
-        data = json.loads(file_path.read_text(encoding="utf-8"))
+        data = json.loads(file_path.read_text(encoding="utf-8-sig"))
     except Exception as exc:
         is_ok = not expect_valid
         msg = f"{file_path.name}: parse error ({exc})"
         return is_ok, msg
 
-    result = validate_document(data, widget_order, widget_fields)
+    result = validate_document(data, schema)
     if expect_valid and result.ok:
         return True, f"{file_path.name}: PASS"
     if (not expect_valid) and (not result.ok):
@@ -240,8 +149,7 @@ def main() -> int:
         return 1
 
     cpp_text = CONVERTER_CPP.read_text(encoding="utf-8")
-    widget_fields = parse_widget_fields(cpp_text)
-    widget_order = list(widget_fields.keys())
+    schema = build_schema(parse_widget_fields(cpp_text))
 
     cases: List[Tuple[Path, bool]] = []
     cases.extend((p, True) for p in sorted(VALID_DIR.glob("*.json")))
@@ -253,7 +161,7 @@ def main() -> int:
 
     failed = 0
     for file_path, expect_valid in cases:
-        ok, msg = run_case(file_path, expect_valid, widget_order, widget_fields)
+        ok, msg = run_case(file_path, expect_valid, schema)
         prefix = "[OK]" if ok else "[FAIL]"
         print(f"{prefix} {msg}")
         if not ok:

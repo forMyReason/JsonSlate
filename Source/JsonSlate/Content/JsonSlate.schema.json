@@ -3,24 +3,23 @@
   "$id": "https://jsonslate.local/schema/JsonSlate.schema.json",
   "title": "JsonSlate UI Schema",
   "description": "Auto-generated schema for JsonSlate widget JSON files.",
-  "oneOf": [
-    {
-      "$ref": "#/$defs/templateDocument"
-    },
-    {
-      "$ref": "#/$defs/widgetWrapper"
-    }
-  ],
+  "$ref": "#/$defs/templateDocument",
   "$defs": {
     "templateDocument": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "$schema": {
+          "type": "string"
+        },
         "TabLabel": {
           "type": "string"
         },
         "InitPyCmd": {
           "type": "string"
+        },
+        "InitTabSize": {
+          "$ref": "#/$defs/number2"
         },
         "_Note": {
           "type": "array",
@@ -34,6 +33,1046 @@
       },
       "required": [
         "Root"
+      ]
+    },
+    "exactlyOneWidget": {
+      "oneOf": [
+        {
+          "required": [
+            "SCheckBox"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "STextBlock"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SButton"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SEditableTextBox"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SComboBox"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SSeparator"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SBorder"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SBox"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SHorizontalBox"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SVerticalBox"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SImage"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SAssetThumbnail"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SScrollBox"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SListView"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "SListView"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "SCheckBox"
+                ]
+              },
+              {
+                "required": [
+                  "STextBlock"
+                ]
+              },
+              {
+                "required": [
+                  "SButton"
+                ]
+              },
+              {
+                "required": [
+                  "SEditableTextBox"
+                ]
+              },
+              {
+                "required": [
+                  "SComboBox"
+                ]
+              },
+              {
+                "required": [
+                  "SSeparator"
+                ]
+              },
+              {
+                "required": [
+                  "SBorder"
+                ]
+              },
+              {
+                "required": [
+                  "SBox"
+                ]
+              },
+              {
+                "required": [
+                  "SHorizontalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SVerticalBox"
+                ]
+              },
+              {
+                "required": [
+                  "SImage"
+                ]
+              },
+              {
+                "required": [
+                  "SAssetThumbnail"
+                ]
+              },
+              {
+                "required": [
+                  "SScrollBox"
+                ]
+              }
+            ]
+          }
+        }
       ]
     },
     "widgetWrapper": {
@@ -83,76 +1122,9 @@
           "$ref": "#/$defs/SListView"
         }
       },
-      "oneOf": [
+      "allOf": [
         {
-          "required": [
-            "SCheckBox"
-          ]
-        },
-        {
-          "required": [
-            "STextBlock"
-          ]
-        },
-        {
-          "required": [
-            "SButton"
-          ]
-        },
-        {
-          "required": [
-            "SEditableTextBox"
-          ]
-        },
-        {
-          "required": [
-            "SComboBox"
-          ]
-        },
-        {
-          "required": [
-            "SSeparator"
-          ]
-        },
-        {
-          "required": [
-            "SBorder"
-          ]
-        },
-        {
-          "required": [
-            "SBox"
-          ]
-        },
-        {
-          "required": [
-            "SHorizontalBox"
-          ]
-        },
-        {
-          "required": [
-            "SVerticalBox"
-          ]
-        },
-        {
-          "required": [
-            "SImage"
-          ]
-        },
-        {
-          "required": [
-            "SAssetThumbnail"
-          ]
-        },
-        {
-          "required": [
-            "SScrollBox"
-          ]
-        },
-        {
-          "required": [
-            "SListView"
-          ]
+          "$ref": "#/$defs/exactlyOneWidget"
         }
       ],
       "defaultSnippets": [
@@ -422,7 +1394,7 @@
       "minItems": 2,
       "maxItems": 4
     },
-    "slotItem": {
+    "horizontalSlotItem": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -441,6 +1413,322 @@
               "type": "boolean"
             }
           ]
+        },
+        "HAlign": {
+          "type": "string",
+          "enum": [
+            "Left",
+            "Center",
+            "Right",
+            "Fill"
+          ]
+        },
+        "VAlign": {
+          "type": "string",
+          "enum": [
+            "Top",
+            "Center",
+            "Bottom",
+            "Fill"
+          ]
+        },
+        "SCheckBox": {
+          "$ref": "#/$defs/SCheckBox"
+        },
+        "STextBlock": {
+          "$ref": "#/$defs/STextBlock"
+        },
+        "SButton": {
+          "$ref": "#/$defs/SButton"
+        },
+        "SEditableTextBox": {
+          "$ref": "#/$defs/SEditableTextBox"
+        },
+        "SComboBox": {
+          "$ref": "#/$defs/SComboBox"
+        },
+        "SSeparator": {
+          "$ref": "#/$defs/SSeparator"
+        },
+        "SBorder": {
+          "$ref": "#/$defs/SBorder"
+        },
+        "SBox": {
+          "$ref": "#/$defs/SBox"
+        },
+        "SHorizontalBox": {
+          "$ref": "#/$defs/SHorizontalBox"
+        },
+        "SVerticalBox": {
+          "$ref": "#/$defs/SVerticalBox"
+        },
+        "SImage": {
+          "$ref": "#/$defs/SImage"
+        },
+        "SAssetThumbnail": {
+          "$ref": "#/$defs/SAssetThumbnail"
+        },
+        "SScrollBox": {
+          "$ref": "#/$defs/SScrollBox"
+        },
+        "SListView": {
+          "$ref": "#/$defs/SListView"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/exactlyOneWidget"
+        }
+      ],
+      "defaultSnippets": [
+        {
+          "label": "SCheckBox in slot",
+          "description": "Insert SCheckBox payload inside slot item",
+          "body": {
+            "SCheckBox": {
+              "Padding": 4,
+              "Content": [
+                {
+                  "STextBlock": {
+                    "Text": "启用选项"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "STextBlock in slot",
+          "description": "Insert STextBlock payload inside slot item",
+          "body": {
+            "STextBlock": {
+              "Text": "文本",
+              "FontSize": 12,
+              "FontColor": [
+                0.9,
+                0.9,
+                0.9,
+                1.0
+              ],
+              "HAlign": "Left",
+              "VAlign": "Center"
+            }
+          }
+        },
+        {
+          "label": "SButton in slot",
+          "description": "Insert SButton payload inside slot item",
+          "body": {
+            "SButton": {
+              "Text": "按钮",
+              "FontSize": 14,
+              "FontStyle": "Automation.ReportHeader",
+              "FontColor": [
+                0.95,
+                0.95,
+                0.95,
+                1.0
+              ],
+              "HAlign": "Center",
+              "VAlign": "Center",
+              "ButtonColor": [
+                0.2,
+                0.52,
+                0.34,
+                1.0
+              ],
+              "Padding": [
+                12,
+                8
+              ],
+              "OnClick": "button_click_sample.py"
+            }
+          }
+        },
+        {
+          "label": "SEditableTextBox in slot",
+          "description": "Insert SEditableTextBox payload inside slot item",
+          "body": {
+            "SEditableTextBox": {
+              "Text": "",
+              "HintText": "请输入",
+              "IsReadOnly": false,
+              "WidthOverride": 200,
+              "HeightOverride": 28
+            }
+          }
+        },
+        {
+          "label": "SComboBox in slot",
+          "description": "Insert SComboBox payload inside slot item",
+          "body": {
+            "SComboBox": {
+              "Items": [
+                "选项A",
+                "选项B"
+              ],
+              "SelectedIndex": 0,
+              "WidthOverride": 220,
+              "HeightOverride": 28
+            }
+          }
+        },
+        {
+          "label": "SSeparator in slot",
+          "description": "Insert SSeparator payload inside slot item",
+          "body": {
+            "SSeparator": {
+              "Orientation": "Horizontal",
+              "Thickness": 1,
+              "Color": [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ],
+              "Padding": [
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "label": "SBox in slot",
+          "description": "Insert SBox payload inside slot item",
+          "body": {
+            "SBox": {
+              "WidthOverride": 260,
+              "HeightOverride": 80,
+              "Padding": 8,
+              "HAlign": "Fill",
+              "VAlign": "Fill",
+              "Child": {
+                "STextBlock": {
+                  "Text": "SBox.Child",
+                  "FontSize": 12
+                }
+              }
+            }
+          }
+        },
+        {
+          "label": "SHorizontalBox in slot",
+          "description": "Insert SHorizontalBox payload inside slot item",
+          "body": {
+            "SHorizontalBox": {
+              "Slots": [
+                {
+                  "AutoWidth": true,
+                  "SButton": {
+                    "Text": "左侧"
+                  }
+                },
+                {
+                  "FillWidth": 1,
+                  "STextBlock": {
+                    "Text": "右侧内容"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "SVerticalBox in slot",
+          "description": "Insert SVerticalBox payload inside slot item",
+          "body": {
+            "SVerticalBox": {
+              "Slots": [
+                {
+                  "AutoHeight": true,
+                  "STextBlock": {
+                    "Text": "第一行"
+                  }
+                },
+                {
+                  "AutoHeight": true,
+                  "SButton": {
+                    "Text": "第二行按钮"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "SImage in slot",
+          "description": "Insert SImage payload inside slot item",
+          "body": {
+            "SImage": {
+              "Texture": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture",
+              "DesiredSize": [
+                64,
+                64
+              ],
+              "Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        {
+          "label": "SAssetThumbnail in slot",
+          "description": "Insert SAssetThumbnail payload inside slot item",
+          "body": {
+            "SAssetThumbnail": {
+              "ObjectPath": "/Game/YourAsset.YourAsset",
+              "Width": 200,
+              "Height": 112
+            }
+          }
+        },
+        {
+          "label": "SScrollBox in slot",
+          "description": "Insert SScrollBox payload inside slot item",
+          "body": {
+            "SScrollBox": {
+              "Orientation": "Vertical",
+              "Child": {
+                "SVerticalBox": {
+                  "Slots": [
+                    {
+                      "AutoHeight": true,
+                      "STextBlock": {
+                        "Text": "Scroll item 1"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "label": "SListView in slot",
+          "description": "Insert SListView payload inside slot item",
+          "body": {
+            "SListView": {
+              "Items": [
+                "Item A",
+                "Item B",
+                "Item C"
+              ],
+              "ItemHeight": 22
+            }
+          }
+        }
+      ]
+    },
+    "verticalSlotItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Padding": {
+          "$ref": "#/$defs/number2"
         },
         "AutoHeight": {
           "type": "boolean"
@@ -516,76 +1804,9 @@
           "$ref": "#/$defs/SListView"
         }
       },
-      "anyOf": [
+      "allOf": [
         {
-          "required": [
-            "SCheckBox"
-          ]
-        },
-        {
-          "required": [
-            "STextBlock"
-          ]
-        },
-        {
-          "required": [
-            "SButton"
-          ]
-        },
-        {
-          "required": [
-            "SEditableTextBox"
-          ]
-        },
-        {
-          "required": [
-            "SComboBox"
-          ]
-        },
-        {
-          "required": [
-            "SSeparator"
-          ]
-        },
-        {
-          "required": [
-            "SBorder"
-          ]
-        },
-        {
-          "required": [
-            "SBox"
-          ]
-        },
-        {
-          "required": [
-            "SHorizontalBox"
-          ]
-        },
-        {
-          "required": [
-            "SVerticalBox"
-          ]
-        },
-        {
-          "required": [
-            "SImage"
-          ]
-        },
-        {
-          "required": [
-            "SAssetThumbnail"
-          ]
-        },
-        {
-          "required": [
-            "SScrollBox"
-          ]
-        },
-        {
-          "required": [
-            "SListView"
-          ]
+          "$ref": "#/$defs/exactlyOneWidget"
         }
       ],
       "defaultSnippets": [
@@ -1208,7 +2429,7 @@
         "Slots": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/slotItem"
+            "$ref": "#/$defs/horizontalSlotItem"
           }
         }
       },
@@ -1245,7 +2466,7 @@
         "Slots": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/slotItem"
+            "$ref": "#/$defs/verticalSlotItem"
           }
         }
       },

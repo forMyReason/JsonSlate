@@ -1,0 +1,17 @@
+{
+  "Root": {
+    "SHorizontalBox": {
+      "Slots": [
+        {
+          "STextBlock": {
+            "Text": "Only one widget key is allowed"
+          },
+          "SButton": {
+            "Text": "Ambiguous",
+            "FontSize": "invalid even when another payload is invalid"
+          }
+        }
+      ]
+    }
+  }
+}

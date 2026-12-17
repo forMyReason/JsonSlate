@@ -17,11 +17,11 @@ python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py
 
 ## 当前校验覆盖
 
-- 顶层键约束（`Root` 必填）
-- 控件关键字识别（与 `GetAllowedWidgetFields` 解析结果一致）
-- 控件字段白名单
-- `Child` 递归结构
-- `Slots` 必须是数组、槽位对象结构
+- 顶层元字段与 `Root` 必填约束
+- 控件关键字、字段白名单与字段类型（与 Schema 生成器共用契约）
+- 每个节点及 Slot 必须且只能包含一个控件键
+- `Child` 递归结构与嵌套字段白名单
+- `Slots` 类型、必填约束及水平/垂直 Slot 元字段隔离
 - `SCheckBox.Content` 当前实现约束
 
-> 说明：该脚本是轻量回归校验，不依赖第三方库；主要覆盖当前运行时关键路径，适合作为本地快速检查与 CI 前置检查。
+> 说明：该脚本直接调用 `generate_jsonslate_schema.py` 构建同一份内存 Schema，再用内置的 JSON Schema 子集校验器执行回归，不依赖第三方库，适合作为本地快速检查与 CI 前置检查。

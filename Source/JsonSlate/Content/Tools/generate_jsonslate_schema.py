@@ -235,7 +235,8 @@ def field_schema(widget: str, field: str) -> Dict:
         return ref("widgetWrapper")
 
     if field == "Slots":
-        return {"type": "array", "items": ref("slotItem")}
+        slot_def = "horizontalSlotItem" if widget == "SHorizontalBox" else "verticalSlotItem"
+        return {"type": "array", "items": ref(slot_def)}
 
     if field == "Content":
         if widget == "SCheckBox":
@@ -254,13 +255,26 @@ def field_schema(widget: str, field: str) -> Dict:
     return {"anyOf": [{"type": "string"}, {"type": "number"}, {"type": "boolean"}, {"type": "array"}, {"type": "object"}]}
 
 
+def exactly_one_required(keys: List[str]) -> Dict:
+    """Require exactly one key even when another widget payload is invalid."""
+    return {
+        "oneOf": [
+            {
+                "required": [key],
+                "not": {"anyOf": [{"required": [other]} for other in keys if other != key]},
+            }
+            for key in keys
+        ]
+    }
+
+
 def build_widget_wrapper(widgets: List[str]) -> Dict:
     properties = OrderedDict((w, ref(w)) for w in widgets)
     schema: Dict = {
         "type": "object",
         "additionalProperties": False,
         "properties": properties,
-        "oneOf": [{"required": [w]} for w in widgets],
+        "allOf": [ref("exactlyOneWidget")],
     }
 
     snippets = []
@@ -281,13 +295,15 @@ def build_widget_wrapper(widgets: List[str]) -> Dict:
     return schema
 
 
-def build_slot_item(widgets: List[str]) -> Dict:
+def build_slot_item(widgets: List[str], orientation: str) -> Dict:
     properties = OrderedDict()
     properties["Padding"] = ref("number2")
-    properties["AutoWidth"] = {"type": "boolean"}
-    properties["FillWidth"] = {"oneOf": [{"type": "number"}, {"type": "boolean"}]}
-    properties["AutoHeight"] = {"type": "boolean"}
-    properties["FillHeight"] = {"oneOf": [{"type": "number"}, {"type": "boolean"}]}
+    if orientation == "Horizontal":
+        properties["AutoWidth"] = {"type": "boolean"}
+        properties["FillWidth"] = {"oneOf": [{"type": "number"}, {"type": "boolean"}]}
+    else:
+        properties["AutoHeight"] = {"type": "boolean"}
+        properties["FillHeight"] = {"oneOf": [{"type": "number"}, {"type": "boolean"}]}
     properties["HAlign"] = {"type": "string", "enum": ALIGN_ENUM_H}
     properties["VAlign"] = {"type": "string", "enum": ALIGN_ENUM_V}
     for w in widgets:
@@ -297,7 +313,7 @@ def build_slot_item(widgets: List[str]) -> Dict:
         "type": "object",
         "additionalProperties": False,
         "properties": properties,
-        "anyOf": [{"required": [w]} for w in widgets],
+        "allOf": [ref("exactlyOneWidget")],
     }
 
     # Slot 内不提供“整段 Slot 模板”，只提供控件键对应的最小骨架
@@ -366,19 +382,23 @@ def build_schema(widget_fields: "OrderedDict[str, List[str]]") -> Dict:
         "type": "object",
         "additionalProperties": False,
         "properties": {
+            "$schema": {"type": "string"},
             "TabLabel": {"type": "string"},
             "InitPyCmd": {"type": "string"},
+            "InitTabSize": ref("number2"),
             "_Note": {"type": "array", "items": {"type": "string"}},
             "Root": ref("widgetWrapper"),
         },
         "required": ["Root"],
     }
 
+    defs["exactlyOneWidget"] = exactly_one_required(widgets)
     defs["widgetWrapper"] = build_widget_wrapper(widgets)
     defs["number2"] = {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
     defs["number3or4"] = {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 4}
     defs["paddingArray"] = {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 4}
-    defs["slotItem"] = build_slot_item(widgets)
+    defs["horizontalSlotItem"] = build_slot_item(widgets, "Horizontal")
+    defs["verticalSlotItem"] = build_slot_item(widgets, "Vertical")
 
     for widget, node in build_widget_definitions(widget_fields).items():
         defs[widget] = node
@@ -388,7 +408,7 @@ def build_schema(widget_fields: "OrderedDict[str, List[str]]") -> Dict:
         "$id": "https://jsonslate.local/schema/JsonSlate.schema.json",
         "title": "JsonSlate UI Schema",
         "description": "Auto-generated schema for JsonSlate widget JSON files.",
-        "oneOf": [ref("templateDocument"), ref("widgetWrapper")],
+        **ref("templateDocument"),
         "$defs": defs,
     }
 
