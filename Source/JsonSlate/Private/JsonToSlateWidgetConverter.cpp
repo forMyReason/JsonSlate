@@ -358,6 +358,103 @@ namespace JsonSlateUI
 		return FString::Printf(TEXT("Unsupported widget type. Keys: %s"), *FString::Join(Keys, TEXT(", ")));
 	}
 
+	using FCreateWidgetFunction = TSharedRef<SWidget>(*)(const TSharedPtr<FJsonObject>&);
+
+	struct FWidgetFactoryEntry
+	{
+		const TCHAR* WidgetType;
+		FCreateWidgetFunction CreateWidget;
+	};
+
+	static const TArray<FWidgetFactoryEntry>& GetWidgetFactories()
+	{
+		static const TArray<FWidgetFactoryEntry> Factories = {
+			{ TEXT("SCheckBox"), &FJsonToSlateWidgetConverter::CreateSCheckBoxFromJson },
+			{ TEXT("STextBlock"), &FJsonToSlateWidgetConverter::CreateSTextBlockFromJson },
+			{ TEXT("SButton"), &FJsonToSlateWidgetConverter::CreateSButtonFromJson },
+			{ TEXT("SEditableTextBox"), &FJsonToSlateWidgetConverter::CreateSEditableTextBoxFromJson },
+			{ TEXT("SComboBox"), &FJsonToSlateWidgetConverter::CreateSComboBoxFromJson },
+			{ TEXT("SSeparator"), &FJsonToSlateWidgetConverter::CreateSSeparatorFromJson },
+			{ TEXT("SBorder"), &FJsonToSlateWidgetConverter::CreateSBorderFromJson },
+			{ TEXT("SBox"), &FJsonToSlateWidgetConverter::CreateSBoxFromJson },
+			{ TEXT("SHorizontalBox"), &FJsonToSlateWidgetConverter::CreateSHorizontalBoxFromJson },
+			{ TEXT("SVerticalBox"), &FJsonToSlateWidgetConverter::CreateSVerticalBoxFromJson },
+			{ TEXT("SImage"), &FJsonToSlateWidgetConverter::CreateSImageFromJson },
+			{ TEXT("SAssetThumbnail"), &FJsonToSlateWidgetConverter::CreateSAssetThumbnailFromJson },
+			{ TEXT("SScrollBox"), &FJsonToSlateWidgetConverter::CreateSScrollBoxFromJson },
+			{ TEXT("SListView"), &FJsonToSlateWidgetConverter::CreateSListViewFromJson }
+		};
+		return Factories;
+	}
+
+	static const TSet<FString> HorizontalSlotFields = {
+		TEXT("Padding"), TEXT("AutoWidth"), TEXT("FillWidth"), TEXT("HAlign"), TEXT("VAlign")
+	};
+	static const TSet<FString> VerticalSlotFields = {
+		TEXT("Padding"), TEXT("AutoHeight"), TEXT("FillHeight"), TEXT("HAlign"), TEXT("VAlign")
+	};
+
+	static TSharedRef<SWidget> CreateWidgetFromJsonInternal(
+		const TSharedPtr<FJsonObject>& JsonObject,
+		const TSet<FString>* AdditionalNodeFields)
+	{
+		if (!JsonObject.IsValid())
+		{
+			return MakeValidationErrorWidget(TEXT("Invalid json object"));
+		}
+
+		const TArray<FWidgetFactoryEntry>& Factories = GetWidgetFactories();
+		const FWidgetFactoryEntry* MatchedFactory = nullptr;
+		TArray<FString> WidgetKeys;
+		for (const FWidgetFactoryEntry& Factory : Factories)
+		{
+			if (JsonObject->HasField(Factory.WidgetType))
+			{
+				WidgetKeys.Add(Factory.WidgetType);
+				MatchedFactory = &Factory;
+			}
+		}
+
+		if (WidgetKeys.Num() != 1)
+		{
+			const FString Message = WidgetKeys.IsEmpty()
+				? BuildUnsupportedWidgetTypeMessage(JsonObject)
+				: FString::Printf(TEXT("Expected exactly one widget type. Keys: %s"), *FString::Join(WidgetKeys, TEXT(", ")));
+			return MakeValidationErrorWidget(Message);
+		}
+
+		TArray<FString> UnknownNodeKeys;
+		for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : JsonObject->Values)
+		{
+			if (Pair.Key != MatchedFactory->WidgetType
+				&& (!AdditionalNodeFields || !AdditionalNodeFields->Contains(Pair.Key)))
+			{
+				UnknownNodeKeys.Add(Pair.Key);
+			}
+		}
+		if (!UnknownNodeKeys.IsEmpty())
+		{
+			UnknownNodeKeys.Sort();
+			return MakeValidationErrorWidget(FString::Printf(
+				TEXT("Unsupported widget node keys: %s"), *FString::Join(UnknownNodeKeys, TEXT(", "))));
+		}
+
+		const TSharedPtr<FJsonValue> WidgetValue = JsonObject->TryGetField(MatchedFactory->WidgetType);
+		if (!WidgetValue.IsValid() || WidgetValue->Type != EJson::Object)
+		{
+			return MakeValidationErrorWidget(FString::Printf(
+				TEXT("%s must be a JSON object"), MatchedFactory->WidgetType));
+		}
+
+		const TSharedPtr<FJsonObject> WidgetJson = WidgetValue->AsObject();
+		FString Message;
+		if (TryBuildUnknownFieldMessage(MatchedFactory->WidgetType, WidgetJson, Message))
+		{
+			return MakeValidationErrorWidget(Message);
+		}
+		return MatchedFactory->CreateWidget(WidgetJson);
+	}
+
 	static FLinearColor LinearColorFromJsonArray(const TArray<TSharedPtr<FJsonValue>>* ColorArray)
 	{
 		if (!ColorArray || ColorArray->Num() < 3)
@@ -471,154 +568,7 @@ bool FJsonToSlateWidgetConverter::ExecPythonSpecification(const FString& SpecIn)
 
 TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateWidgetFromJson(const TSharedPtr<FJsonObject>& JsonObject)
 {
-	if (!JsonObject.IsValid())
-	{
-		return SNew(STextBlock).Text(FText::FromString(TEXT("Invalid Json")));
-	}
-
-	if (JsonObject->HasField(TEXT("SCheckBox")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SCheckBox"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SCheckBox"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSCheckBoxFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("STextBlock")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("STextBlock"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("STextBlock"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSTextBlockFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SButton")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SButton"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SButton"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSButtonFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SEditableTextBox")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SEditableTextBox"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SEditableTextBox"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSEditableTextBoxFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SComboBox")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SComboBox"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SComboBox"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSComboBoxFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SSeparator")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SSeparator"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SSeparator"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSSeparatorFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SBorder")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SBorder"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SBorder"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSBorderFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SBox")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SBox"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SBox"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSBoxFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SHorizontalBox")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SHorizontalBox"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SHorizontalBox"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSHorizontalBoxFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SVerticalBox")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SVerticalBox"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SVerticalBox"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSVerticalBoxFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SImage")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SImage"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SImage"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSImageFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SAssetThumbnail")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SAssetThumbnail"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SAssetThumbnail"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSAssetThumbnailFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SScrollBox")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SScrollBox"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SScrollBox"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSScrollBoxFromJson(WidgetJson);
-	}
-	if (JsonObject->HasField(TEXT("SListView")))
-	{
-		const TSharedPtr<FJsonObject> WidgetJson = JsonObject->GetObjectField(TEXT("SListView"));
-		FString Message;
-		if (JsonSlateUI::TryBuildUnknownFieldMessage(TEXT("SListView"), WidgetJson, Message))
-		{
-			return JsonSlateUI::MakeValidationErrorWidget(Message);
-		}
-		return CreateSListViewFromJson(WidgetJson);
-	}
-
-	const FString UnsupportedMessage = JsonSlateUI::BuildUnsupportedWidgetTypeMessage(JsonObject);
-	return JsonSlateUI::MakeValidationErrorWidget(UnsupportedMessage);
+	return JsonSlateUI::CreateWidgetFromJsonInternal(JsonObject, nullptr);
 }
 
 TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSCheckBoxFromJson(const TSharedPtr<FJsonObject>& CheckBoxJson)
@@ -642,7 +592,7 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSCheckBoxFromJson(const T
 					VerticalBox->AddSlot()
 					.AutoHeight()
 					[
-						CreateSTextBlockFromJson(ItemObject->GetObjectField(TEXT("STextBlock")))
+						CreateWidgetFromJson(ItemObject)
 					];
 				}
 			}
@@ -746,64 +696,9 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSHorizontalBoxFromJson(co
 			}
 		}
 
-		TSharedPtr<SWidget> SlotWidget;
-		if (ItemObject->HasField(TEXT("STextBlock")))
-		{
-			SlotWidget = CreateSTextBlockFromJson(ItemObject->GetObjectField(TEXT("STextBlock")));
-		}
-		else if (ItemObject->HasField(TEXT("SButton")))
-		{
-			SlotWidget = CreateSButtonFromJson(ItemObject->GetObjectField(TEXT("SButton")));
-		}
-		else if (ItemObject->HasField(TEXT("SEditableTextBox")))
-		{
-			SlotWidget = CreateSEditableTextBoxFromJson(ItemObject->GetObjectField(TEXT("SEditableTextBox")));
-		}
-		else if (ItemObject->HasField(TEXT("SComboBox")))
-		{
-			SlotWidget = CreateSComboBoxFromJson(ItemObject->GetObjectField(TEXT("SComboBox")));
-		}
-		else if (ItemObject->HasField(TEXT("SSeparator")))
-		{
-			SlotWidget = CreateSSeparatorFromJson(ItemObject->GetObjectField(TEXT("SSeparator")));
-		}
-		else if (ItemObject->HasField(TEXT("SBorder")))
-		{
-			SlotWidget = CreateSBorderFromJson(ItemObject->GetObjectField(TEXT("SBorder")));
-		}
-		else if (ItemObject->HasField(TEXT("SHorizontalBox")))
-		{
-			SlotWidget = CreateSHorizontalBoxFromJson(ItemObject->GetObjectField(TEXT("SHorizontalBox")));
-		}
-		else if (ItemObject->HasField(TEXT("SVerticalBox")))
-		{
-			SlotWidget = CreateSVerticalBoxFromJson(ItemObject->GetObjectField(TEXT("SVerticalBox")));
-		}
-		else if (ItemObject->HasField(TEXT("SImage")))
-		{
-			SlotWidget = CreateSImageFromJson(ItemObject->GetObjectField(TEXT("SImage")));
-		}
-		else if (ItemObject->HasField(TEXT("SAssetThumbnail")))
-		{
-			SlotWidget = CreateSAssetThumbnailFromJson(ItemObject->GetObjectField(TEXT("SAssetThumbnail")));
-		}
-		else if (ItemObject->HasField(TEXT("SScrollBox")))
-		{
-			SlotWidget = CreateSScrollBoxFromJson(ItemObject->GetObjectField(TEXT("SScrollBox")));
-		}
-		else if (ItemObject->HasField(TEXT("SListView")))
-		{
-			SlotWidget = CreateSListViewFromJson(ItemObject->GetObjectField(TEXT("SListView")));
-		}
-		else if (ItemObject->HasField(TEXT("SBox")))
-		{
-			SlotWidget = CreateSBoxFromJson(ItemObject->GetObjectField(TEXT("SBox")));
-		}
-
-		if (SlotWidget.IsValid())
-		{
-			Slot[SlotWidget.ToSharedRef()];
-		}
+		Slot[
+			JsonSlateUI::CreateWidgetFromJsonInternal(ItemObject, &JsonSlateUI::HorizontalSlotFields)
+		];
 	}
 	return HorizontalBox;
 }
@@ -893,64 +788,9 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSVerticalBoxFromJson(cons
 			}
 		}
 
-		TSharedPtr<SWidget> SlotWidget;
-		if (ItemObject->HasField(TEXT("STextBlock")))
-		{
-			SlotWidget = CreateSTextBlockFromJson(ItemObject->GetObjectField(TEXT("STextBlock")));
-		}
-		else if (ItemObject->HasField(TEXT("SButton")))
-		{
-			SlotWidget = CreateSButtonFromJson(ItemObject->GetObjectField(TEXT("SButton")));
-		}
-		else if (ItemObject->HasField(TEXT("SEditableTextBox")))
-		{
-			SlotWidget = CreateSEditableTextBoxFromJson(ItemObject->GetObjectField(TEXT("SEditableTextBox")));
-		}
-		else if (ItemObject->HasField(TEXT("SComboBox")))
-		{
-			SlotWidget = CreateSComboBoxFromJson(ItemObject->GetObjectField(TEXT("SComboBox")));
-		}
-		else if (ItemObject->HasField(TEXT("SSeparator")))
-		{
-			SlotWidget = CreateSSeparatorFromJson(ItemObject->GetObjectField(TEXT("SSeparator")));
-		}
-		else if (ItemObject->HasField(TEXT("SBorder")))
-		{
-			SlotWidget = CreateSBorderFromJson(ItemObject->GetObjectField(TEXT("SBorder")));
-		}
-		else if (ItemObject->HasField(TEXT("SHorizontalBox")))
-		{
-			SlotWidget = CreateSHorizontalBoxFromJson(ItemObject->GetObjectField(TEXT("SHorizontalBox")));
-		}
-		else if (ItemObject->HasField(TEXT("SVerticalBox")))
-		{
-			SlotWidget = CreateSVerticalBoxFromJson(ItemObject->GetObjectField(TEXT("SVerticalBox")));
-		}
-		else if (ItemObject->HasField(TEXT("SImage")))
-		{
-			SlotWidget = CreateSImageFromJson(ItemObject->GetObjectField(TEXT("SImage")));
-		}
-		else if (ItemObject->HasField(TEXT("SAssetThumbnail")))
-		{
-			SlotWidget = CreateSAssetThumbnailFromJson(ItemObject->GetObjectField(TEXT("SAssetThumbnail")));
-		}
-		else if (ItemObject->HasField(TEXT("SScrollBox")))
-		{
-			SlotWidget = CreateSScrollBoxFromJson(ItemObject->GetObjectField(TEXT("SScrollBox")));
-		}
-		else if (ItemObject->HasField(TEXT("SListView")))
-		{
-			SlotWidget = CreateSListViewFromJson(ItemObject->GetObjectField(TEXT("SListView")));
-		}
-		else if (ItemObject->HasField(TEXT("SBox")))
-		{
-			SlotWidget = CreateSBoxFromJson(ItemObject->GetObjectField(TEXT("SBox")));
-		}
-
-		if (SlotWidget.IsValid())
-		{
-			Slot[SlotWidget.ToSharedRef()];
-		}
+		Slot[
+			JsonSlateUI::CreateWidgetFromJsonInternal(ItemObject, &JsonSlateUI::VerticalSlotFields)
+		];
 	}
 	return VerticalBox;
 }
