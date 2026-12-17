@@ -46,8 +46,6 @@ public class JsonSlate : ModuleRules
 				"SlateCore",
 				"Json",
 				"JsonUtilities",
-				"PythonScriptPlugin",
-				"Python3",
 				"EditorStyle",
 				"AssetRegistry"
 				// ... add private dependencies that you statically link with here ...	
@@ -55,11 +53,14 @@ public class JsonSlate : ModuleRules
 			);
 		
 		
-		DynamicallyLoadedModuleNames.AddRange(
-			new string[]
-			{
-				// ... add any modules that your module loads dynamically here ...
-			}
-			);
+		// 默认不引用 Python 模块，纯 JSON → Slate 不依赖 Python 插件。
+		// 需要脚本联动时改为 true，并在项目中启用 Python Editor Script Plugin。
+		const bool bEnablePythonSupport = false;
+		PrivateDefinitions.Add("WITH_JSONSLATE_PYTHON=" + (bEnablePythonSupport ? "1" : "0"));
+		if (bEnablePythonSupport)
+		{
+			PrivateDependencyModuleNames.Add("PythonScriptPlugin");
+			DynamicallyLoadedModuleNames.Add("PythonScriptPlugin");
+		}
 	}
 }

@@ -18,8 +18,8 @@ public:
 	static FString GetPythonScriptsDirectory();
 
 	/**
-	 * 执行 Python：若以 .py 结尾则从 GetPythonScriptsDirectory() 加载文件内容再执行，否则将整段字符串当作 Python 源码执行
-	 * 需启用 Python 插件；失败时写日志
+	 * 执行 Python：若以 .py 结尾则从 GetPythonScriptsDirectory() 加载文件内容再执行，否则将整段字符串当作 Python 源码执行。
+	 * 需在 Build.cs 启用 Python 支持，并在项目 DefaultGame.ini 中显式设置 [JsonSlate] bAllowPythonExecution=True；失败时写日志。
 	 */
 	static bool ExecPythonSpecification(const FString& Spec);
 

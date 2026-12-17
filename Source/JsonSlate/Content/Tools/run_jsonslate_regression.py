@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Run JsonSlate JSON regression checks without third-party dependencies.
+Run JsonSlate JSON and source-contract checks without third-party dependencies.
 
 The generator and this suite share the same in-memory schema. Widget keys and
 allowed fields still originate from GetAllowedWidgetFields in the C++ converter.
@@ -22,6 +22,8 @@ REGRESSION_DIR = CONTENT_DIR / "Regression"
 VALID_DIR = REGRESSION_DIR / "valid"
 INVALID_DIR = REGRESSION_DIR / "invalid"
 CONVERTER_CPP = CONTENT_DIR.parent / "Private" / "JsonToSlateWidgetConverter.cpp"
+BUILD_CS = CONTENT_DIR.parent / "JsonSlate.Build.cs"
+PLUGIN_DESCRIPTOR = CONTENT_DIR.parent.parent.parent / "JsonSlate.uplugin"
 
 
 @dataclass
@@ -140,6 +142,40 @@ def run_case(file_path: Path, expect_valid: bool, schema: Dict) -> Tuple[bool, s
     return False, f"{file_path.name}: FAIL -> {detail}"
 
 
+def check_python_safety_contract(cpp_text: str) -> List[str]:
+    """Keep the default build Python-free and require project-level execution consent."""
+    errors: List[str] = []
+    build_text = BUILD_CS.read_text(encoding="utf-8")
+    descriptor = json.loads(PLUGIN_DESCRIPTOR.read_text(encoding="utf-8-sig"))
+
+    required_snippets = {
+        "Python support must be opt-in": "const bool bEnablePythonSupport = false;",
+        "Python module must be dynamically staged": 'DynamicallyLoadedModuleNames.Add("PythonScriptPlugin")',
+    }
+    for message, snippet in required_snippets.items():
+        if snippet not in build_text:
+            errors.append(message)
+
+    if "PythonScriptPlugin/Private/" in cpp_text or "FPythonScriptPlugin" in cpp_text:
+        errors.append("Use the public IPythonScriptPlugin interface instead of private Python internals")
+    for snippet in (
+        '#include "IPythonScriptPlugin.h"',
+        'GConfig->GetBool(TEXT("JsonSlate"), TEXT("bAllowPythonExecution")',
+        "#if !WITH_JSONSLATE_PYTHON",
+        "FPaths::IsUnderDirectory(FullPath, ScriptsDirectory)",
+    ):
+        if snippet not in cpp_text:
+            errors.append(f"Missing Python safety guard: {snippet}")
+
+    python_references = [
+        item for item in descriptor.get("Plugins", []) if item.get("Name") == "PythonScriptPlugin"
+    ]
+    if python_references != [{"Name": "PythonScriptPlugin", "Enabled": False, "Optional": True}]:
+        errors.append("PythonScriptPlugin must remain an optional, disabled plugin reference")
+
+    return errors
+
+
 def main() -> int:
     if not CONVERTER_CPP.exists():
         print(f"[FAIL] Converter source not found: {CONVERTER_CPP}")
@@ -167,7 +203,15 @@ def main() -> int:
         if not ok:
             failed += 1
 
-    print(f"[INFO] Total: {len(cases)}, Failed: {failed}")
+    safety_errors = check_python_safety_contract(cpp_text)
+    if safety_errors:
+        failed += 1
+        for error in safety_errors:
+            print(f"[FAIL] Python safety contract: {error}")
+    else:
+        print("[OK] Python optional dependency and execution guard: PASS")
+
+    print(f"[INFO] Total: {len(cases) + 1}, Failed: {failed}")
     return 1 if failed else 0
 
 

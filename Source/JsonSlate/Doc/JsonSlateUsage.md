@@ -27,7 +27,7 @@
 2. **读文件**：从 `FJsonSlateModule::JsonFilePath` 读取 JSON 文本（默认见 `JsonSlate.h`：`Content/PythonBridgeDemo.json`；可按需改为 `Content/` 下其它 JSON 或 `Example/MiniExample.json` 等）。
 3. **反序列化**：`FJsonSerializer::Deserialize` → 根对象 `FJsonObject`。
 4. **构建界面**：若存在 `Root`，取其对象，调用 `CreateWidgetFromJson(Root)` 递归生成 `SWidget` 树。
-5. **InitPyCmd（可选）**：若根 JSON 含 `InitPyCmd`，在**首次打开面板并成功生成界面后**调用 `ExecPythonSpecification`（规则见 §3）。
+5. **InitPyCmd（可选）**：若根 JSON 含 `InitPyCmd`，在**首次打开面板并成功生成界面后**调用 `ExecPythonSpecification`（规则见 §2）。
 6. **Tab 标题**：若存在 `TabLabel`，由 `InitWidgetProperty` 设置 Dock Tab 标题。
 7. **热重载**：`DirectoryWatcher` 监听 **`FPaths::GetPath(JsonFilePath)`**（即 JSON 文件**所在目录**，不是整个插件根目录）。当**当前加载的 JSON 文件名**与磁盘上被修改的文件一致时，合并同帧通知并在下一帧刷新 Tab 内容、重新应用 `TabLabel`；**不会重复执行 `InitPyCmd`**。默认指向 `Content/PythonBridgeDemo.json` 时，监视的是 **`Content/`**；若将 `JsonFilePath` 改为 `Example/MiniExample.json`，监视目录会变为 **`Example/`**。
 
@@ -40,7 +40,7 @@
 
 ### 1.2 与 Python 无关时
 
-仅描述 `Root` 下控件树、**不写** `InitPyCmd`、且所有 `SButton` **不写** `OnClick` 时，**不需要**执行任何 Python，也**不要求**编辑器启用 Python 插件——界面仍可由 JSON 单独驱动。
+默认构建不包含 Python 依赖，仅描述 `Root` 下控件树即可由 JSON 单独驱动界面。即使 JSON 写了 `InitPyCmd` 或 `OnClick`，未显式完成 §2.5 的构建、插件和项目配置三步授权时也只会拒绝执行并记录日志，不影响界面生成。
 
 ### 1.3 JSON Schema 与 IDE 提示
 
@@ -83,12 +83,14 @@ IDE 体验差异：
 ### 2.2 `ExecPythonSpecification` 规则
 
 1. 对字符串 **Trim**；若为空，**不执行**并返回失败。
-2. 若 **Python 脚本插件不可用**（`FPythonScriptPlugin::Get()` 为空），记录错误日志，**不执行**。
-3. **若以 `.py` 结尾**（大小写按实现中 `ToLower` 后判断）：  
-   - 将字符串视为**相对于 `PythonScripts/` 目录的文件名**（如 `init_sample.py`）。  
-   - 完整路径 = `GetPythonScriptsDirectory()` + 该文件名；文件须存在且可读，读入全文后作为 **Python 源码**执行。  
+2. 读取项目 `DefaultGame.ini` 的 `[JsonSlate] bAllowPythonExecution`；缺省为 `False`，未显式设为 `True` 时记录日志并拒绝执行。JSON 自身不能开启此开关。
+3. 若当前构建的 `bEnablePythonSupport=false`，记录错误日志并拒绝执行；默认即为此模式。
+4. 若 **Python 脚本插件不可用**（公开接口 `IPythonScriptPlugin::Get()` 为空），记录错误日志，**不执行**。
+5. **若以 `.py` 结尾**（大小写按实现中 `ToLower` 后判断）：
+   - 将字符串视为**相对于 `PythonScripts/` 目录的文件名**（如 `init_sample.py`，允许其子目录）。
+   - 完整路径 = `GetPythonScriptsDirectory()` + 该文件名；拒绝解析后越出该目录的路径，文件须存在且可读，读入全文后作为 **Python 源码**执行。
    - 找不到或读失败会打日志。
-4. **若不满足 3**：将**整段字符串**当作 **Python 源码**直接执行（适合 `print(...)` 或单行语句）。
+6. **若不满足 5**：将**整段字符串**当作 **Python 源码**直接执行（适合 `print(...)` 或单行语句）。
 
 ### 2.3 `PythonScripts` 目录如何解析
 
@@ -101,11 +103,22 @@ IDE 体验差异：
 - `OnClick`**只**调用 `ExecPythonSpecification`，**不会**调用 C++ 其它 API、不会执行控制台命令。
 - 需要复杂逻辑时：把逻辑放在 `PythonScripts/` 下的 `.py` 模块中，`OnClick` 写 `import` + 调用或 `exec(open(...))` 等（仍属 Python）。
 
-### 2.5 依赖与排查
+### 2.5 启用、安全与排查
 
-- **编辑器需启用 Python 插件**，否则 `InitPyCmd` / `OnClick` 均无法执行。
-- 失败时查看 **Output Log** 中带 `JsonSlate` / 实现中日志前缀的 `UE_LOG`。
-- `.py` 文件须放在上述 **`PythonScripts`** 目录下，且路径与 JSON 中文件名一致。
+Python 默认关闭，必须同时满足以下条件：
+
+1. 将 `JsonSlate.Build.cs` 的 `bEnablePythonSupport` 改为 `true` 并重新编译。默认 `false` 时无 `PythonScriptPlugin` / `Python3` 模块依赖。
+2. 在项目中启用 **Python Editor Script Plugin** 并重启编辑器；JsonSlate 的可选插件引用不会自动启用它。
+3. 对可信项目，在 `Config/DefaultGame.ini` 显式设置：
+
+```ini
+[JsonSlate]
+bAllowPythonExecution=True
+```
+
+- 开关缺失或为 `False` 时，`InitPyCmd` / `OnClick` 均拒绝执行；Python 不是沙箱，内联代码与 `.py` 文件都拥有编辑器 Python 的完整权限，不要执行不可信 JSON。
+- `.py` 文件须放在上述 **`PythonScripts`** 目录及其子目录内，且路径与 JSON 中文件名一致；拒绝 `..` 等越界路径。
+- 失败时查看 **Output Log** 中带 `JsonSlate` 的日志，依次检查执行开关、编译开关、Python 插件和脚本路径。
 
 ---
 
@@ -291,7 +304,7 @@ IDE 体验差异：
 3. 在**当前 `JsonFilePath` 所在目录**下保存该 JSON，即可触发 Tab 刷新。
 4. Python 逻辑放在 `PythonScripts/` 模块中，JSON 只写短 `InitPyCmd` / `OnClick`。
 5. 扩展新控件：在 `GetAllowedWidgetFields` 与 `GetWidgetFactories` 中登记字段和工厂，横/纵槽位会自动走同一分发。
-6. 问题排查：Output Log 中带 `JsonSlate` 的日志 + 确认 Python 插件 + `.py` 路径与 §2.3 目录一致。
+6. 问题排查：查看 Output Log 中带 `JsonSlate` 的日志，按 §2.5 检查执行开关、编译开关、Python 插件与 `.py` 路径。
 7. 改动关键字/字段后，建议运行回归：
    - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
 
@@ -326,7 +339,7 @@ IDE 体验差异：
 }
 ```
 
-保存为 `JsonFilePath` 指向的文件后打开 JsonSlate 插件标签页验证（需启用 Python 插件以执行 `InitPyCmd` / `OnClick`）。
+保存为 `JsonFilePath` 指向的文件后打开 JsonSlate 插件标签页验证。界面默认可显示；如需执行示例中的 `InitPyCmd` / `OnClick`，须先完成 §2.5 的三步启用。
 
 ---
 

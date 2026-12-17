@@ -54,7 +54,7 @@ JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Un
 1. **用 JSON 描述界面**：一份**页面级**配置文件描述整页布局与控件树（排列、文本、按钮、图片、列表等），须包含 **`Root`**，其值为单棵控件树（`Source/JsonSlate/Content/Dev/*.json` 等单控件片段见 `Source/JsonSlate/Content/CONTENT.md`）。结构约定见 `Source/JsonSlate/Doc/JsonSlateUsage.md` 与下文 **KeyWords**。
 2. **保存即刷新**：只监视**当前所用配置文件所在文件夹**；该文件在磁盘保存后，下一帧刷新已打开的 JsonSlate 面板（须先打开面板）。
 3. **同层多实例**：同一行或同一列中可多次放置同类控件。
-4. **Python**：首次打开面板后可执行初始化脚本，按钮点击也可触发；需启用编辑器 Python 插件；脚本放在 `Source/JsonSlate/PythonScripts/`，写法见 `Source/JsonSlate/Doc/JsonSlateUsage.md`。
+4. **可选 Python**：首次打开面板后可执行初始化脚本，按钮点击也可触发。默认构建不包含 Python 依赖，且脚本执行开关默认关闭；启用方式见“依赖与环境”，脚本写法见 `Source/JsonSlate/Doc/JsonSlateUsage.md`。
 5. **嵌套布局**：`SBorder`、`SScrollBox`、`SBox` 与 `SHorizontalBox`、`SVerticalBox` 等可多层嵌套组合。
 6. **可选**：在配置里为 JsonSlate 面板设置自定义标题。
 7. **错误提示**：文件读不到、格式非法、缺少根界面或关键字不受支持时，在面板内给出中文说明并提示路径/字段。
@@ -155,7 +155,7 @@ JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Un
 - 运行命令（仓库根目录）：
   - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
 
-该脚本与 Schema 生成器共用同一份契约，校验关键字白名单、字段类型、必填项、递归结构及横纵 Slot 规则，适合在改动关键字/字段后做快速回归。
+该脚本与 Schema 生成器共用同一份契约，校验关键字白名单、字段类型、必填项、递归结构及横纵 Slot 规则，并静态检查 Python 可选依赖与默认拒绝执行的安全边界，适合在改动关键字/字段或脚本集成后做快速回归。
 
 ---
 
@@ -173,8 +173,23 @@ JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Un
 ## 依赖与环境
 
 - **运行环境**：本仓库中 `JsonSlate` 为 **Editor 类型**插件（见 `JsonSlate.uplugin`），仅在**虚幻编辑器**中加载，不参与打包后的纯运行时逻辑。
-- **模块依赖**：核心为 Slate、Json、编辑器与 **DirectoryWatcher**（热重载）等；`PythonScriptPlugin` / `Python3` 供可选脚本能力，未启用 Python 时仍可仅用 JSON 出界面（不使用脚本相关字段即可）。
+- **模块依赖**：核心为 Slate、Json、编辑器与 **DirectoryWatcher**（热重载）等。默认构建不引用 Python 模块，未安装或未启用 Python 插件时仍可仅用 JSON 出界面。
 - **其它**：`JsonSlate.Build.cs` 还声明了 `Json`、`JsonUtilities`、`AssetRegistry` 等模块依赖；若后续裁剪依赖需同步改构建并自测。
+
+### Python 可选支持（默认关闭）
+
+Python 可执行编辑器内任意代码，JSON 中的 `InitPyCmd` / `OnClick` **不是授权开关**。只有同时完成以下三步才会执行：
+
+1. 将 `Source/JsonSlate/JsonSlate.Build.cs` 中 `bEnablePythonSupport` 改为 `true` 并重新编译；默认值为 `false`，此模式不需要 Python 插件。
+2. 在项目中启用 **Python Editor Script Plugin** 并重启编辑器。`JsonSlate.uplugin` 只声明可选关系，不会自动启用它。
+3. 仅对可信 JSON 和脚本，在项目 `Config/DefaultGame.ini` 中显式配置：
+
+```ini
+[JsonSlate]
+bAllowPythonExecution=True
+```
+
+删除该配置或设为 `False` 会同时拒绝 `InitPyCmd` 与按钮 `OnClick`，并记录日志。脚本文件只能位于插件 `Source/JsonSlate/PythonScripts/` 内；内联 Python 不做沙箱隔离，请勿对不可信配置开启。
 
 ---
 
