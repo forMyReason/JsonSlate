@@ -1,4 +1,4 @@
-﻿// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright Epic Games, Inc. All Rights Reserved.
 
 #pragma once
 
@@ -38,6 +38,8 @@ private:
 	static TSharedRef<SWidget> GenerateSlateFromJsonFile(TSharedPtr<FJsonObject>& JsonObject);
 
 	FDelegateHandle DirectoryWatcherHandle;
+	FDelegateHandle ReloadTickerHandle;
+	bool bReloadQueued = false;
 	void SetupFileWatcher();
 	void DestroyFileWatcher() const;
 	void OnFileChanged(const TArray<FFileChangeData>& FileChanges);

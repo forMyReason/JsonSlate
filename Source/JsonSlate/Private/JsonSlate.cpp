@@ -15,6 +15,7 @@
 #include "Widgets/Input/SEditableTextBox.h"
 #include "JsonToSlateWidgetConverter.h"
 #include "Interfaces/IPluginManager.h"
+#include "Containers/Ticker.h"
 
 #define LOCTEXT_NAMESPACE "FJsonSlateModule"
 
@@ -150,19 +151,25 @@ void FJsonSlateModule::OnFileChanged(const TArray<FFileChangeData>& FileChanges)
 	{
 		if (FPaths::GetCleanFilename(ChangeData.Filename) == FileName)
 		{
-			if (ChangeData.Action == FFileChangeData::FCA_Modified || ChangeData.Action == FFileChangeData::FCA_Added)
+			if ((ChangeData.Action == FFileChangeData::FCA_Modified || ChangeData.Action == FFileChangeData::FCA_Added)
+				&& !bReloadQueued)
 			{
-				// 使用延迟调用确保UI在主线程更新
-				GEditor->GetTimerManager()->SetTimerForNextTick([this]() {
+				// 合并同一帧内的多次文件通知，并通过句柄在模块卸载时取消回调。
+				bReloadQueued = true;
+				ReloadTickerHandle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([this](float)
+				{
+					ReloadTickerHandle.Reset();
+					bReloadQueued = false;
+
 					TSharedPtr<SDockTab> CurrentTab = FGlobalTabmanager::Get()->FindExistingLiveTab(JsonSlateTabName);
 					if (CurrentTab.IsValid())
 					{
 						TSharedPtr<FJsonObject> JsonObject;
-						TSharedRef<SWidget> NewContent = GenerateSlateFromJsonFile(JsonObject);
-						CurrentTab->SetContent(NewContent);
+						CurrentTab->SetContent(GenerateSlateFromJsonFile(JsonObject));
 						InitWidgetProperty(CurrentTab.ToSharedRef(), JsonObject);
 					}
-				});
+					return false;
+				}));
 			}
 			break;
 		}
@@ -173,6 +180,13 @@ void FJsonSlateModule::ShutdownModule()
 {
 	// This function may be called during shutdown to clean up your module.  For modules that support dynamic reloading,
 	// we call this function before unloading the module.
+
+	if (ReloadTickerHandle.IsValid())
+	{
+		FTSTicker::GetCoreTicker().RemoveTicker(ReloadTickerHandle);
+		ReloadTickerHandle.Reset();
+	}
+	bReloadQueued = false;
 
 	UToolMenus::UnRegisterStartupCallback(this);
 
@@ -221,19 +235,7 @@ TSharedRef<SWidget> FJsonSlateModule::GenerateSlateFromJsonFile(TSharedPtr<FJson
 	TSharedPtr<FJsonObject> RootJsonObject = nullptr;
 	if (!JsonString.IsEmpty() && JsonObject->HasField(TEXT("Root")))
 	{
-		TSharedRef<SWidget> Widget = FJsonToSlateWidgetConverter::CreateWidgetFromJson(JsonObject->GetObjectField(TEXT("Root")));
-
-		// 初始化脚本
-		if (JsonObject->HasField(TEXT("InitPyCmd")))
-		{
-			FString InitPyCmd;
-			JsonObject->TryGetStringField(TEXT("InitPyCmd"), InitPyCmd);
-			if (FJsonToSlateWidgetConverter::ExecPythonSpecification(InitPyCmd))
-			{
-				UE_LOG(LogTemp, Log, TEXT("JsonSlate: InitPyCmd 已执行。"));
-			}
-		}
-		return Widget;
+		return FJsonToSlateWidgetConverter::CreateWidgetFromJson(JsonObject->GetObjectField(TEXT("Root")));
 	}
 
 	// 文件可读且为合法 JSON，但无法生成 UI：内容为空或缺少 Root
@@ -257,8 +259,18 @@ TSharedRef<SDockTab> FJsonSlateModule::OnSpawnPluginTab(const FSpawnTabArgs& Spa
 
 	TSharedPtr<FJsonObject> JsonObject;
 	SlateResult->SetContent(GenerateSlateFromJsonFile(JsonObject));
-	// 新增初始化属性
 	InitWidgetProperty(SlateResult, JsonObject);
+
+	// 初始化脚本只在首次打开面板时执行，热重载仅重建 UI。
+	if (JsonObject.IsValid() && JsonObject->HasField(TEXT("Root")) && JsonObject->HasField(TEXT("InitPyCmd")))
+	{
+		FString InitPyCmd;
+		JsonObject->TryGetStringField(TEXT("InitPyCmd"), InitPyCmd);
+		if (FJsonToSlateWidgetConverter::ExecPythonSpecification(InitPyCmd))
+		{
+			UE_LOG(LogTemp, Log, TEXT("JsonSlate: InitPyCmd 已执行。"));
+		}
+	}
 	return SlateResult;
 }
 

@@ -54,7 +54,7 @@ JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Un
 1. **用 JSON 描述界面**：一份**页面级**配置文件描述整页布局与控件树（排列、文本、按钮、图片、列表等），须包含 **`Root`**，其值为单棵控件树（`Source/JsonSlate/Content/Dev/*.json` 等单控件片段见 `Source/JsonSlate/Content/CONTENT.md`）。结构约定见 `Source/JsonSlate/Doc/JsonSlateUsage.md` 与下文 **KeyWords**。
 2. **保存即刷新**：只监视**当前所用配置文件所在文件夹**；该文件在磁盘保存后，下一帧刷新已打开的 JsonSlate 面板（须先打开面板）。
 3. **同层多实例**：同一行或同一列中可多次放置同类控件。
-4. **Python**：界面加载完成后可执行脚本，按钮点击也可触发；需启用编辑器 Python 插件；脚本放在 `Source/JsonSlate/PythonScripts/`，写法见 `Source/JsonSlate/Doc/JsonSlateUsage.md`。
+4. **Python**：首次打开面板后可执行初始化脚本，按钮点击也可触发；需启用编辑器 Python 插件；脚本放在 `Source/JsonSlate/PythonScripts/`，写法见 `Source/JsonSlate/Doc/JsonSlateUsage.md`。
 5. **嵌套布局**：`SBorder`、`SScrollBox`、`SBox` 与 `SHorizontalBox`、`SVerticalBox` 等可多层嵌套组合。
 6. **可选**：在配置里为 JsonSlate 面板设置自定义标题。
 7. **错误提示**：文件读不到、格式非法、缺少根界面或关键字不受支持时，在面板内给出中文说明并提示路径/字段。
@@ -189,9 +189,9 @@ JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Un
 | `InitPyCmd` | 可选。生成界面成功后执行 Python（规则见 `Source/JsonSlate/Doc/JsonSlateUsage.md` §2）。 |
 | `InitTabSize` | 出现在 JSON 中但 **当前未应用**（`InitWidgetProperty` 内仍为 TODO）。 |
 
-### 单节点控件键匹配顺序（`CreateWidgetFromJson`）
+### 单节点控件键（`CreateWidgetFromJson`）
 
-同一对象上若写了多个控件键，**按下面顺序命中第一个**（与 `if` 链一致）：
+每个节点必须且只能包含一个控件类型键；写成多个控件键会显示校验错误。支持：
 
 ```
 SCheckBox → STextBlock → SButton → SEditableTextBox → SComboBox → SSeparator → SBorder → SBox → SHorizontalBox → SVerticalBox → SImage → SAssetThumbnail → SScrollBox → SListView
@@ -237,8 +237,7 @@ SCheckBox → STextBlock → SButton → SEditableTextBox → SComboBox → SSep
     - `Padding`：`[左右, 上下]`（仅槽位 Padding）
     - **横向盒**：`AutoWidth`、`FillWidth`（数值或 `true`）、`HAlign`、`VAlign`
     - **纵向盒**：`AutoHeight`、`FillHeight`（数值或 `true`）、`HAlign`、`VAlign`
-  - 槽内**子控件**（每槽仅一种，与代码分支一致）：`STextBlock`、`SButton`、`SEditableTextBox`、`SComboBox`、`SSeparator`、`SBorder`、`SHorizontalBox`、`SVerticalBox`、`SImage`、`SAssetThumbnail`、`SScrollBox`、`SListView`、`SBox`
-  - **说明**：槽位数组**不包含** `SCheckBox` 分支；若需要 `SCheckBox`，请放在 `SBorder` / `SBox` / `SScrollBox` 的 **`Child`** 等递归路径中（`Child` 仍走完整 `CreateWidgetFromJson`）。
+  - 槽内**子控件**必须且只能包含一种控件类型键，支持全部已登记控件；槽位属性与控件负载使用同一套校验流程。
 
 - **SBorder**
   - `Color`：`[R,G,B]` 或 `[R,G,B,A]`

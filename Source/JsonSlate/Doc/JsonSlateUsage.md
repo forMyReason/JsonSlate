@@ -4,7 +4,7 @@
 
 **版本基线**：本文与当前回归套件以 **UE 5.4** 为开发验证版本。
 
-**路径约定**：下文以 `…/Plugins/L_UnrealPlugins/JsonSlate/Source/JsonSlate/` 为准（随工程插件挂载路径可能略有不同）。插件目录名须与 `IPluginManager::FindPlugin("JsonSlate")` 一致。模块入口类为 **`FJsonSlateModule`**（见 `Public/JsonSlate.h`）。**默认 `JsonFilePath`** 在头文件中为 `FolderPath + "PythonBridgeDemo.json"`，即 **`Content/PythonBridgeDemo.json`**（`FolderPath` 指向本模块 `Content/` 目录）。
+**路径约定**：下文以 `插件根/Source/JsonSlate/` 为模块根。运行时使用 `IPluginManager::FindPlugin("JsonSlate")` 定位插件，不依赖其上级目录名称。模块入口类为 **`FJsonSlateModule`**（见 `Public/JsonSlate.h`）。**默认 `JsonFilePath`** 在头文件中为 `FolderPath + "PythonBridgeDemo.json"`，即 **`Content/PythonBridgeDemo.json`**（`FolderPath` 指向本模块 `Content/` 目录）。
 
 ### 编辑器入口
 
@@ -27,9 +27,9 @@
 2. **读文件**：从 `FJsonSlateModule::JsonFilePath` 读取 JSON 文本（默认见 `JsonSlate.h`：`Content/PythonBridgeDemo.json`；可按需改为 `Content/` 下其它 JSON 或 `Example/MiniExample.json` 等）。
 3. **反序列化**：`FJsonSerializer::Deserialize` → 根对象 `FJsonObject`。
 4. **构建界面**：若存在 `Root`，取其对象，调用 `CreateWidgetFromJson(Root)` 递归生成 `SWidget` 树。
-5. **InitPyCmd（可选）**：若根 JSON 含 `InitPyCmd`，在**界面已成功生成后**调用 `ExecPythonSpecification`（规则见 §3）。
+5. **InitPyCmd（可选）**：若根 JSON 含 `InitPyCmd`，在**首次打开面板并成功生成界面后**调用 `ExecPythonSpecification`（规则见 §3）。
 6. **Tab 标题**：若存在 `TabLabel`，由 `InitWidgetProperty` 设置 Dock Tab 标题。
-7. **热重载**：`DirectoryWatcher` 监听 **`FPaths::GetPath(JsonFilePath)`**（即 JSON 文件**所在目录**，不是整个插件根目录）。当**当前加载的 JSON 文件名**与磁盘上被修改的文件一致时，下一帧刷新 Tab 内容，并再次执行步骤 4–6（含 `InitPyCmd`、`TabLabel`）。默认指向 `Content/PythonBridgeDemo.json` 时，监视的是 **`Content/`**；若将 `JsonFilePath` 改为 `Example/MiniExample.json`，监视目录会变为 **`Example/`**。
+7. **热重载**：`DirectoryWatcher` 监听 **`FPaths::GetPath(JsonFilePath)`**（即 JSON 文件**所在目录**，不是整个插件根目录）。当**当前加载的 JSON 文件名**与磁盘上被修改的文件一致时，合并同帧通知并在下一帧刷新 Tab 内容、重新应用 `TabLabel`；**不会重复执行 `InitPyCmd`**。默认指向 `Content/PythonBridgeDemo.json` 时，监视的是 **`Content/`**；若将 `JsonFilePath` 改为 `Example/MiniExample.json`，监视目录会变为 **`Example/`**。
 
 ```
 读 JsonFilePath → Deserialize
@@ -75,7 +75,7 @@ IDE 体验差异：
 
 | 来源 | JSON 字段 | 触发时机 |
 |------|-----------|----------|
-| 根对象 | `InitPyCmd` | 每次成功生成 Root 界面之后（打开 Tab 或 JSON 热重载后各一次）。 |
+| 根对象 | `InitPyCmd` | 首次打开 Tab 并成功生成 Root 界面之后执行一次；JSON 热重载不重复执行。 |
 | `SButton` | `OnClick` | 用户点击该按钮时（需字段存在且非空字符串）。 |
 
 两处**共用同一套解析规则**，见下节。
@@ -92,8 +92,8 @@ IDE 体验差异：
 
 ### 2.3 `PythonScripts` 目录如何解析
 
-- 优先：`IPluginManager::FindPlugin("JsonSlate")` → `插件根/Source/JsonSlate/PythonScripts/`（与 `GetPythonScriptsDirectory()` 一致）。
-- 失败时：回退为 `…/Plugins/L_UnrealPlugins/JsonSlate/Source/JsonSlate/PythonScripts/`（见 `JsonToSlateWidgetConverter.cpp`）。
+- 通过 `IPluginManager::FindPlugin("JsonSlate")` 解析 `插件根/Source/JsonSlate/PythonScripts/`（与 `GetPythonScriptsDirectory()` 一致），不依赖插件在磁盘上的父目录名称。
+- 无法定位插件时记录错误并拒绝执行脚本文件。
 
 ### 2.4 按钮 `OnClick` 的局限（刻意保持简单）
 
@@ -120,9 +120,9 @@ IDE 体验差异：
 | `InitPyCmd` | String | 可选。生成 Widget 后执行 Python，规则见 §2。 |
 | `InitTabSize` | Array | 预留；当前未应用。 |
 
-### 3.2 根控件键（`Root` 内仅择一，`CreateWidgetFromJson` **匹配顺序**）
+### 3.2 根控件键（`Root` 内仅择一，`CreateWidgetFromJson`）
 
-同一对象上若误写多个控件键，**以表中自上而下最先命中者为准**（与代码 `if` 链一致）。
+每个节点必须且只能包含一个控件类型键；同一对象上误写多个控件键会显示校验错误。下表顺序仅用于文档索引。
 
 | 顺序 | 关键字 | 说明 |
 | --- | ------ | ---- |
@@ -262,10 +262,10 @@ IDE 体验差异：
 
 ## 5. 结构与行为补充
 
-- 每个节点对象上**只应出现一个控件类型键**；根上按 §3.2 顺序匹配，否则报 “Unsupported widget type”。
-- 每个控件对象字段会做白名单校验（`TryBuildUnknownFieldMessage`）；出现未知字段时直接显示错误面板，避免“静默忽略”。
+- 每个节点对象必须且只能包含一个控件类型键；多控件键、未知节点键或非对象负载都会显示校验错误。
+- 根节点、`Child` 与横/纵 `Slots` 使用相同的控件分发和字段白名单校验；出现未知字段时直接显示错误面板，避免“静默忽略”。
 - `Slots` 非法时显示红色错误提示，避免崩溃。
-- 热重载后 `TabLabel`、`InitPyCmd` 会随新 JSON 再次应用。
+- 热重载后 `TabLabel` 会随新 JSON 再次应用；`InitPyCmd` 仅在首次打开面板时执行。
 
 ---
 
@@ -288,7 +288,7 @@ IDE 体验差异：
 2. 默认已用 **`Content/PythonBridgeDemo.json`** 联调 `InitPyCmd` / `OnClick`；另可试用 **`Example/MiniExample.json`**、**`Content/Dev/`**、**`Content/Preset/`** 与 **`Content/Complex/`** 样例（索引见 **`Content/CONTENT.md`**）。
 3. 在**当前 `JsonFilePath` 所在目录**下保存该 JSON，即可触发 Tab 刷新。
 4. Python 逻辑放在 `PythonScripts/` 模块中，JSON 只写短 `InitPyCmd` / `OnClick`。
-5. 扩展新控件：在 `CreateWidgetFromJson` 与横/纵槽位链中同步增加分支。
+5. 扩展新控件：在 `GetAllowedWidgetFields` 与 `GetWidgetFactories` 中登记字段和工厂，横/纵槽位会自动走同一分发。
 6. 问题排查：Output Log 中带 `JsonSlate` 的日志 + 确认 Python 插件 + `.py` 路径与 §2.3 目录一致。
 7. 改动关键字/字段后，建议运行回归：
    - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
