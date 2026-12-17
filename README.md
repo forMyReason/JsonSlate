@@ -3,6 +3,8 @@
 > 在虚幻编辑器中用 **JSON 数据驱动实时生成 Slate UI**，且支持 Python 联动触发逻辑。
 >
 > 配合关键字白名单校验和从 C++ 自动同步的 Schema/工具链，把界面迭代从反复编译变成「改配置即预览」
+>
+> **项目定位**：一个 Schema 驱动、适合人与 AI 共同编写的 Unreal 编辑器工具 UI 框架。
 
 
 ## 目录
@@ -10,6 +12,7 @@
 - [公开发布状态](#公开发布状态)
 - [模块说明](#模块说明)
 - [功能概要](#功能概要)
+- [安装与快速开始](#安装与快速开始)
 - [编辑器里如何打开](#编辑器里如何打开)
 - [默认 JSON 路径（可改）](#默认-json-路径可改)
 - [已支持的控件（节选）](#已支持的控件节选)
@@ -24,11 +27,13 @@
 
 ## 公开发布状态
 
-JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Unreal Engine 5.4、仅编辑器、JSON → Slate**；Slate → JSON、异步资源加载和其他引擎版本暂不属于首版兼容承诺。
+JsonSlate 的版本元数据已设为 **0.1.0**。首版范围保持为 **Unreal Engine 5.4、仅编辑器、JSON → Slate**；Slate → JSON、异步资源加载和其他引擎版本暂不属于首版兼容承诺。
 
 - 本仓库以 [MIT License](LICENSE) 发布，可自由使用、修改和分发，但需保留许可证与版权声明。
 - 插件依赖 Unreal Engine；引擎及第三方内容仍遵循各自许可证，MIT 许可不改变其授权条款。
-- 当前问题、兼容范围与使用方法以本 README 和 `Source/JsonSlate/Doc/` 为准。
+- 0.1.0 包含 14 种控件、JSON 校验错误面板、热重载、Schema/样例及可选 Python 联动；Python 默认不参与构建且拒绝执行。
+- 原 `Temp/` 下未完成的 Slate → JSON 实验代码已移除，不属于公开功能。
+- 静态回归与 CI 不等同于 Unreal 验收；正式标记发布前仍须完成下述 UE 5.4 编译、Automation、BuildPlugin 与编辑器 smoke 验证。
 
 ---
 
@@ -62,6 +67,42 @@ JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Un
 9. **JSON 智能提示（Schema）**：`Source/JsonSlate/Content/**/*.json` 可使用 `JsonSlate.schema.json` 获取字段补全、类型校验与关键字拼写约束。
 10. **模板骨架（VSCode/Cursor）**：Schema 提供控件骨架模板（如 `SButton skeleton` / `SButton payload`），提升录入速度。
 11. **Rider 方案**：Rider 侧可用 Schema 做校验提示，并通过 Live Templates 获得模板插入（见 `Source/JsonSlate/Doc/RIDER_LIVE_TEMPLATES.md`）。
+
+---
+
+## 安装与快速开始
+
+### 安装到项目
+
+1. 准备 **UE 5.4**、Visual Studio 2022 及“使用 C++ 的游戏开发”工作负载。
+2. 将本仓库完整放到 `<YourProject>/Plugins/JsonSlate/`，确保 `JsonSlate.uplugin` 直接位于该目录。可在项目的 `Plugins` 目录执行：
+
+```powershell
+git clone https://github.com/forMyReason/JsonSlate.git JsonSlate
+```
+
+3. 使用 UE 5.4 打开宿主 `.uproject`，按提示编译插件；也可通过项目 IDE 重新生成并构建编辑器目标。
+4. 在 **编辑 → 插件** 中确认 JsonSlate 已启用，然后按下一节打开面板。默认配置无需 Python 插件。
+
+从压缩包安装时同样保留上述目录层级，不要只复制 `Source/`。源码插件需要可用的 C++ 编译环境；本仓库当前不提供已验证的预编译二进制包。
+
+### 从旧源码版本升级
+
+关闭编辑器后，用新版本**完整替换**旧的 `Plugins/JsonSlate/` 目录，再重新生成项目文件并编译。不要直接覆盖保留旧文件，以免已删除的 `Temp/` 或旧公开头文件残留。若旧配置使用 `InitPyCmd` / `OnClick`，还需按下文“Python 可选支持”重新完成三项显式启用。
+
+### 构建发布包
+
+在具有 UE 5.4 的 Windows 环境执行以下 `BuildPlugin` 命令（替换引擎和输出路径），并在干净宿主工程中安装生成的包做 smoke 验证：
+
+```powershell
+& "C:\Program Files\Epic Games\UE_5.4\Engine\Build\BatchFiles\RunUAT.bat" `
+  BuildPlugin `
+  -Plugin="$PWD\JsonSlate.uplugin" `
+  -Package="C:\Temp\JsonSlate-0.1.0" `
+  -TargetPlatforms=Win64
+```
+
+发布前应确认：UE 5.4 编辑器目标编译成功、`JsonSlate.Converter` Automation 全部通过、默认面板打开与 JSON 热重载正常、非法 JSON 显示错误面板，以及 Python 默认拒绝执行。启用 Python 的发布包还需单独验证可选依赖与目录限制。
 
 ---
 

@@ -1,9 +1,10 @@
 # JsonSlate — Agent 速查
 
-面向在本仓库内协作的 AI：完整功能说明以根目录 `README.md` 为准；本节只保留路径、命令与约束摘要（最后同步梳理：2026-05-24）。
+面向在本仓库内协作的 AI：完整功能说明以根目录 `README.md` 为准；本节只保留路径、命令与约束摘要（最后同步梳理：2026-12-17）。
 
 ## 定位
 
+- **项目定位**：一个 Schema 驱动、适合人与 AI 共同编写的 Unreal 编辑器工具 UI 框架。这是当前定位，不是未来目标。
 - **插件根目录**：与本文件同目录（含 `JsonSlate.uplugin`、`Source/`）。
 - **默认 JSON 路径**：`Source/JsonSlate/Public/JsonSlate.h` 中 `FJsonSlateModule::JsonFilePath`（默认 `Content/PythonBridgeDemo.json`，相对模块根 `Source/JsonSlate/`）。
 - **路径写法**：`README.md` 多用相对插件根 `JsonSlate/` 的完整路径；`JsonSlateUsage.md` 多用相对模块根 `Source/JsonSlate/` 的简写（`Content/`、`Example/` 等）。
