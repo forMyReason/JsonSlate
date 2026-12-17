@@ -19,6 +19,7 @@
 #include "Engine/Texture2D.h"
 #include "UObject/UObjectGlobals.h"
 #include "UObject/SoftObjectPath.h"
+#include "UObject/StrongObjectPtr.h"
 #include "Math/UnrealMathUtility.h"
 
 #if WITH_EDITOR
@@ -40,12 +41,12 @@ public:
 
 	void Construct(const FArguments& InArgs)
 	{
-		UTexture2D* Tex = InArgs._Texture;
+		Texture.Reset(InArgs._Texture);
 		const FVector2D Size = InArgs._DesiredSize;
 		const bool bTint = InArgs._bHasTint;
 		const FLinearColor TintColor = InArgs._Tint;
 
-		Brush.SetResourceObject(Tex);
+		Brush.SetResourceObject(Texture.Get());
 		Brush.DrawAs = ESlateBrushDrawType::Image;
 		if (Size.X > 0.f && Size.Y > 0.f)
 		{
@@ -65,6 +66,7 @@ public:
 	}
 
 private:
+	TStrongObjectPtr<UTexture2D> Texture;
 	FSlateBrush Brush;
 };
 
