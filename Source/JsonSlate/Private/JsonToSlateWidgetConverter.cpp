@@ -419,8 +419,8 @@ FString FJsonToSlateWidgetConverter::GetPythonScriptsDirectory()
 		return FPaths::ConvertRelativePathToFull(
 			FPaths::Combine(Plugin->GetBaseDir(), TEXT("Source/JsonSlate/PythonScripts")));
 	}
-	return FPaths::ConvertRelativePathToFull(
-		FPaths::Combine(FPaths::ProjectPluginsDir(), TEXT("L_UnrealPlugins/JsonSlate/Source/JsonSlate/PythonScripts")));
+	UE_LOG(LogTemp, Error, TEXT("JsonSlate: 无法通过插件管理器定位 PythonScripts 目录"));
+	return FString();
 }
 
 bool FJsonToSlateWidgetConverter::ExecPythonSpecification(const FString& SpecIn)
@@ -442,7 +442,12 @@ bool FJsonToSlateWidgetConverter::ExecPythonSpecification(const FString& SpecIn)
 	FString Lower = Spec.ToLower();
 	if (Lower.EndsWith(TEXT(".py")))
 	{
-		const FString FullPath = FPaths::ConvertRelativePathToFull(FPaths::Combine(GetPythonScriptsDirectory(), Spec));
+		const FString ScriptsDirectory = GetPythonScriptsDirectory();
+		if (ScriptsDirectory.IsEmpty())
+		{
+			return false;
+		}
+		const FString FullPath = FPaths::ConvertRelativePathToFull(FPaths::Combine(ScriptsDirectory, Spec));
 		if (FPaths::FileExists(FullPath) && FFileHelper::LoadFileToString(Source, *FullPath))
 		{
 			const bool bOk = PyPlugin->ExecPythonCommand(*Source);

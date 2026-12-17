@@ -14,10 +14,27 @@
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SEditableTextBox.h"
 #include "JsonToSlateWidgetConverter.h"
+#include "Interfaces/IPluginManager.h"
 
 #define LOCTEXT_NAMESPACE "FJsonSlateModule"
 
-FString FJsonSlateModule::FolderPath = FPaths::ProjectPluginsDir() + TEXT("L_UnrealPlugins/JsonSlate/Source/JsonSlate/Content/");
+namespace
+{
+	FString GetJsonSlateContentDirectory()
+	{
+		const TSharedPtr<IPlugin> Plugin = IPluginManager::Get().FindPlugin(TEXT("JsonSlate"));
+		if (!Plugin.IsValid())
+		{
+			UE_LOG(LogTemp, Error, TEXT("JsonSlate: 无法通过插件管理器定位 JsonSlate 插件目录"));
+			return FString();
+		}
+
+		return FPaths::ConvertRelativePathToFull(
+			FPaths::Combine(Plugin->GetBaseDir(), TEXT("Source/JsonSlate/Content/")));
+	}
+}
+
+FString FJsonSlateModule::FolderPath = GetJsonSlateContentDirectory();
 FString FJsonSlateModule::JsonFilePath = FJsonSlateModule::FolderPath + TEXT("PythonBridgeDemo.json");
 FString FJsonSlateModule::JsonPath_SCheckBox = FJsonSlateModule::FolderPath + TEXT("SCheckBox.json");
 FString FJsonSlateModule::JsonPath_SHorizontalBox = FJsonSlateModule::FolderPath + TEXT("SHorizontalBox.json");
