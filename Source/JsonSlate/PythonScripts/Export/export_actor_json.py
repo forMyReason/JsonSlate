@@ -5,22 +5,20 @@ import json
 import sys
 import unreal
 
-OUTPUT_DIR = r"E:/UnrealProjects/L_UnrealExample/Saved/JsonSlate/ActorJsonExport/"
+OUTPUT_DIR = os.path.join(unreal.Paths.project_saved_dir(), "JsonSlate", "ActorJsonExport")
 DEFAULT_FILENAME = "static_mesh_transforms.json"
 
 def get_static_mesh_actors_transforms():
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
     static_mesh_actors = []
     for actor in actors:
-        try:
-            if actor is not None:
-                static_mesh_actors.append(actor)
-        except Exception:
-            continue
+        if isinstance(actor, unreal.StaticMeshActor):
+            static_mesh_actors.append(actor)
 
     transform_data = []
     for actor in static_mesh_actors:
         transform = actor.get_actor_transform()
+        rotation = transform.rotation.rotator()
         transform_info = {
             "name": actor.get_actor_label(),
             "location": {
@@ -29,9 +27,9 @@ def get_static_mesh_actors_transforms():
                 "z": transform.translation.z,
             },
             "rotation": {
-                "roll": transform.rotation.x,
-                "pitch": transform.rotation.y,
-                "yaw": transform.rotation.z,
+                "roll": rotation.roll,
+                "pitch": rotation.pitch,
+                "yaw": rotation.yaw,
             },
             "scale": {
                 "x": transform.scale3d.x,

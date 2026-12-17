@@ -62,7 +62,6 @@ JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Un
 9. **JSON 智能提示（Schema）**：`Source/JsonSlate/Content/**/*.json` 可使用 `JsonSlate.schema.json` 获取字段补全、类型校验与关键字拼写约束。
 10. **模板骨架（VSCode/Cursor）**：Schema 提供控件骨架模板（如 `SButton skeleton` / `SButton payload`），提升录入速度。
 11. **Rider 方案**：Rider 侧可用 Schema 做校验提示，并通过 Live Templates 获得模板插入（见 `Source/JsonSlate/Doc/RIDER_LIVE_TEMPLATES.md`）。
-12. **`Source/JsonSlate/Temp/`**：目录内为 Slate 与 JSON 互转的试验工具，和主流程解耦；主能力仍是 JSON 驱动编辑器内 Slate 界面。
 
 ---
 
@@ -175,6 +174,8 @@ JsonSlate 正按 **0.1.0 首个公开版本**完善。首版范围保持为 **Un
 - **运行环境**：本仓库中 `JsonSlate` 为 **Editor 类型**插件（见 `JsonSlate.uplugin`），仅在**虚幻编辑器**中加载，不参与打包后的纯运行时逻辑。
 - **模块依赖**：核心为 Slate、Json、编辑器与 **DirectoryWatcher**（热重载）等。默认构建不引用 Python 模块，未安装或未启用 Python 插件时仍可仅用 JSON 出界面。
 - **其它**：`JsonSlate.Build.cs` 还声明了 `Json`、`JsonUtilities`、`AssetRegistry` 等模块依赖；若后续裁剪依赖需同步改构建并自测。
+- **公开接口**：其他 C++ 模块通过 `JSONSLATE_API FJsonToSlateWidgetConverter::CreateWidgetFromJson` 构建控件树；具体控件工厂和编辑器内部样式不进入公开接口。
+- **发布过滤**：`Config/FilterPlugin.ini` 供 Unreal `BuildPlugin` 排除本地 IDE 配置与 Python 缓存；示例、Schema、文档和脚本仍随源码发布。
 
 ### Python 可选支持（默认关闭）
 

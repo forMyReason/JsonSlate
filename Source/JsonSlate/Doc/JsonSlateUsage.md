@@ -351,8 +351,8 @@ bAllowPythonExecution=True
 | `Private/JsonToSlateWidgetConverter.cpp` | JSON → Slate；`ExecPythonSpecification`、`GetPythonScriptsDirectory` |
 | `Private/JsonSlate.cpp` | 读文件、`Root` / `InitPyCmd`、错误面板、目录监控、Tab 刷新；菜单与 `JsonSlateTools` 工具栏 |
 | `Public/JsonSlate.h` | `FJsonSlateModule`；`JsonFilePath`、`FolderPath` 等静态默认路径 |
-| `Public/JsonSlateCommands.h` / `Private/JsonSlateCommands.cpp` | 编辑器命令 `JsonSlatePluginAction` |
-| `Public/JsonSlateStyle.h` / `Private/JsonSlateStyle.cpp` | 工具栏图标样式（`JsonSlateStyle`） |
+| `Private/JsonSlateCommands.h` / `Private/JsonSlateCommands.cpp` | 编辑器命令 `JsonSlatePluginAction` |
+| `Private/JsonSlateStyle.h` / `Private/JsonSlateStyle.cpp` | 工具栏图标样式（`JsonSlateStyle`） |
 | `Content/PythonBridgeDemo.json` | 代码默认 `JsonFilePath` 指向；`InitPyCmd` / `OnClick` 与 `PythonScripts/` 联调 |
 | `Content/CONTENT.md` | `Content/` 下样例目录说明（Dev / Preset / Complex / Tools / Regression） |
 | `Example/MiniExample.json` | 可选入门/嵌套布局示例（需在 `JsonSlate.h` 中改 `JsonFilePath`） |

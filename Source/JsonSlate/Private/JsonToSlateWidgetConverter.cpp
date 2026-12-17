@@ -186,6 +186,16 @@ void SJsonStringListView::Construct(const FArguments& InArgs)
 }
 
 #if WITH_EDITOR
+namespace
+{
+	TSharedPtr<FAssetThumbnailPool> GetJsonSlateThumbnailPool()
+	{
+		// 所有缩略图控件共享一个池，避免每次热重载都创建独立缓存。
+		static TSharedPtr<FAssetThumbnailPool> SharedPool = MakeShared<FAssetThumbnailPool>(128);
+		return SharedPool;
+	}
+}
+
 /** 持有 FAssetThumbnail，显示编辑器资产缩略图（与内容浏览器同源） */
 class SJsonAssetThumbnailWidget : public SCompoundWidget
 {
@@ -220,8 +230,7 @@ void SJsonAssetThumbnailWidget::Construct(const FArguments& InArgs)
 		return;
 	}
 
-	// UE5.4：不依赖 UThumbnailManager::GetThumbnailPool()（部分版本无此 API），使用本地池即可
-	ThumbnailPool = MakeShared<FAssetThumbnailPool>(1024);
+	ThumbnailPool = GetJsonSlateThumbnailPool();
 
 	UObject* Asset = LoadObject<UObject>(nullptr, *Path);
 	if (!Asset)
@@ -1373,8 +1382,4 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSListViewFromJson(const T
 	return SNew(SJsonStringListView)
 		.Items(Lines)
 		.ItemHeight(static_cast<float>(ItemHeight));
-}
-
-void FJsonToSlateWidgetConverter::SetCommonProperties(const TSharedPtr<FJsonObject>& JsonObject, TSharedRef<SWidget> Widget)
-{
 }

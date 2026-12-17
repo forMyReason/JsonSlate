@@ -23,7 +23,12 @@ VALID_DIR = REGRESSION_DIR / "valid"
 INVALID_DIR = REGRESSION_DIR / "invalid"
 CONVERTER_CPP = CONTENT_DIR.parent / "Private" / "JsonToSlateWidgetConverter.cpp"
 BUILD_CS = CONTENT_DIR.parent / "JsonSlate.Build.cs"
-PLUGIN_DESCRIPTOR = CONTENT_DIR.parent.parent.parent / "JsonSlate.uplugin"
+CONVERTER_HEADER = CONTENT_DIR.parent / "Public" / "JsonToSlateWidgetConverter.h"
+PLUGIN_ROOT = CONTENT_DIR.parent.parent.parent
+PLUGIN_DESCRIPTOR = PLUGIN_ROOT / "JsonSlate.uplugin"
+FILTER_PLUGIN = PLUGIN_ROOT / "Config" / "FilterPlugin.ini"
+ACTOR_EXPORT_SCRIPT = CONTENT_DIR.parent / "PythonScripts" / "Export" / "export_actor_json.py"
+PRE_COMMIT_INSTALLER = CONTENT_DIR / "Tools" / "install_precommit_hook.ps1"
 
 
 @dataclass
@@ -176,6 +181,40 @@ def check_python_safety_contract(cpp_text: str) -> List[str]:
     return errors
 
 
+def check_public_release_contract(cpp_text: str) -> List[str]:
+    """Check shared resources, public API boundaries, and portable release scripts."""
+    errors: List[str] = []
+    header_text = CONVERTER_HEADER.read_text(encoding="utf-8-sig")
+    public_section = header_text.split("private:", 1)[0]
+    if "class JSONSLATE_API FJsonToSlateWidgetConverter" not in public_section:
+        errors.append("The JSON converter entry point must be exported")
+    if "CreateWidgetFromJson" not in public_section or "CreateSButtonFromJson" in public_section:
+        errors.append("Expose CreateWidgetFromJson without exposing widget factories")
+    if "SetCommonProperties" in header_text or "SetCommonProperties" in cpp_text:
+        errors.append("Remove the unused common-property stub")
+    if cpp_text.count("MakeShared<FAssetThumbnailPool>") != 1:
+        errors.append("Asset thumbnails must share one pool")
+    temp_dir = CONTENT_DIR.parent / "Temp"
+    if temp_dir.exists() and any(temp_dir.iterdir()):
+        errors.append("Experimental Slate-to-JSON code must not ship in the module")
+
+    filter_text = FILTER_PLUGIN.read_text(encoding="utf-8-sig")
+    for entry in ("/.cursor/...", "/.vscode/...", "/Source/JsonSlate/Content/Tools/__pycache__/..."):
+        if entry not in filter_text:
+            errors.append(f"Missing BuildPlugin exclusion: {entry}")
+
+    export_text = ACTOR_EXPORT_SCRIPT.read_text(encoding="utf-8-sig")
+    for snippet in ("unreal.Paths.project_saved_dir()", "isinstance(actor, unreal.StaticMeshActor)", "transform.rotation.rotator()"):
+        if snippet not in export_text:
+            errors.append(f"Actor export is not portable or accurate: {snippet}")
+
+    precommit_text = PRE_COMMIT_INSTALLER.read_text(encoding="utf-8-sig")
+    if "Git repository root not found" not in precommit_text or "$relativeScript" not in precommit_text:
+        errors.append("Pre-commit installation must support standalone and nested repositories")
+
+    return errors
+
+
 def main() -> int:
     if not CONVERTER_CPP.exists():
         print(f"[FAIL] Converter source not found: {CONVERTER_CPP}")
@@ -211,7 +250,15 @@ def main() -> int:
     else:
         print("[OK] Python optional dependency and execution guard: PASS")
 
-    print(f"[INFO] Total: {len(cases) + 1}, Failed: {failed}")
+    release_errors = check_public_release_contract(cpp_text)
+    if release_errors:
+        failed += 1
+        for error in release_errors:
+            print(f"[FAIL] Public release contract: {error}")
+    else:
+        print("[OK] Public API, shared resources, and release scripts: PASS")
+
+    print(f"[INFO] Total: {len(cases) + 2}, Failed: {failed}")
     return 1 if failed else 0
 
 
