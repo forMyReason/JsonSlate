@@ -35,4 +35,8 @@ private:
 	static TSharedRef<SWidget> CreateSAssetThumbnailFromJson(const TSharedPtr<FJsonObject>& ThumbnailJson);
 	static TSharedRef<SWidget> CreateSScrollBoxFromJson(const TSharedPtr<FJsonObject>& ScrollJson);
 	static TSharedRef<SWidget> CreateSListViewFromJson(const TSharedPtr<FJsonObject>& ListJson);
+
+	static TSharedRef<SWidget> CreateWidgetFromJsonInternal(
+		const TSharedPtr<FJsonObject>& JsonObject,
+		const TSet<FString>* AdditionalNodeFields);
 };

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Containers/Ticker.h"
 #include "IDirectoryWatcher.h"
 #include "Modules/ModuleManager.h"
 
@@ -38,7 +39,7 @@ private:
 	static TSharedRef<SWidget> GenerateSlateFromJsonFile(TSharedPtr<FJsonObject>& JsonObject);
 
 	FDelegateHandle DirectoryWatcherHandle;
-	FDelegateHandle ReloadTickerHandle;
+	FTSTicker::FDelegateHandle ReloadTickerHandle;
 	bool bReloadQueued = false;
 	void SetupFileWatcher();
 	void DestroyFileWatcher() const;

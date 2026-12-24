@@ -385,94 +385,12 @@ namespace JsonSlateUI
 		FCreateWidgetFunction CreateWidget;
 	};
 
-	static const TArray<FWidgetFactoryEntry>& GetWidgetFactories()
-	{
-		static const TArray<FWidgetFactoryEntry> Factories = {
-			{ TEXT("SCheckBox"), &FJsonToSlateWidgetConverter::CreateSCheckBoxFromJson },
-			{ TEXT("STextBlock"), &FJsonToSlateWidgetConverter::CreateSTextBlockFromJson },
-			{ TEXT("SButton"), &FJsonToSlateWidgetConverter::CreateSButtonFromJson },
-			{ TEXT("SEditableTextBox"), &FJsonToSlateWidgetConverter::CreateSEditableTextBoxFromJson },
-			{ TEXT("SComboBox"), &FJsonToSlateWidgetConverter::CreateSComboBoxFromJson },
-			{ TEXT("SSeparator"), &FJsonToSlateWidgetConverter::CreateSSeparatorFromJson },
-			{ TEXT("SBorder"), &FJsonToSlateWidgetConverter::CreateSBorderFromJson },
-			{ TEXT("SBox"), &FJsonToSlateWidgetConverter::CreateSBoxFromJson },
-			{ TEXT("SHorizontalBox"), &FJsonToSlateWidgetConverter::CreateSHorizontalBoxFromJson },
-			{ TEXT("SVerticalBox"), &FJsonToSlateWidgetConverter::CreateSVerticalBoxFromJson },
-			{ TEXT("SImage"), &FJsonToSlateWidgetConverter::CreateSImageFromJson },
-			{ TEXT("SAssetThumbnail"), &FJsonToSlateWidgetConverter::CreateSAssetThumbnailFromJson },
-			{ TEXT("SScrollBox"), &FJsonToSlateWidgetConverter::CreateSScrollBoxFromJson },
-			{ TEXT("SListView"), &FJsonToSlateWidgetConverter::CreateSListViewFromJson }
-		};
-		return Factories;
-	}
-
 	static const TSet<FString> HorizontalSlotFields = {
 		TEXT("Padding"), TEXT("AutoWidth"), TEXT("FillWidth"), TEXT("HAlign"), TEXT("VAlign")
 	};
 	static const TSet<FString> VerticalSlotFields = {
 		TEXT("Padding"), TEXT("AutoHeight"), TEXT("FillHeight"), TEXT("HAlign"), TEXT("VAlign")
 	};
-
-	static TSharedRef<SWidget> CreateWidgetFromJsonInternal(
-		const TSharedPtr<FJsonObject>& JsonObject,
-		const TSet<FString>* AdditionalNodeFields)
-	{
-		if (!JsonObject.IsValid())
-		{
-			return MakeValidationErrorWidget(TEXT("Invalid json object"));
-		}
-
-		const TArray<FWidgetFactoryEntry>& Factories = GetWidgetFactories();
-		const FWidgetFactoryEntry* MatchedFactory = nullptr;
-		TArray<FString> WidgetKeys;
-		for (const FWidgetFactoryEntry& Factory : Factories)
-		{
-			if (JsonObject->HasField(Factory.WidgetType))
-			{
-				WidgetKeys.Add(Factory.WidgetType);
-				MatchedFactory = &Factory;
-			}
-		}
-
-		if (WidgetKeys.Num() != 1)
-		{
-			const FString Message = WidgetKeys.IsEmpty()
-				? BuildUnsupportedWidgetTypeMessage(JsonObject)
-				: FString::Printf(TEXT("Expected exactly one widget type. Keys: %s"), *FString::Join(WidgetKeys, TEXT(", ")));
-			return MakeValidationErrorWidget(Message);
-		}
-
-		TArray<FString> UnknownNodeKeys;
-		for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : JsonObject->Values)
-		{
-			if (Pair.Key != MatchedFactory->WidgetType
-				&& (!AdditionalNodeFields || !AdditionalNodeFields->Contains(Pair.Key)))
-			{
-				UnknownNodeKeys.Add(Pair.Key);
-			}
-		}
-		if (!UnknownNodeKeys.IsEmpty())
-		{
-			UnknownNodeKeys.Sort();
-			return MakeValidationErrorWidget(FString::Printf(
-				TEXT("Unsupported widget node keys: %s"), *FString::Join(UnknownNodeKeys, TEXT(", "))));
-		}
-
-		const TSharedPtr<FJsonValue> WidgetValue = JsonObject->TryGetField(MatchedFactory->WidgetType);
-		if (!WidgetValue.IsValid() || WidgetValue->Type != EJson::Object)
-		{
-			return MakeValidationErrorWidget(FString::Printf(
-				TEXT("%s must be a JSON object"), MatchedFactory->WidgetType));
-		}
-
-		const TSharedPtr<FJsonObject> WidgetJson = WidgetValue->AsObject();
-		FString Message;
-		if (TryBuildUnknownFieldMessage(MatchedFactory->WidgetType, WidgetJson, Message))
-		{
-			return MakeValidationErrorWidget(Message);
-		}
-		return MatchedFactory->CreateWidget(WidgetJson);
-	}
 
 	static FLinearColor LinearColorFromJsonArray(const TArray<TSharedPtr<FJsonValue>>* ColorArray)
 	{
@@ -604,7 +522,84 @@ bool FJsonToSlateWidgetConverter::ExecPythonSpecification(const FString& SpecIn)
 
 TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateWidgetFromJson(const TSharedPtr<FJsonObject>& JsonObject)
 {
-	return JsonSlateUI::CreateWidgetFromJsonInternal(JsonObject, nullptr);
+	return CreateWidgetFromJsonInternal(JsonObject, nullptr);
+}
+
+TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateWidgetFromJsonInternal(
+	const TSharedPtr<FJsonObject>& JsonObject,
+	const TSet<FString>* AdditionalNodeFields)
+{
+	static const TArray<JsonSlateUI::FWidgetFactoryEntry> Factories = {
+		{ TEXT("SCheckBox"), &FJsonToSlateWidgetConverter::CreateSCheckBoxFromJson },
+		{ TEXT("STextBlock"), &FJsonToSlateWidgetConverter::CreateSTextBlockFromJson },
+		{ TEXT("SButton"), &FJsonToSlateWidgetConverter::CreateSButtonFromJson },
+		{ TEXT("SEditableTextBox"), &FJsonToSlateWidgetConverter::CreateSEditableTextBoxFromJson },
+		{ TEXT("SComboBox"), &FJsonToSlateWidgetConverter::CreateSComboBoxFromJson },
+		{ TEXT("SSeparator"), &FJsonToSlateWidgetConverter::CreateSSeparatorFromJson },
+		{ TEXT("SBorder"), &FJsonToSlateWidgetConverter::CreateSBorderFromJson },
+		{ TEXT("SBox"), &FJsonToSlateWidgetConverter::CreateSBoxFromJson },
+		{ TEXT("SHorizontalBox"), &FJsonToSlateWidgetConverter::CreateSHorizontalBoxFromJson },
+		{ TEXT("SVerticalBox"), &FJsonToSlateWidgetConverter::CreateSVerticalBoxFromJson },
+		{ TEXT("SImage"), &FJsonToSlateWidgetConverter::CreateSImageFromJson },
+		{ TEXT("SAssetThumbnail"), &FJsonToSlateWidgetConverter::CreateSAssetThumbnailFromJson },
+		{ TEXT("SScrollBox"), &FJsonToSlateWidgetConverter::CreateSScrollBoxFromJson },
+		{ TEXT("SListView"), &FJsonToSlateWidgetConverter::CreateSListViewFromJson }
+	};
+
+	if (!JsonObject.IsValid())
+	{
+		return JsonSlateUI::MakeValidationErrorWidget(TEXT("Invalid json object"));
+	}
+
+	const JsonSlateUI::FWidgetFactoryEntry* MatchedFactory = nullptr;
+	TArray<FString> WidgetKeys;
+	for (const JsonSlateUI::FWidgetFactoryEntry& Factory : Factories)
+	{
+		if (JsonObject->HasField(Factory.WidgetType))
+		{
+			WidgetKeys.Add(Factory.WidgetType);
+			MatchedFactory = &Factory;
+		}
+	}
+
+	if (WidgetKeys.Num() != 1)
+	{
+		const FString Message = WidgetKeys.IsEmpty()
+			? JsonSlateUI::BuildUnsupportedWidgetTypeMessage(JsonObject)
+			: FString::Printf(TEXT("Expected exactly one widget type. Keys: %s"), *FString::Join(WidgetKeys, TEXT(", ")));
+		return JsonSlateUI::MakeValidationErrorWidget(Message);
+	}
+
+	TArray<FString> UnknownNodeKeys;
+	for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : JsonObject->Values)
+	{
+		if (Pair.Key != MatchedFactory->WidgetType
+			&& (!AdditionalNodeFields || !AdditionalNodeFields->Contains(Pair.Key)))
+		{
+			UnknownNodeKeys.Add(Pair.Key);
+		}
+	}
+	if (!UnknownNodeKeys.IsEmpty())
+	{
+		UnknownNodeKeys.Sort();
+		return JsonSlateUI::MakeValidationErrorWidget(FString::Printf(
+			TEXT("Unsupported widget node keys: %s"), *FString::Join(UnknownNodeKeys, TEXT(", "))));
+	}
+
+	const TSharedPtr<FJsonValue> WidgetValue = JsonObject->TryGetField(MatchedFactory->WidgetType);
+	if (!WidgetValue.IsValid() || WidgetValue->Type != EJson::Object)
+	{
+		return JsonSlateUI::MakeValidationErrorWidget(FString::Printf(
+			TEXT("%s must be a JSON object"), MatchedFactory->WidgetType));
+	}
+
+	const TSharedPtr<FJsonObject> WidgetJson = WidgetValue->AsObject();
+	FString Message;
+	if (JsonSlateUI::TryBuildUnknownFieldMessage(MatchedFactory->WidgetType, WidgetJson, Message))
+	{
+		return JsonSlateUI::MakeValidationErrorWidget(Message);
+	}
+	return MatchedFactory->CreateWidget(WidgetJson);
 }
 
 TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSCheckBoxFromJson(const TSharedPtr<FJsonObject>& CheckBoxJson)
@@ -733,7 +728,7 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSHorizontalBoxFromJson(co
 		}
 
 		Slot[
-			JsonSlateUI::CreateWidgetFromJsonInternal(ItemObject, &JsonSlateUI::HorizontalSlotFields)
+			CreateWidgetFromJsonInternal(ItemObject, &JsonSlateUI::HorizontalSlotFields)
 		];
 	}
 	return HorizontalBox;
@@ -825,7 +820,7 @@ TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateSVerticalBoxFromJson(cons
 		}
 
 		Slot[
-			JsonSlateUI::CreateWidgetFromJsonInternal(ItemObject, &JsonSlateUI::VerticalSlotFields)
+			CreateWidgetFromJsonInternal(ItemObject, &JsonSlateUI::VerticalSlotFields)
 		];
 	}
 	return VerticalBox;

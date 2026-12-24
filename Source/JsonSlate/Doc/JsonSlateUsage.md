@@ -303,7 +303,7 @@ bAllowPythonExecution=True
 2. 默认已用 **`Content/PythonBridgeDemo.json`** 联调 `InitPyCmd` / `OnClick`；另可试用 **`Example/MiniExample.json`**、**`Content/Dev/`**、**`Content/Preset/`** 与 **`Content/Complex/`** 样例（索引见 **`Content/CONTENT.md`**）。
 3. 在**当前 `JsonFilePath` 所在目录**下保存该 JSON，即可触发 Tab 刷新。
 4. Python 逻辑放在 `PythonScripts/` 模块中，JSON 只写短 `InitPyCmd` / `OnClick`。
-5. 扩展新控件：在 `GetAllowedWidgetFields` 与 `GetWidgetFactories` 中登记字段和工厂，横/纵槽位会自动走同一分发。
+5. 扩展新控件：在 `GetAllowedWidgetFields` 与 `CreateWidgetFromJsonInternal` 的工厂表中登记字段和工厂，横/纵槽位会自动走同一分发。
 6. 问题排查：查看 Output Log 中带 `JsonSlate` 的日志，按 §2.5 检查执行开关、编译开关、Python 插件与 `.py` 路径。
 7. 改动关键字/字段后，建议运行回归：
    - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
