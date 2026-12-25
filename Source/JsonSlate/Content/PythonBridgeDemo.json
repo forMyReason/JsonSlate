@@ -1,5 +1,6 @@
 ﻿{
     "TabLabel": "Json 联动示例",
+    "InitTabSize": [720, 720],
     "InitPyCmd": "init_sample.py",
     "Root": {
         "SHorizontalBox": {

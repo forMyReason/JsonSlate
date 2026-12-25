@@ -263,7 +263,7 @@ bAllowPythonExecution=True
 | `Root` | **必填**。根控件对象（内含且仅一个控件类型键，见下节匹配顺序）。 |
 | `TabLabel` | 可选。Nomad 标签页标题。 |
 | `InitPyCmd` | 可选。生成界面成功后执行 Python（规则见 `Source/JsonSlate/Doc/JsonSlateUsage.md` §2）。 |
-| `InitTabSize` | 出现在 JSON 中但 **当前未应用**（`InitWidgetProperty` 内仍为 TODO）。 |
+| `InitTabSize` | 可选。`[W,H]`，Nomad 浮动窗口客户区大小；停靠在主编辑器时忽略。 |
 
 ### 单节点控件键（`CreateWidgetFromJson`）
 

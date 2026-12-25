@@ -28,14 +28,15 @@
 3. **反序列化**：`FJsonSerializer::Deserialize` → 根对象 `FJsonObject`。
 4. **构建界面**：若存在 `Root`，取其对象，调用 `CreateWidgetFromJson(Root)` 递归生成 `SWidget` 树。
 5. **InitPyCmd（可选）**：若根 JSON 含 `InitPyCmd`，在**首次打开面板并成功生成界面后**调用 `ExecPythonSpecification`（规则见 §2）。
-6. **Tab 标题**：若存在 `TabLabel`，由 `InitWidgetProperty` 设置 Dock Tab 标题。
-7. **热重载**：`DirectoryWatcher` 监听 **`FPaths::GetPath(JsonFilePath)`**（即 JSON 文件**所在目录**，不是整个插件根目录）。当**当前加载的 JSON 文件名**与磁盘上被修改的文件一致时，合并同帧通知并在下一帧刷新 Tab 内容、重新应用 `TabLabel`；**不会重复执行 `InitPyCmd`**。默认指向 `Content/PythonBridgeDemo.json` 时，监视的是 **`Content/`**；若将 `JsonFilePath` 改为 `Example/MiniExample.json`，监视目录会变为 **`Example/`**。
+6. **Tab 标题 / 窗口大小**：若存在 `TabLabel`，由 `InitWidgetProperty` 设置 Dock Tab 标题。若存在 `InitTabSize` `[W,H]`，在 Nomad **浮动窗口**就绪后 `Resize`（首次 spawn 时 Tab 尚未入窗，会延后一拍）；停靠在主编辑器内时不改主窗口尺寸。
+7. **热重载**：`DirectoryWatcher` 监听 **`FPaths::GetPath(JsonFilePath)`**（即 JSON 文件**所在目录**，不是整个插件根目录）。当**当前加载的 JSON 文件名**与磁盘上被修改的文件一致时，合并同帧通知并在下一帧刷新 Tab 内容、重新应用 `TabLabel` 与 `InitTabSize`；**不会重复执行 `InitPyCmd`**。默认指向 `Content/PythonBridgeDemo.json` 时，监视的是 **`Content/`**；若将 `JsonFilePath` 改为 `Example/MiniExample.json`，监视目录会变为 **`Example/`**。
 
 ```
 读 JsonFilePath → Deserialize
        → 有 Root? → CreateWidgetFromJson(Root) → Slate 树
        → InitPyCmd? → ExecPythonSpecification
        → TabLabel → SetLabel
+       → InitTabSize → Resize 浮动窗口
 ```
 
 ### 1.2 与 Python 无关时
@@ -133,7 +134,7 @@ bAllowPythonExecution=True
 | `Root` | Object | **必填**（否则见 §4 错误面板）。唯一根控件对象，见 §3.2。 |
 | `TabLabel` | String | 可选。Dock Tab 标题。 |
 | `InitPyCmd` | String | 可选。生成 Widget 后执行 Python，规则见 §2。 |
-| `InitTabSize` | `[W,H]` | 预留；当前未应用。 |
+| `InitTabSize` | `[W,H]` | 可选。Nomad 浮动窗口客户区大小（Slate 单位）。停靠进主编辑器时忽略。 |
 | `_Note` | String Array | 可选。仅记录说明，不参与界面构建。 |
 
 ### 3.2 根控件键（`Root` 内仅择一，`CreateWidgetFromJson`）
@@ -281,7 +282,7 @@ bAllowPythonExecution=True
 - 每个节点对象必须且只能包含一个控件类型键；多控件键、未知节点键或非对象负载都会显示校验错误。
 - 根节点、`Child` 与横/纵 `Slots` 使用相同的控件分发和字段白名单校验；出现未知字段时直接显示错误面板，避免“静默忽略”。
 - `Slots` 非法时显示红色错误提示，避免崩溃。
-- 热重载后 `TabLabel` 会随新 JSON 再次应用；`InitPyCmd` 仅在首次打开面板时执行。
+- 热重载后 `TabLabel` 与 `InitTabSize` 会随新 JSON 再次应用；`InitPyCmd` 仅在首次打开面板时执行。
 
 ---
 

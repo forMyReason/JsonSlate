@@ -16,6 +16,8 @@
 #include "JsonToSlateWidgetConverter.h"
 #include "Interfaces/IPluginManager.h"
 #include "Containers/Ticker.h"
+#include "Widgets/Docking/SDockTab.h"
+#include "Widgets/SWindow.h"
 
 #define LOCTEXT_NAMESPACE "FJsonSlateModule"
 
@@ -32,6 +34,46 @@ namespace
 
 		return FPaths::ConvertRelativePathToFull(
 			FPaths::Combine(Plugin->GetBaseDir(), TEXT("Source/JsonSlate/Content/")));
+	}
+
+	/** 仅 Resize Nomad 浮动窗口；停靠在主编辑器时返回 true（视为已处理，避免改主窗口）。 */
+	bool TryResizeNomadTabWindow(const TSharedRef<SDockTab>& Tab, const FVector2D Size)
+	{
+		const TSharedPtr<SWindow> Window = Tab->GetParentWindow();
+		if (!Window.IsValid())
+		{
+			return false;
+		}
+
+		const TSharedPtr<SWindow> RootWindow = FGlobalTabmanager::Get()->GetRootWindow();
+		if (RootWindow.IsValid() && Window == RootWindow)
+		{
+			return true;
+		}
+
+		Window->Resize(Size);
+		return true;
+	}
+
+	void ApplyInitTabSize(const TSharedRef<SDockTab>& Tab, const FVector2D Size)
+	{
+		if (TryResizeNomadTabWindow(Tab, Size))
+		{
+			return;
+		}
+
+		// OnSpawnPluginTab 返回前 Tab 尚未挂到窗口，延后到进入布局后再 Resize。
+		TWeakPtr<SDockTab> WeakTab = Tab;
+		Tab->RegisterActiveTimer(0.f, FWidgetActiveTimerDelegate::CreateLambda(
+			[WeakTab, Size](double, float) -> EActiveTimerReturnType
+			{
+				const TSharedPtr<SDockTab> Pinned = WeakTab.Pin();
+				if (!Pinned.IsValid() || TryResizeNomadTabWindow(Pinned.ToSharedRef(), Size))
+				{
+					return EActiveTimerReturnType::Stop;
+				}
+				return EActiveTimerReturnType::Continue;
+			}));
 	}
 }
 
@@ -285,30 +327,29 @@ void FJsonSlateModule::InitWidgetProperty(const TSharedRef<SDockTab>& SlateResul
 	{
 		return;
 	}
+	
 	FString TabLabel;
-	if (JsonObject->HasField(TEXT("TabLabel")) && JsonObject->TryGetStringField(TEXT("TabLabel"), TabLabel))
+	if (JsonObject->TryGetStringField(TEXT("TabLabel"), TabLabel))
 	{
 		SlateResult->SetLabel(FText::FromString(TabLabel));
 	}
-	
-	// TODO: Tabsize
-	// const TArray<TSharedPtr<FJsonValue>>* TabSizeArray = nullptr;
-	// if (JsonObject->HasField(TEXT("InitTabSize")) && JsonObject->TryGetArrayField(TEXT("InitTabSize"), TabSizeArray) && TabSizeArray->Num() >= 2)
-	// {
-	// 	float Width = (*TabSizeArray)[0]->AsNumber();
-	// 	float Height = (*TabSizeArray)[1]->AsNumber();
-	// 	UE_LOG(LogTemp, Display, TEXT("TabSize: %f, %f"), Width, Height);
-	// 	// 尝试获取父窗口并设置大小
-	// 	TSharedPtr<SWindow> ParentWindow = FSlateApplication::Get().FindWidgetWindow(SlateResult);
-	// 	if (!ParentWindow.IsValid())
-	// 	{
-	// 		UE_LOG(LogTemp, Error, TEXT("ParentWindow Error"));
-	// 	}
-	// 	else
-	// 	{
-	// 		ParentWindow->Resize(FVector2D(Width, Height));
-	// 	}
-	// }
+
+	const TArray<TSharedPtr<FJsonValue>>* TabSizeArray = nullptr;
+	if (JsonObject->TryGetArrayField(TEXT("InitTabSize"), TabSizeArray) && TabSizeArray->Num() >= 2)
+	{
+		double Width = 0.0;
+		double Height = 0.0;
+		if ((*TabSizeArray)[0].IsValid() && (*TabSizeArray)[0]->TryGetNumber(Width)
+			&& (*TabSizeArray)[1].IsValid() && (*TabSizeArray)[1]->TryGetNumber(Height)
+			&& Width > 0.0 && Height > 0.0)
+		{
+			ApplyInitTabSize(SlateResult, FVector2D(Width, Height));
+		}
+		else
+		{
+			UE_LOG(LogTemp, Warning, TEXT("JsonSlate: InitTabSize 须为两个正数 [W,H]"));
+		}
+	}
 }
 
 void FJsonSlateModule::RegisterMenus()
