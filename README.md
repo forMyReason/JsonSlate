@@ -240,12 +240,13 @@ git clone https://github.com/forMyReason/JsonSlate.git JsonSlate
 
 Python 可执行编辑器内任意代码，JSON 中的 `InitPyCmd` / `OnClick` **不是授权开关**。只有同时完成以下三步才会执行：
 
-1. 将 `Source/JsonSlate/JsonSlate.Build.cs` 中 `bEnablePythonSupport` 改为 `true` 并重新编译；默认值为 `false`，此模式不需要 Python 插件。
+1. 在项目 `Config/DefaultGame.ini` 的 `[JsonSlate]` 下设置 `bEnablePythonSupport=True` 并重新编译；缺省为 `false`，此模式不需要 Python 插件。
 2. 在项目中启用 **Python Editor Script Plugin** 并重启编辑器。`JsonSlate.uplugin` 只声明可选关系，不会自动启用它。
-3. 仅对可信 JSON 和脚本，在项目 `Config/DefaultGame.ini` 中显式配置：
+3. 仅对可信 JSON 和脚本，在同一节显式配置：
 
 ```ini
 [JsonSlate]
+bEnablePythonSupport=True
 bAllowPythonExecution=True
 ```
 

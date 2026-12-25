@@ -52,14 +52,19 @@ public class JsonSlate : ModuleRules
 			}
 			);
 		
+		// 编译期从宿主项目 DefaultGame.ini [JsonSlate] bEnablePythonSupport 读取；缺省 false，不链接 Python 模块。
+		// 运行时执行仍须 bAllowPythonExecution=True，并在项目中启用 Python Editor Script Plugin。
+		bool bEnablePythonSupport = false;
+		if (Target.ProjectFile != null)
+		{
+			ConfigHierarchy GameConfig = ConfigCache.ReadHierarchy(ConfigHierarchyType.Game, Target.ProjectFile.Directory, Target.Platform);
+			GameConfig.GetBool("JsonSlate", "bEnablePythonSupport", out bEnablePythonSupport);
+		}
 		
-		// 默认不引用 Python 模块，纯 JSON → Slate 不依赖 Python 插件。
-		// 需要脚本联动时改为 true，并在项目中启用 Python Editor Script Plugin。
-		const bool bEnablePythonSupport = false;
 		PrivateDefinitions.Add("WITH_JSONSLATE_PYTHON=" + (bEnablePythonSupport ? "1" : "0"));
 		if (bEnablePythonSupport)
 		{
-			PrivateDependencyModuleNames.Add("PythonScriptPlugin");
+			PrivateIncludePathModuleNames.Add("PythonScriptPlugin");
 			DynamicallyLoadedModuleNames.Add("PythonScriptPlugin");
 		}
 	}

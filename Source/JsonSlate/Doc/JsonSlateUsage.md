@@ -84,7 +84,7 @@ IDE 体验差异：
 
 1. 对字符串 **Trim**；若为空，**不执行**并返回失败。
 2. 读取项目 `DefaultGame.ini` 的 `[JsonSlate] bAllowPythonExecution`；缺省为 `False`，未显式设为 `True` 时记录日志并拒绝执行。JSON 自身不能开启此开关。
-3. 若当前构建的 `bEnablePythonSupport=false`，记录错误日志并拒绝执行；默认即为此模式。
+3. 若当前构建未启用 Python（项目 `DefaultGame.ini` 的 `[JsonSlate] bEnablePythonSupport` 在**编译时**未设为 `True`），记录错误日志并拒绝执行；缺省为 `False`。
 4. 若 **Python 脚本插件不可用**（公开接口 `IPythonScriptPlugin::Get()` 为空），记录错误日志，**不执行**。
 5. **若以 `.py` 结尾**（大小写按实现中 `ToLower` 后判断）：
    - 将字符串视为**相对于 `PythonScripts/` 目录的文件名**（如 `init_sample.py`，允许其子目录）。
@@ -107,12 +107,13 @@ IDE 体验差异：
 
 Python 默认关闭，必须同时满足以下条件：
 
-1. 将 `JsonSlate.Build.cs` 的 `bEnablePythonSupport` 改为 `true` 并重新编译。默认 `false` 时无 `PythonScriptPlugin` / `Python3` 模块依赖。
+1. 在 `Config/DefaultGame.ini` 的 `[JsonSlate]` 下设置 `bEnablePythonSupport=True` 并**重新编译**（编译期开关；缺省 `False` 时不编译 Python 路径；为 `True` 时动态加载 `PythonScriptPlugin`，非静态模块依赖）。
 2. 在项目中启用 **Python Editor Script Plugin** 并重启编辑器；JsonSlate 的可选插件引用不会自动启用它。
-3. 对可信项目，在 `Config/DefaultGame.ini` 显式设置：
+3. 对可信项目，在同一节显式设置：
 
 ```ini
 [JsonSlate]
+bEnablePythonSupport=True
 bAllowPythonExecution=True
 ```
 

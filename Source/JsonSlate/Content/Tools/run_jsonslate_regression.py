@@ -154,7 +154,8 @@ def check_python_safety_contract(cpp_text: str) -> List[str]:
     descriptor = json.loads(PLUGIN_DESCRIPTOR.read_text(encoding="utf-8-sig"))
 
     required_snippets = {
-        "Python support must be opt-in": "const bool bEnablePythonSupport = false;",
+        "Python support must be opt-in from project config": 'GetBool("JsonSlate", "bEnablePythonSupport"',
+        "Python headers without static link": 'PrivateIncludePathModuleNames.Add("PythonScriptPlugin")',
         "Python module must be dynamically staged": 'DynamicallyLoadedModuleNames.Add("PythonScriptPlugin")',
     }
     for message, snippet in required_snippets.items():

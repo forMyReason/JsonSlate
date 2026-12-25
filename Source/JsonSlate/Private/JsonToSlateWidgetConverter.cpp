@@ -474,7 +474,7 @@ bool FJsonToSlateWidgetConverter::ExecPythonSpecification(const FString& SpecIn)
 	}
 
 #if !WITH_JSONSLATE_PYTHON
-	UE_LOG(LogTemp, Error, TEXT("JsonSlate: 当前构建未启用 Python 支持。请将 JsonSlate.Build.cs 中 bEnablePythonSupport 改为 true 后重新编译。"));
+	UE_LOG(LogTemp, Error, TEXT("JsonSlate: 当前构建未启用 Python 支持。请在项目 DefaultGame.ini 的 [JsonSlate] 下设置 bEnablePythonSupport=True 后重新编译。"));
 	return false;
 #else
 	IPythonScriptPlugin* PyPlugin = IPythonScriptPlugin::Get();
