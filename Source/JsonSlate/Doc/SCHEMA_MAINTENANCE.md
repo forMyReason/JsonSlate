@@ -8,11 +8,11 @@
 
 ## 文件关系（先理解这一张图）
 
-- 运行时关键字来源：`JsonSlate/Source/JsonSlate/Private/JsonToSlateWidgetConverter.cpp`
+- 运行时关键字来源：`Source/JsonSlate/Private/JsonToSlateWidgetConverter.cpp`（相对含 `JsonSlate.uplugin` 的 Git 根）
   - 关键函数：`GetAllowedWidgetFields`
-- Schema 生成器：`JsonSlate/Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
-- 生成结果：`JsonSlate/Source/JsonSlate/Content/JsonSlate.schema.json`
-- 静态回归：`JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+- Schema 生成器：`Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
+- 生成结果：`Source/JsonSlate/Content/JsonSlate.schema.json`
+- 静态回归：`Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
   - 直接复用生成器的 `build_schema`，不再另维护控件、Slot 或字段类型清单
 
 也就是说：
@@ -25,16 +25,18 @@
 
 ## 常用命令
 
-在仓库根目录执行：
+在含 `JsonSlate.uplugin` 的 Git 仓库根执行（与 `.github/workflows/ci.yml` 一致）：
 
 - 生成/更新 schema
-  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
+  - `powershell -ExecutionPolicy Bypass -File Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
 - 仅检查 schema 是否过期（CI 推荐）
-  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1 -Check`
+  - `powershell -ExecutionPolicy Bypass -File Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1 -Check`
 - 直接调用 Python 生成器
-  - `python JsonSlate/Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
+  - `python Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
 - 运行静态回归
-  - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+  - `python Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+
+嵌入 monorepo 的 `JsonSlate/` 子目录时，在 monorepo 根执行并为路径加上 `JsonSlate/` 前缀。
 
 ---
 
@@ -134,8 +136,8 @@
 
 Schema 映射由版本库内的配置文件提供：
 
-- 工作区为 **`L_UnrealPlugins` 仓库根目录**时：`L_UnrealPlugins/.vscode/settings.json`（匹配 `JsonSlate/Source/JsonSlate/Content/**/*.json`）。
-- 工作区仅为 **`JsonSlate` 插件根目录**时：`JsonSlate/.vscode/settings.json`（匹配 `Source/JsonSlate/Content/**/*.json`）。
+- 工作区为**本插件 Git 根**（含 `JsonSlate.uplugin`）时：`.vscode/settings.json`（匹配 `Source/JsonSlate/Content/**/*.json`）。
+- 工作区为**嵌入 monorepo 的父仓库根**时：父级 `.vscode/settings.json`（常见匹配 `JsonSlate/Source/JsonSlate/Content/**/*.json`，例如历史布局 `L_UnrealPlugins`）。
 
 若仍未生效，可手动检查：
 
@@ -149,10 +151,8 @@ Schema 映射由版本库内的配置文件提供：
 
 1. 打开 `Settings`
 2. 进入 `Languages & Frameworks` -> `Schemas and DTDs` -> `JSON Schema Mappings`
-3. 新增一个本地 schema，指向：
-   - `JsonSlate/Source/JsonSlate/Content/JsonSlate.schema.json`
-4. 添加文件匹配模式：
-   - `JsonSlate/Source/JsonSlate/Content/**/*.json`
+3. 新增一个本地 schema，指向仓库内的 `Source/JsonSlate/Content/JsonSlate.schema.json`（monorepo 嵌入时路径前加 `JsonSlate/`）。
+4. 添加文件匹配模式：`Source/JsonSlate/Content/**/*.json`（嵌入时同理加 `JsonSlate/` 前缀）。
 
 配置后重新打开 JSON 文件，补全与校验应生效。
 
@@ -165,7 +165,7 @@ Schema 映射由版本库内的配置文件提供：
 
 可先运行：
 
-- `python JsonSlate/Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py --check`
+- `python Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py --check`
 
 ### 想临时手改 schema 可以吗
 

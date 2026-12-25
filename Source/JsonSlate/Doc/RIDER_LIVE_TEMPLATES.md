@@ -5,7 +5,7 @@
 ## 适用范围
 
 - 文件类型：`JSON`
-- 目录建议：`JsonSlate/Source/JsonSlate/Content/**/*.json`
+- 目录建议：`Source/JsonSlate/Content/**/*.json`（插件 Git 根相对路径；monorepo 嵌入时前加 `JsonSlate/`）
 
 > 说明：Live Template 与 C++ 中 `GetAllowedWidgetFields` 支持的顶层控件关键字**一一对应**（共 14 条）。展开后请按实际场景修改字段；`Slots` / `Child` 嵌套结构仅作示例。
 
@@ -18,14 +18,14 @@
 - 模板源文件：`../Content/Tools/JsonSlate.LiveTemplates.xml`
 - 安装脚本：`../Content/Tools/install_rider_live_templates.ps1`
 
-在仓库根目录执行：
+在含 `JsonSlate.uplugin` 的 Git 仓库根执行：
 
 - 安装到脚本检测到的 Rider 版本目录（通常为本机已安装的 Rider）：
-  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1`
+  - `powershell -ExecutionPolicy Bypass -File Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1`
 - 安装到所有 Rider 版本目录：
-  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1 -AllVersions`
+  - `powershell -ExecutionPolicy Bypass -File Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1 -AllVersions`
 - 覆盖已安装模板：
-  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1 -Force`
+  - `powershell -ExecutionPolicy Bypass -File Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1 -Force`
 
 安装后请重启 Rider（或执行 `File -> Invalidate Caches / Restart`）。
 

@@ -1,6 +1,6 @@
 # JsonSlate — Agent 速查
 
-面向在本仓库内协作的 AI：完整功能说明以根目录 `README.md` 为准；本节只保留路径、命令与约束摘要（最后同步梳理：2026-12-17）。
+面向在本仓库内协作的 AI：完整功能说明以根目录 `README.md` 为准；本节只保留路径、命令与约束摘要（最后同步梳理：2026-12-26）。
 
 ## 定位
 
@@ -21,15 +21,17 @@
 | `Content/` 样例索引 | `Source/JsonSlate/Content/CONTENT.md` |
 | 回归套件 | `Source/JsonSlate/Content/Regression/README.md` |
 
-## 命令（在 `L_UnrealPlugins` 仓库根目录执行）
+## 命令（在含 `JsonSlate.uplugin` 的 Git 仓库根执行）
 
-- 生成/更新 Schema：`powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
+与 `.github/workflows/ci.yml` 一致；当前远程为独立插件仓 `forMyReason/JsonSlate`。
+
+- 生成/更新 Schema：`powershell -ExecutionPolicy Bypass -File Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
 - 仅检查 Schema 是否过期：同上，追加 `-Check`
-- 回归：`python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+- 回归：`python Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
 - UE Automation：在已编译插件的 UE 5.4 宿主工程中运行 `JsonSlate` 测试组；命令行示例见 `README.md#回归测试套件`。
-- 可选（同目录）：`install_precommit_hook.ps1`（提交前自动更新 Schema）、`install_rider_live_templates.ps1`
+- 可选（`Source/JsonSlate/Content/Tools/`）：`install_precommit_hook.ps1`（提交前自动更新 Schema）、`install_rider_live_templates.ps1`
 
-若当前 shell 已在插件根目录 `JsonSlate/` 下，上述路径去掉前缀 `JsonSlate/`。
+若插件作为子目录嵌入 monorepo（例如 `L_UnrealPlugins/JsonSlate/`），在 monorepo 根执行，并在上述路径前加 `JsonSlate/`。
 
 ## 约束
 
@@ -39,7 +41,7 @@
 
 ## IDE：JSON Schema 映射
 
-- 工作区为 **`L_UnrealPlugins` 仓库根**：`L_UnrealPlugins/.vscode/settings.json`
-- 工作区仅为 **`JsonSlate` 插件文件夹**：`JsonSlate/.vscode/settings.json`
+- 工作区为本插件 Git 根（含 `JsonSlate.uplugin`）：`.vscode/settings.json`
+- 工作区为嵌入 monorepo 的父仓库根：父级 `.vscode/settings.json`（`fileMatch` 通常带 `JsonSlate/` 前缀，见 `SCHEMA_MAINTENANCE.md`）
 
 细节见 `Source/JsonSlate/Doc/SCHEMA_MAINTENANCE.md` 中锚点 `#schema-ide`。

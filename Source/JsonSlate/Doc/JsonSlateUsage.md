@@ -308,7 +308,7 @@ bAllowPythonExecution=True
 5. 扩展新控件：在 `GetAllowedWidgetFields` 与 `CreateWidgetFromJsonInternal` 的工厂表中登记字段和工厂，横/纵槽位会自动走同一分发。
 6. 问题排查：查看 Output Log 中带 `JsonSlate` 的日志，按 §2.5 检查执行开关、编译开关、Python 插件与 `.py` 路径。
 7. 改动关键字/字段后，建议运行回归：
-   - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+   - `python Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`（插件 Git 根；monorepo 嵌入时路径前加 `JsonSlate/`）
 
 ---
 

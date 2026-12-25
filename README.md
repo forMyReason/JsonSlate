@@ -168,16 +168,18 @@ git clone https://github.com/forMyReason/JsonSlate.git JsonSlate
   - `Source/JsonSlate/Content/Tools/generate_jsonslate_schema.py`
   - 关键函数：`field_schema`、`widget_skeleton`
 
-常用命令（仓库根目录执行）：
+常用命令（在**本仓库根**执行，即含 `JsonSlate.uplugin` 的目录，与 `.github/workflows/ci.yml` 一致）：
 
 - 生成/更新 Schema：
-  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
+  - `powershell -ExecutionPolicy Bypass -File Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1`
 - 仅检查是否过期（CI 推荐）：
-  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1 -Check`
+  - `powershell -ExecutionPolicy Bypass -File Source/JsonSlate/Content/Tools/update_jsonslate_schema.ps1 -Check`
 - 安装 pre-commit（提交前自动更新并暂存 schema）：
-  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_precommit_hook.ps1`
+  - `powershell -ExecutionPolicy Bypass -File Source/JsonSlate/Content/Tools/install_precommit_hook.ps1`
 - 安装 Rider Live Templates（一键）：
-  - `powershell -ExecutionPolicy Bypass -File JsonSlate/Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1`
+  - `powershell -ExecutionPolicy Bypass -File Source/JsonSlate/Content/Tools/install_rider_live_templates.ps1`
+
+若本插件作为 `JsonSlate/` 子目录嵌入更大 monorepo，在 monorepo 根执行时，为上述路径加上 `JsonSlate/` 前缀。
 
 详细维护流程与 IDE 配置见：
 
@@ -192,8 +194,8 @@ git clone https://github.com/forMyReason/JsonSlate.git JsonSlate
   - `valid/`：应通过样例
   - `invalid/`：应失败样例
 - 执行脚本：`Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
-- 运行命令（仓库根目录）：
-  - `python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
+- 运行命令（本仓库根）：
+  - `python Source/JsonSlate/Content/Tools/run_jsonslate_regression.py`
 
 该脚本与 Schema 生成器共用同一份契约，校验关键字白名单、字段类型、必填项、递归结构及横纵 Slot 规则，并静态检查 Python 可选依赖与默认拒绝执行的安全边界，适合在改动关键字/字段或脚本集成后做快速回归。
 

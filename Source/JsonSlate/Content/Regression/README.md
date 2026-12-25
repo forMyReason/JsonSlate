@@ -9,10 +9,10 @@
 
 ## 运行方式
 
-在仓库根目录执行：
+在含 `JsonSlate.uplugin` 的 Git 仓库根执行：
 
 ```powershell
-python JsonSlate/Source/JsonSlate/Content/Tools/run_jsonslate_regression.py
+python Source/JsonSlate/Content/Tools/run_jsonslate_regression.py
 ```
 
 ## 当前校验覆盖
