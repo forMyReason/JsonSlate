@@ -9,10 +9,13 @@
 
 class FToolBarBuilder;
 class FMenuBuilder;
+struct FJsonSlateDirectoryWatchScope;
 
 class FJsonSlateModule : public IModuleInterface
 {
 public:
+
+	virtual ~FJsonSlateModule() override;
 
 	/** IModuleInterface implementation */
 	virtual void StartupModule() override;
@@ -38,11 +41,9 @@ private:
 	
 	static TSharedRef<SWidget> GenerateSlateFromJsonFile(TSharedPtr<FJsonObject>& JsonObject);
 
-	FDelegateHandle DirectoryWatcherHandle;
+	TSharedPtr<FJsonSlateDirectoryWatchScope> JsonFileDirectoryWatch;
 	FTSTicker::FDelegateHandle ReloadTickerHandle;
 	bool bReloadQueued = false;
-	void SetupFileWatcher();
-	void DestroyFileWatcher();
 	void OnFileChanged(const TArray<FFileChangeData>& FileChanges);
 	void OnJsonSlateTabClosed(TSharedRef<class SDockTab> Tab);
 };

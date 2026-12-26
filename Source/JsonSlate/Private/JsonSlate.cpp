@@ -77,6 +77,53 @@ namespace
 	}
 }
 
+/** 注册目录监视；析构时自动 Unregister。 */
+struct FJsonSlateDirectoryWatchScope
+{
+	FJsonSlateDirectoryWatchScope(FString InDirectory, IDirectoryWatcher::FDirectoryChanged OnDirectoryChanged)
+		: Directory(MoveTemp(InDirectory))
+	{
+		FDirectoryWatcherModule& DirectoryWatcherModule =
+			FModuleManager::LoadModuleChecked<FDirectoryWatcherModule>(TEXT("DirectoryWatcher"));
+		if (IDirectoryWatcher* DirectoryWatcher = DirectoryWatcherModule.Get())
+		{
+			DirectoryWatcher->RegisterDirectoryChangedCallback_Handle(
+				Directory,
+				MoveTemp(OnDirectoryChanged),
+				Handle);
+			if (!Handle.IsValid())
+			{
+				UE_LOG(LogTemp, Error, TEXT("JsonSlate: Failed to register directory watcher for %s"), *Directory);
+			}
+		}
+	}
+
+	~FJsonSlateDirectoryWatchScope()
+	{
+		if (!Handle.IsValid())
+		{
+			return;
+		}
+
+		FDirectoryWatcherModule& DirectoryWatcherModule =
+			FModuleManager::LoadModuleChecked<FDirectoryWatcherModule>(TEXT("DirectoryWatcher"));
+		if (IDirectoryWatcher* DirectoryWatcher = DirectoryWatcherModule.Get())
+		{
+			DirectoryWatcher->UnregisterDirectoryChangedCallback_Handle(Directory, Handle);
+		}
+		Handle.Reset();
+	}
+
+	FJsonSlateDirectoryWatchScope(const FJsonSlateDirectoryWatchScope&) = delete;
+	FJsonSlateDirectoryWatchScope& operator=(const FJsonSlateDirectoryWatchScope&) = delete;
+
+private:
+	FString Directory;
+	FDelegateHandle Handle;
+};
+
+FJsonSlateModule::~FJsonSlateModule() = default;
+
 FString FJsonSlateModule::FolderPath = GetJsonSlateContentDirectory();
 FString FJsonSlateModule::JsonFilePath = FJsonSlateModule::FolderPath + TEXT("PythonBridgeDemo.json");
 FString FJsonSlateModule::JsonPath_SCheckBox = FJsonSlateModule::FolderPath + TEXT("SCheckBox.json");
@@ -141,45 +188,6 @@ void FJsonSlateModule::StartupModule()
 		.SetMenuType(ETabSpawnerMenuType::Hidden);
 }
 
-void FJsonSlateModule::SetupFileWatcher()
-{
-	if (DirectoryWatcherHandle.IsValid())
-	{
-		return;
-	}
-
-	FDirectoryWatcherModule& DirectoryWatcherModule = FModuleManager::LoadModuleChecked<FDirectoryWatcherModule>(TEXT("DirectoryWatcher"));
-	if (IDirectoryWatcher* DirectoryWatcher = DirectoryWatcherModule.Get())
-	{
-		const FString Directory = FPaths::GetPath(FJsonSlateModule::JsonFilePath);
-		DirectoryWatcher->RegisterDirectoryChangedCallback_Handle(
-			Directory,
-			IDirectoryWatcher::FDirectoryChanged::CreateRaw(this, &FJsonSlateModule::OnFileChanged),
-			DirectoryWatcherHandle);
-
-		if (!DirectoryWatcherHandle.IsValid())
-		{
-			UE_LOG(LogTemp, Error, TEXT("Failed to register directory watcher"));
-		}
-	}
-}
-
-void FJsonSlateModule::DestroyFileWatcher()
-{
-	if (!DirectoryWatcherHandle.IsValid())
-	{
-		return;
-	}
-
-	FDirectoryWatcherModule& DirectoryWatcherModule = FModuleManager::LoadModuleChecked<FDirectoryWatcherModule>(TEXT("DirectoryWatcher"));
-	if (IDirectoryWatcher* DirectoryWatcher = DirectoryWatcherModule.Get())
-	{
-		const FString Directory = FPaths::GetPath(FJsonSlateModule::JsonFilePath);
-		DirectoryWatcher->UnregisterDirectoryChangedCallback_Handle(Directory, DirectoryWatcherHandle);
-	}
-	DirectoryWatcherHandle.Reset();
-}
-
 void FJsonSlateModule::OnJsonSlateTabClosed(TSharedRef<SDockTab> Tab)
 {
 	if (ReloadTickerHandle.IsValid())
@@ -188,7 +196,7 @@ void FJsonSlateModule::OnJsonSlateTabClosed(TSharedRef<SDockTab> Tab)
 		ReloadTickerHandle.Reset();
 	}
 	bReloadQueued = false;
-	DestroyFileWatcher();
+	JsonFileDirectoryWatch.Reset();
 }
 
 // Json文件更新，UI 自动更新
@@ -246,9 +254,8 @@ void FJsonSlateModule::ShutdownModule()
 	FJsonSlateCommands::Unregister();
 
 	FGlobalTabmanager::Get()->UnregisterNomadTabSpawner(JsonSlateTabName);
-	
-	// 清理文件监控
-	DestroyFileWatcher();
+
+	JsonFileDirectoryWatch.Reset();
 }
 
 // 只用来生成Slate
@@ -307,7 +314,9 @@ TSharedRef<SDockTab> FJsonSlateModule::OnSpawnPluginTab(const FSpawnTabArgs& Spa
 		.TabRole(ETabRole::NomadTab)
 		.OnTabClosed(SDockTab::FOnTabClosedCallback::CreateRaw(this, &FJsonSlateModule::OnJsonSlateTabClosed));
 
-	SetupFileWatcher();
+	JsonFileDirectoryWatch = MakeShared<FJsonSlateDirectoryWatchScope>(
+		FPaths::GetPath(FJsonSlateModule::JsonFilePath),
+		IDirectoryWatcher::FDirectoryChanged::CreateRaw(this, &FJsonSlateModule::OnFileChanged));
 
 	TSharedPtr<FJsonObject> JsonObject;
 	SlateResult->SetContent(GenerateSlateFromJsonFile(JsonObject));
