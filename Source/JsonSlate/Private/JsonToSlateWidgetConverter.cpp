@@ -29,6 +29,7 @@
 
 #if WITH_JSONSLATE_PYTHON
 #include "IPythonScriptPlugin.h"
+#include <exception>
 #endif
 
 #if WITH_EDITOR
@@ -518,28 +519,47 @@ namespace JsonSlatePython
 	}
 
 #if WITH_JSONSLATE_PYTHON
+	static void LogPythonExecIsolatedFailure(const FString& ContextLabel, const TCHAR* Detail)
+	{
+		UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python 执行失败（已隔离，不影响界面）[%s]: %s"), *ContextLabel, Detail);
+	}
+
+	static void RunPythonOnGameThread(const FString& Source, const FString& ContextLabel)
+	{
+		IPythonScriptPlugin* PyPlugin = IPythonScriptPlugin::Get();
+		if (!PyPlugin)
+		{
+			LogPythonExecIsolatedFailure(ContextLabel, TEXT("Python Script Plugin 不可用"));
+			return;
+		}
+
+		try
+		{
+			const bool bOk = PyPlugin->ExecPythonCommand(*Source);
+			if (!bOk)
+			{
+				LogPythonExecIsolatedFailure(ContextLabel, TEXT("脚本错误或插件拒绝执行"));
+				return;
+			}
+			UE_LOG(LogTemp, Log, TEXT("JsonSlate: Python 后台执行完成: %s"), *ContextLabel);
+		}
+		catch (const std::exception& Ex)
+		{
+			LogPythonExecIsolatedFailure(ContextLabel, UTF8_TO_TCHAR(Ex.what()));
+		}
+		catch (...)
+		{
+			LogPythonExecIsolatedFailure(ContextLabel, TEXT("未知 C++ 异常"));
+		}
+	}
+
 	static void DispatchPythonOnGameThread(FString Source, FString ContextLabel)
 	{
 		AsyncTask(
 			ENamedThreads::GameThread,
 			[Source = MoveTemp(Source), ContextLabel = MoveTemp(ContextLabel)]()
 			{
-				IPythonScriptPlugin* PyPlugin = IPythonScriptPlugin::Get();
-				if (!PyPlugin)
-				{
-					UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python Script Plugin 不可用，已取消后台执行: %s"), *ContextLabel);
-					return;
-				}
-
-				const bool bOk = PyPlugin->ExecPythonCommand(*Source);
-				if (!bOk)
-				{
-					UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python 后台执行失败: %s"), *ContextLabel);
-				}
-				else
-				{
-					UE_LOG(LogTemp, Log, TEXT("JsonSlate: Python 后台执行完成: %s"), *ContextLabel);
-				}
+				RunPythonOnGameThread(Source, ContextLabel);
 			});
 	}
 #endif
@@ -547,19 +567,28 @@ namespace JsonSlatePython
 
 bool FJsonToSlateWidgetConverter::ExecPythonSpecification(const FString& SpecIn)
 {
-	FString Source;
-	FString ContextLabel;
-	if (!JsonSlatePython::ResolvePythonSource(SpecIn, Source, ContextLabel))
+	try
 	{
-		return false;
-	}
+		FString Source;
+		FString ContextLabel;
+		if (!JsonSlatePython::ResolvePythonSource(SpecIn, Source, ContextLabel))
+		{
+			return false;
+		}
 
 #if WITH_JSONSLATE_PYTHON
-	JsonSlatePython::DispatchPythonOnGameThread(MoveTemp(Source), MoveTemp(ContextLabel));
-	return true;
+		JsonSlatePython::DispatchPythonOnGameThread(MoveTemp(Source), MoveTemp(ContextLabel));
+		return true;
 #else
-	return false;
+		return false;
 #endif
+	}
+	catch (...)
+	{
+		UE_LOG(LogTemp, Error, TEXT("JsonSlate: ExecPythonSpecification 发生异常（已隔离，不影响界面）: %s"),
+			*SpecIn.TrimStartAndEnd());
+		return false;
+	}
 }
 
 TSharedRef<SWidget> FJsonToSlateWidgetConverter::CreateWidgetFromJson(const TSharedPtr<FJsonObject>& JsonObject)

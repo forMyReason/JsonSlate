@@ -18,6 +18,7 @@ public:
 	 * 异步执行 Python（投递到 Game Thread 任务图，立即返回，不阻塞 Slate UI）。
 	 * 若以 .py 结尾则从 GetPythonScriptsDirectory() 加载文件内容再执行，否则将整段字符串当作 Python 源码执行。
 	 * 返回 true 表示已通过校验并已排队；实际执行结果见 Output Log。校验失败或未授权时返回 false。
+	 * 脚本或桥接层异常仅打日志，不向上抛出，不影响 Tab/按钮界面。
 	 * 需在 DefaultGame.ini [JsonSlate] 编译期 bEnablePythonSupport=True、运行时 bAllowPythonExecution=True。
 	 */
 	static bool ExecPythonSpecification(const FString& Spec);

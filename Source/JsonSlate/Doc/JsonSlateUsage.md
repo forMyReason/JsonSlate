@@ -93,6 +93,7 @@ IDE 体验差异：
    - 找不到或读失败会打日志。
 6. **若不满足 5**：将**整段字符串**当作 **Python 源码**直接执行（适合 `print(...)` 或单行语句）。
 7. **异步**：通过上述校验后，将 `IPythonScriptPlugin::ExecPythonCommand` **投递到 Game Thread 任务图**（`AsyncTask`），**立即返回**，不阻塞按钮点击或 Nomad 面板打开；长时脚本仍会在 Game Thread 上执行（符合 UE Python 线程要求）。成功排队返回 `true`；实际完成或失败见 Output Log 中 `JsonSlate: Python 后台执行完成/失败`。
+8. **隔离**：Python 脚本自身的语法/运行时错误由解释器处理（`ExecPythonCommand` 返回失败并打日志）。C++ 侧对 `ExecPythonSpecification` 与 Game Thread 上的 `ExecPythonCommand` 做 **try/catch**，桥接层若抛出 C++ 异常也只记 `已隔离，不影响界面`，**不会让 Tab/按钮 Slate 崩溃或卡死**。
 
 ### 2.3 `PythonScripts` 目录如何解析
 
