@@ -310,7 +310,7 @@ TSharedRef<SDockTab> FJsonSlateModule::OnSpawnPluginTab(const FSpawnTabArgs& Spa
 		JsonObject->TryGetStringField(TEXT("InitPyCmd"), InitPyCmd);
 		if (FJsonToSlateWidgetConverter::ExecPythonSpecification(InitPyCmd))
 		{
-			UE_LOG(LogTemp, Log, TEXT("JsonSlate: InitPyCmd 已执行。"));
+			UE_LOG(LogTemp, Log, TEXT("JsonSlate: InitPyCmd 已提交后台执行。"));
 		}
 	}
 	return SlateResult;

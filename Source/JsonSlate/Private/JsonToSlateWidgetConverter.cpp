@@ -21,6 +21,7 @@
 #include "UObject/StrongObjectPtr.h"
 #include "Math/UnrealMathUtility.h"
 #include "Misc/ConfigCacheIni.h"
+#include "Async/TaskGraphInterfaces.h"
 
 #ifndef WITH_JSONSLATE_PYTHON
 #define WITH_JSONSLATE_PYTHON 0
@@ -457,66 +458,107 @@ FString FJsonToSlateWidgetConverter::GetPythonScriptsDirectory()
 	return FString();
 }
 
-bool FJsonToSlateWidgetConverter::ExecPythonSpecification(const FString& SpecIn)
+namespace JsonSlatePython
 {
-	const FString Spec = SpecIn.TrimStartAndEnd();
-	if (Spec.IsEmpty())
+	/** 校验开关并解析出待执行的 Python 源码；OutContextLabel 用于异步完成后的日志说明。 */
+	static bool ResolvePythonSource(const FString& SpecIn, FString& OutSource, FString& OutContextLabel)
 	{
-		return false;
-	}
+		const FString Spec = SpecIn.TrimStartAndEnd();
+		if (Spec.IsEmpty())
+		{
+			return false;
+		}
 
-	bool bAllowPythonExecution = false;
-	GConfig->GetBool(TEXT("JsonSlate"), TEXT("bAllowPythonExecution"), bAllowPythonExecution, GGameIni);
-	if (!bAllowPythonExecution)
-	{
-		UE_LOG(LogTemp, Warning, TEXT("JsonSlate: 已拒绝执行 Python。请在项目 DefaultGame.ini 的 [JsonSlate] 下显式设置 bAllowPythonExecution=True。"));
-		return false;
-	}
+		bool bAllowPythonExecution = false;
+		GConfig->GetBool(TEXT("JsonSlate"), TEXT("bAllowPythonExecution"), bAllowPythonExecution, GGameIni);
+		if (!bAllowPythonExecution)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("JsonSlate: 已拒绝执行 Python。请在项目 DefaultGame.ini 的 [JsonSlate] 下显式设置 bAllowPythonExecution=True。"));
+			return false;
+		}
 
 #if !WITH_JSONSLATE_PYTHON
-	UE_LOG(LogTemp, Error, TEXT("JsonSlate: 当前构建未启用 Python 支持。请在项目 DefaultGame.ini 的 [JsonSlate] 下设置 bEnablePythonSupport=True 后重新编译。"));
-	return false;
+		UE_LOG(LogTemp, Error, TEXT("JsonSlate: 当前构建未启用 Python 支持。请在项目 DefaultGame.ini 的 [JsonSlate] 下设置 bEnablePythonSupport=True 后重新编译。"));
+		return false;
 #else
-	IPythonScriptPlugin* PyPlugin = IPythonScriptPlugin::Get();
-	if (!PyPlugin)
-	{
-		UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python Script Plugin 不可用，无法执行: %s"), *Spec);
-		return false;
-	}
+		if (!IPythonScriptPlugin::Get())
+		{
+			UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python Script Plugin 不可用，无法执行: %s"), *Spec);
+			return false;
+		}
 
-	FString Source;
-	if (Spec.ToLower().EndsWith(TEXT(".py")))
-	{
-		const FString ScriptsDirectory = GetPythonScriptsDirectory();
-		if (ScriptsDirectory.IsEmpty())
+		if (Spec.ToLower().EndsWith(TEXT(".py")))
 		{
-			return false;
-		}
-		const FString FullPath = FPaths::ConvertRelativePathToFull(FPaths::Combine(ScriptsDirectory, Spec));
-		if (!FPaths::IsUnderDirectory(FullPath, ScriptsDirectory))
-		{
-			UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python 脚本必须位于 PythonScripts 目录内: %s"), *Spec);
-			return false;
-		}
-		if (FPaths::FileExists(FullPath) && FFileHelper::LoadFileToString(Source, *FullPath))
-		{
-			const bool bOk = PyPlugin->ExecPythonCommand(*Source);
-			if (!bOk)
+			const FString ScriptsDirectory = FJsonToSlateWidgetConverter::GetPythonScriptsDirectory();
+			if (ScriptsDirectory.IsEmpty())
 			{
-				UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python 执行失败（脚本文件）: %s"), *FullPath);
+				return false;
 			}
-			return bOk;
+
+			const FString FullPath = FPaths::ConvertRelativePathToFull(FPaths::Combine(ScriptsDirectory, Spec));
+			if (!FPaths::IsUnderDirectory(FullPath, ScriptsDirectory))
+			{
+				UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python 脚本必须位于 PythonScripts 目录内: %s"), *Spec);
+				return false;
+			}
+
+			if (FPaths::FileExists(FullPath) && FFileHelper::LoadFileToString(OutSource, *FullPath))
+			{
+				OutContextLabel = FullPath;
+				return true;
+			}
+			UE_LOG(LogTemp, Error, TEXT("JsonSlate: 未找到或无法读取 Python 脚本: %s"), *FullPath);
+			return false;
 		}
-		UE_LOG(LogTemp, Error, TEXT("JsonSlate: 未找到或无法读取 Python 脚本: %s"), *FullPath);
+
+		OutSource = Spec;
+		OutContextLabel = TEXT("内联命令");
+		return true;
+#endif
+	}
+
+#if WITH_JSONSLATE_PYTHON
+	static void DispatchPythonOnGameThread(FString Source, FString ContextLabel)
+	{
+		AsyncTask(
+			ENamedThreads::GameThread,
+			[Source = MoveTemp(Source), ContextLabel = MoveTemp(ContextLabel)]()
+			{
+				IPythonScriptPlugin* PyPlugin = IPythonScriptPlugin::Get();
+				if (!PyPlugin)
+				{
+					UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python Script Plugin 不可用，已取消后台执行: %s"), *ContextLabel);
+					return;
+				}
+
+				const bool bOk = PyPlugin->ExecPythonCommand(*Source);
+				if (!bOk)
+				{
+					UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python 后台执行失败: %s"), *ContextLabel);
+				}
+				else
+				{
+					UE_LOG(LogTemp, Log, TEXT("JsonSlate: Python 后台执行完成: %s"), *ContextLabel);
+				}
+			});
+	}
+#endif
+}
+
+bool FJsonToSlateWidgetConverter::ExecPythonSpecification(const FString& SpecIn)
+{
+	FString Source;
+	FString ContextLabel;
+	if (!JsonSlatePython::ResolvePythonSource(SpecIn, Source, ContextLabel))
+	{
 		return false;
 	}
 
-	const bool bOk = PyPlugin->ExecPythonCommand(*Spec);
-	if (!bOk)
-	{
-		UE_LOG(LogTemp, Error, TEXT("JsonSlate: Python 执行失败（内联命令）"));
-	}
-	return bOk;
+#if WITH_JSONSLATE_PYTHON
+	JsonSlatePython::DispatchPythonOnGameThread(MoveTemp(Source), MoveTemp(ContextLabel));
+	return true;
+#else
+	return false;
 #endif
 }
 
