@@ -461,6 +461,20 @@ FString FJsonToSlateWidgetConverter::GetPythonScriptsDirectory()
 
 namespace JsonSlatePython
 {
+	/** ExecPythonCommand 以 exec 字符串运行 .py，无 __file__；预先注入 PythonScripts 根目录供 import。 */
+	static FString MakePythonScriptsPathBootstrap(const FString& ScriptsDirectory)
+	{
+		FString Normalized = FPaths::ConvertRelativePathToFull(ScriptsDirectory);
+		Normalized.ReplaceInline(TEXT("\\"), TEXT("/"));
+		Normalized.ReplaceInline(TEXT("'"), TEXT("\\'"));
+		return FString::Printf(
+			TEXT("import sys\n")
+			TEXT("_jsonslate_scripts = '%s'\n")
+			TEXT("if _jsonslate_scripts not in sys.path:\n")
+			TEXT("    sys.path.insert(0, _jsonslate_scripts)\n\n"),
+			*Normalized);
+	}
+
 	/** 校验开关并解析出待执行的 Python 源码；OutContextLabel 用于异步完成后的日志说明。 */
 	static bool ResolvePythonSource(const FString& SpecIn, FString& OutSource, FString& OutContextLabel)
 	{
@@ -503,8 +517,10 @@ namespace JsonSlatePython
 				return false;
 			}
 
-			if (FPaths::FileExists(FullPath) && FFileHelper::LoadFileToString(OutSource, *FullPath))
+			FString ScriptBody;
+			if (FPaths::FileExists(FullPath) && FFileHelper::LoadFileToString(ScriptBody, *FullPath))
 			{
+				OutSource = MakePythonScriptsPathBootstrap(ScriptsDirectory) + ScriptBody;
 				OutContextLabel = FullPath;
 				return true;
 			}

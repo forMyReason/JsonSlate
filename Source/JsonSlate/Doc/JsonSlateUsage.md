@@ -89,11 +89,13 @@ IDE 体验差异：
 4. 若 **Python 脚本插件不可用**（公开接口 `IPythonScriptPlugin::Get()` 为空），记录错误日志，**不执行**。
 5. **若以 `.py` 结尾**（大小写按实现中 `ToLower` 后判断）：
    - 将字符串视为**相对于 `PythonScripts/` 目录的文件名**（如 `init_sample.py`，允许其子目录）。
-   - 完整路径 = `GetPythonScriptsDirectory()` + 该文件名；拒绝解析后越出该目录的路径，文件须存在且可读，读入全文后作为 **Python 源码**执行。
+   - 完整路径 = `GetPythonScriptsDirectory()` + 该文件名；拒绝解析后越出该目录的路径，文件须存在且可读，读入全文后作为 **Python 源码**执行（`ExecPythonCommand` 以字符串 `exec` 运行，**无 `__file__`**）。
+   - 执行前 C++ 会在源码前注入 `PythonScripts` 根目录到 `sys.path`，以便子目录脚本 `import jsonslate_deferred` 等同目录模块。
    - 找不到或读失败会打日志。
-6. **若不满足 5**：将**整段字符串**当作 **Python 源码**直接执行（适合 `print(...)` 或单行语句）。
-7. **异步**：通过上述校验后，将 `IPythonScriptPlugin::ExecPythonCommand` **投递到 Game Thread 任务图**（`AsyncTask`），**立即返回**，不阻塞按钮点击或 Nomad 面板打开；长时脚本仍会在 Game Thread 上执行（符合 UE Python 线程要求）。成功排队返回 `true`；实际完成或失败见 Output Log 中 `JsonSlate: Python 后台执行完成/失败`。
-8. **隔离**：Python 脚本自身的语法/运行时错误由解释器处理（`ExecPythonCommand` 返回失败并打日志）。C++ 侧对 `ExecPythonSpecification` 与 Game Thread 上的 `ExecPythonCommand` 做 **try/catch**，桥接层若抛出 C++ 异常也只记 `已隔离，不影响界面`，**不会让 Tab/按钮 Slate 崩溃或卡死**。
+6. **若不满足 5**：将**整段字符串**当作 **Python 源码**直接执行（适合 `print(...)` 或单行语句）；不自动注入 `sys.path`。
+7. **调度（对 UI 非阻塞提交）**：通过上述校验后，将 `IPythonScriptPlugin::ExecPythonCommand` **投递到 Game Thread 任务图**（`AsyncTask`），`ExecPythonSpecification` **立即返回**，不在本次 `OnClick` 调用栈里同步跑完整段脚本。返回值 `true` 表示**校验通过且已入队**，不表示 Python 已成功跑完。实际完成或失败见 Output Log 中 `JsonSlate: Python 后台执行完成/失败`。
+8. **执行（仍在 Game Thread）**：Python 编辑器 API 须在 **Game Thread**；`AsyncTask` **不会**把工作线程并行化。单次 `ExecPythonCommand` 在语义上仍是**同步执行**该次提交的源码，直到该次调用返回（见 §2.6 分帧）。
+9. **隔离**：Python 脚本自身的语法/运行时错误由解释器处理（`ExecPythonCommand` 返回失败并打日志）。C++ 侧对 `ExecPythonSpecification` 与 Game Thread 上的 `ExecPythonCommand` 做 **try/catch**，桥接层若抛出 C++ 异常也只记 `已隔离，不影响界面`，**不会让 Tab/按钮 Slate 崩溃或卡死**。
 
 ### 2.3 `PythonScripts` 目录如何解析
 
@@ -104,7 +106,7 @@ IDE 体验差异：
 
 - **仅** `SButton` 支持 `OnClick`；未配置时按钮**无点击回调**（仍可显示、可被点到，无逻辑）。
 - `OnClick`**只**调用 `ExecPythonSpecification`，**不会**调用 C++ 其它 API、不会执行控制台命令。
-- 需要复杂逻辑时：把逻辑放在 `PythonScripts/` 下的 `.py` 模块中，`OnClick` 写 `import` + 调用或 `exec(open(...))` 等（仍属 Python）。
+- 需要复杂逻辑时：把逻辑放在 `PythonScripts/` 下的 `.py` 模块中；子目录脚本可 `import` 根目录模块（如 `jsonslate_deferred`，依赖 §2.2 的 `sys.path` 注入）。
 
 ### 2.5 启用、安全与排查
 
@@ -123,6 +125,20 @@ bAllowPythonExecution=True
 - 开关缺失或为 `False` 时，`InitPyCmd` / `OnClick` 均拒绝执行；Python 不是沙箱，内联代码与 `.py` 文件都拥有编辑器 Python 的完整权限，不要执行不可信 JSON。
 - `.py` 文件须放在上述 **`PythonScripts`** 目录及其子目录内，且路径与 JSON 中文件名一致；拒绝 `..` 等越界路径。
 - 失败时查看 **Output Log** 中带 `JsonSlate` 的日志，依次检查执行开关、编译开关、Python 插件和脚本路径。
+
+### 2.6 长耗时脚本与分帧（避免卡编辑器）
+
+JsonSlate **不会**对任意 `OnClick` / `InitPyCmd` 脚本自动分帧。若脚本在单次 `ExecPythonCommand` 内长时间占用 Game Thread（如 `time.sleep`、超大循环、一次性遍历全关卡），编辑器仍会明显卡顿。`AsyncTask` 只解决**尽快结束点击回调与入队**，不缩短脚本本身的占用时间。
+
+**推荐做法**（仍在 Game Thread，按 Slate Tick 摊销工作量）：
+
+| 组件 | 路径 | 作用 |
+|------|------|------|
+| 分帧工具 | `PythonScripts/jsonslate_deferred.py` | `run_after_elapsed`（跨帧累计等待，不用 `sleep`）、`run_batched`（每帧处理有限个元素） |
+| 参考实现 | `PythonScripts/Export/export_actor_json.py` | 先分帧等待（可调 `BLOCK_SECONDS`），再分帧导出（`USE_DEFERRED_EXPORT`、`ACTORS_PER_TICK`） |
+| 同类模式 | `PythonScripts/Export/merge_static_actor_to_fbx.py` | 使用 `register_slate_pre_tick_callback` 将销毁等操作推迟到下一 Tick |
+
+给同事或 AI 生成脚本时：短逻辑可直接写；**导出、批处理、模拟长任务**应参照 `export_actor_json.py` 使用 `jsonslate_deferred`，或自行注册 Slate Tick。内联 Python（非 `.py` 文件）无法享受 C++ 的 `sys.path` 注入，不应依赖 `import jsonslate_deferred`，除非自行修改 `sys.path`。
 
 ---
 
@@ -361,6 +377,8 @@ bAllowPythonExecution=True
 | `Content/CONTENT.md` | `Content/` 下样例目录说明（Dev / Preset / Complex / Tools / Regression） |
 | `Example/MiniExample.json` | 可选入门/嵌套布局示例（需在 `JsonSlate.h` 中改 `JsonFilePath`） |
 | `PythonScripts/*.py` | 供 JSON 中 `*.py` 文件名引用 |
+| `PythonScripts/jsonslate_deferred.py` | Slate Tick 分帧；长耗时脚本见 §2.6 |
+| `PythonScripts/Export/export_actor_json.py` | 分帧导出 StaticMeshActor Transform 样例 |
 
 ---
 

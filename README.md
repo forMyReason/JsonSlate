@@ -254,6 +254,8 @@ bAllowPythonExecution=True
 
 删除该配置或设为 `False` 会同时拒绝 `InitPyCmd` 与按钮 `OnClick`，并记录日志。脚本文件只能位于插件 `Source/JsonSlate/PythonScripts/` 内；内联 Python 不做沙箱隔离，请勿对不可信配置开启。
 
+长耗时脚本须在 Python 侧按 Slate Tick 分帧（`PythonScripts/jsonslate_deferred.py`），否则仍会占用 Game Thread；调度语义与示例见 `Source/JsonSlate/Doc/JsonSlateUsage.md` §2.6。
+
 ---
 
 ## KeyWords

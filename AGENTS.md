@@ -38,6 +38,7 @@
 - **勿手改** `Source/JsonSlate/Content/JsonSlate.schema.json`；改 `JsonToSlateWidgetConverter.cpp` 或 `generate_jsonslate_schema.py` 后重新生成。
 - 控件与字段以 C++ 白名单为准；更新关键字后同步 `JsonSlateUsage.md`、Schema 流程与回归预期。
 - **开发与文档基线**：UE 5.4（见 `README.md` 兼容性说明）。
+- **Python 长耗时**：框架不自动分帧；脚本用 `Source/JsonSlate/PythonScripts/jsonslate_deferred.py`，规则见 `Source/JsonSlate/Doc/JsonSlateUsage.md` §2.6。
 
 ## IDE：JSON Schema 映射
 

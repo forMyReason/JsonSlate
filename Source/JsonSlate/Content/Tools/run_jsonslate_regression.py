@@ -169,6 +169,8 @@ def check_python_safety_contract(cpp_text: str) -> List[str]:
         'GConfig->GetBool(TEXT("JsonSlate"), TEXT("bAllowPythonExecution")',
         "#if !WITH_JSONSLATE_PYTHON",
         "FPaths::IsUnderDirectory(FullPath, ScriptsDirectory)",
+        "MakePythonScriptsPathBootstrap",
+        "_jsonslate_scripts",
     ):
         if snippet not in cpp_text:
             errors.append(f"Missing Python safety guard: {snippet}")
