@@ -42,6 +42,7 @@ private:
 	FTSTicker::FDelegateHandle ReloadTickerHandle;
 	bool bReloadQueued = false;
 	void SetupFileWatcher();
-	void DestroyFileWatcher() const;
+	void DestroyFileWatcher();
 	void OnFileChanged(const TArray<FFileChangeData>& FileChanges);
+	void OnJsonSlateTabClosed(TSharedRef<class SDockTab> Tab);
 };

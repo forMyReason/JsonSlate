@@ -29,7 +29,7 @@
 4. **构建界面**：若存在 `Root`，取其对象，调用 `CreateWidgetFromJson(Root)` 递归生成 `SWidget` 树。
 5. **InitPyCmd（可选）**：若根 JSON 含 `InitPyCmd`，在**首次打开面板并成功生成界面后**调用 `ExecPythonSpecification`（规则见 §2）。
 6. **Tab 标题 / 窗口大小**：若存在 `TabLabel`，由 `InitWidgetProperty` 设置 Dock Tab 标题。若存在 `InitTabSize` `[W,H]`，在 Nomad **浮动窗口**就绪后 `Resize`（首次 spawn 时 Tab 尚未入窗，会延后一拍）；停靠在主编辑器内时不改主窗口尺寸。
-7. **热重载**：`DirectoryWatcher` 监听 **`FPaths::GetPath(JsonFilePath)`**（即 JSON 文件**所在目录**，不是整个插件根目录）。当**当前加载的 JSON 文件名**与磁盘上被修改的文件一致时，合并同帧通知并在下一帧刷新 Tab 内容、重新应用 `TabLabel` 与 `InitTabSize`；**不会重复执行 `InitPyCmd`**。默认指向 `Content/PythonBridgeDemo.json` 时，监视的是 **`Content/`**；若将 `JsonFilePath` 改为 `Example/MiniExample.json`，监视目录会变为 **`Example/`**。
+7. **热重载**：**JsonSlate 面板 Tab 存活期间**，`DirectoryWatcher` 监听 **`FPaths::GetPath(JsonFilePath)`**（即 JSON 文件**所在目录**，不是整个插件根目录）。关闭 Tab 会注销监视；再次打开会从磁盘重读 JSON 并重新注册。当**当前加载的 JSON 文件名**与磁盘上被修改的文件一致时，合并同帧通知并在下一帧刷新 Tab 内容、重新应用 `TabLabel` 与 `InitTabSize`；**不会重复执行 `InitPyCmd`**。默认指向 `Content/PythonBridgeDemo.json` 时，监视的是 **`Content/`**；若将 `JsonFilePath` 改为 `Example/MiniExample.json`，监视目录会变为 **`Example/`**。
 
 ```
 读 JsonFilePath → Deserialize

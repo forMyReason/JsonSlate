@@ -139,29 +139,24 @@ void FJsonSlateModule::StartupModule()
 	FGlobalTabmanager::Get()->RegisterNomadTabSpawner(JsonSlateTabName, FOnSpawnTab::CreateRaw(this, &FJsonSlateModule::OnSpawnPluginTab))
 		.SetDisplayName(LOCTEXT("FJsonSlateModuleTabTitle", "JsonSlate"))
 		.SetMenuType(ETabSpawnerMenuType::Hidden);
-	
-	// 创建文件监控对象
-	SetupFileWatcher();
 }
 
 void FJsonSlateModule::SetupFileWatcher()
 {
+	if (DirectoryWatcherHandle.IsValid())
+	{
+		return;
+	}
+
 	FDirectoryWatcherModule& DirectoryWatcherModule = FModuleManager::LoadModuleChecked<FDirectoryWatcherModule>(TEXT("DirectoryWatcher"));
 	if (IDirectoryWatcher* DirectoryWatcher = DirectoryWatcherModule.Get())
 	{
-		FString Directory = FPaths::GetPath(FJsonSlateModule::JsonFilePath);
-        
-		// 创建委托并绑定回调函数
-		IDirectoryWatcher::FDirectoryChanged OnFileChangedDelegate;
-		OnFileChangedDelegate.BindRaw(this, &FJsonSlateModule::OnFileChanged);
-        
-		// 注册目录变化回调并保存返回的句柄
+		const FString Directory = FPaths::GetPath(FJsonSlateModule::JsonFilePath);
 		DirectoryWatcher->RegisterDirectoryChangedCallback_Handle(
-			Directory, 
+			Directory,
 			IDirectoryWatcher::FDirectoryChanged::CreateRaw(this, &FJsonSlateModule::OnFileChanged),
-			DirectoryWatcherHandle
-		);
-        
+			DirectoryWatcherHandle);
+
 		if (!DirectoryWatcherHandle.IsValid())
 		{
 			UE_LOG(LogTemp, Error, TEXT("Failed to register directory watcher"));
@@ -169,19 +164,31 @@ void FJsonSlateModule::SetupFileWatcher()
 	}
 }
 
-void FJsonSlateModule::DestroyFileWatcher() const
+void FJsonSlateModule::DestroyFileWatcher()
 {
-	// 取消文件监视
-	if (DirectoryWatcherHandle.IsValid())
+	if (!DirectoryWatcherHandle.IsValid())
 	{
-		FDirectoryWatcherModule& DirectoryWatcherModule = FModuleManager::LoadModuleChecked<FDirectoryWatcherModule>(TEXT("DirectoryWatcher"));
-		if (IDirectoryWatcher* DirectoryWatcher = DirectoryWatcherModule.Get())
-		{
-			// 获取文件所在目录
-			FString Directory = FPaths::GetPath(FJsonSlateModule::JsonFilePath);
-			DirectoryWatcher->UnregisterDirectoryChangedCallback_Handle(Directory, DirectoryWatcherHandle);
-		}
+		return;
 	}
+
+	FDirectoryWatcherModule& DirectoryWatcherModule = FModuleManager::LoadModuleChecked<FDirectoryWatcherModule>(TEXT("DirectoryWatcher"));
+	if (IDirectoryWatcher* DirectoryWatcher = DirectoryWatcherModule.Get())
+	{
+		const FString Directory = FPaths::GetPath(FJsonSlateModule::JsonFilePath);
+		DirectoryWatcher->UnregisterDirectoryChangedCallback_Handle(Directory, DirectoryWatcherHandle);
+	}
+	DirectoryWatcherHandle.Reset();
+}
+
+void FJsonSlateModule::OnJsonSlateTabClosed(TSharedRef<SDockTab> Tab)
+{
+	if (ReloadTickerHandle.IsValid())
+	{
+		FTSTicker::GetCoreTicker().RemoveTicker(ReloadTickerHandle);
+		ReloadTickerHandle.Reset();
+	}
+	bReloadQueued = false;
+	DestroyFileWatcher();
 }
 
 // Json文件更新，UI 自动更新
@@ -297,7 +304,10 @@ TSharedRef<SWidget> FJsonSlateModule::GenerateSlateFromJsonFile(TSharedPtr<FJson
 TSharedRef<SDockTab> FJsonSlateModule::OnSpawnPluginTab(const FSpawnTabArgs& SpawnTabArgs)
 {
 	TSharedRef<SDockTab> SlateResult = SNew(SDockTab)
-		.TabRole(ETabRole::NomadTab);
+		.TabRole(ETabRole::NomadTab)
+		.OnTabClosed(SDockTab::FOnTabClosedCallback::CreateRaw(this, &FJsonSlateModule::OnJsonSlateTabClosed));
+
+	SetupFileWatcher();
 
 	TSharedPtr<FJsonObject> JsonObject;
 	SlateResult->SetContent(GenerateSlateFromJsonFile(JsonObject));
